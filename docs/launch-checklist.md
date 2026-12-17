@@ -1,6 +1,6 @@
 # Launch checklist
 
-gta is built in public (ADR 0026). Going public and releasing v0.1.0 are two gates: Gate 1 opens the repo as soon as its checks pass; Gate 2 releases v0.1.0 (milestone M6, #42) in the February–March 2027 window.
+gta is built in public (ADR 0026). Going public and releasing v0.1.0 are two gates: Gate 1 opens the repo as soon as its checks pass; Gate 2 releases v0.1.0 (milestone M6, #2) in the February–March 2027 window.
 
 The bank flagship (`pacta`, `trisk`, `bank-transition-risk`) and its Docker image move to v0.2 (Tung, 2026-12-06).
 
@@ -18,7 +18,7 @@ Each row names who runs it and how to verify it. The PRD rows come from the gate
 
 After Gate 1, Q-014 applies: Tung merges every PR touching `hub/`, `spec/` or the Evidence schema.
 
-## Gate 2: v0.1.0 release (M6, #42)
+## Gate 2: v0.1.0 release (M6, #2)
 
 - [ ] **Launch flagship used on a real engagement** · Owner: Tung · Check: PPA workflow run in private `gta-work` with friction logged as generic `dogfood` issues.
 - [ ] **Colleague runs it from the README, clean machine** · Owner: Tung · Check: a colleague follows `README.md` on a fresh machine through `gta doctor` and one `onsite-ppa` run.

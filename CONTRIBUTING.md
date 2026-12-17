@@ -16,6 +16,8 @@ To add your own tool or workflow, build a mod. Mods live in your own repo and ne
 2. Create one branch per issue: `<type>/<issue#>-<slug>`, with type `feat`, `fix`, `docs`, `test`, `chore` or `refactor`.
 3. Use [Conventional Commits](https://www.conventionalcommits.org), for example `feat(pysam): add run tool`.
 4. Keep each PR to one concern and link its issue with `Closes #12`. Fill in the plain-language summary in the PR template.
+
+Issue and PR numbers in files written before 2026-12-17 (ADRs, `activeContext.md`, code comments) refer to the private pre-launch tracker, not to this repository. The open ones were recreated here: M6 release #2 (was #42), M4 bank flagship #3 (was #40), TRISK adapter #4 (was #112).
 5. Run the tests: `uv run --no-project --python 3.12 --with-requirements requirements-test.txt pytest tests -q` (runtime and test dependencies are declared in `pyproject.toml` and hash-pinned in `requirements-test.txt`; see ADR 0010).
 6. Run the lint checks CI runs: `uv run --no-project --python 3.12 --with-requirements requirements-test.txt --with-requirements requirements-dev.txt sh -c "ruff check hub adapters scripts tests && ruff format --check hub adapters scripts tests && pyright && vulture hub adapters scripts tests --min-confidence 80 && PYTHONPATH=adapters/pysam:adapters/reopt-api:adapters/opendss-hca lint-imports && deptry ."` plus per-adapter `deptry` in `.github/workflows/ci.yml` (tools hash-pinned in `requirements-dev.txt`; see ADR 0008). On Windows, set `PYTHONPATH='adapters/pysam;adapters/reopt-api;adapters/opendss-hca'` (quoted, `;` between entries).
 

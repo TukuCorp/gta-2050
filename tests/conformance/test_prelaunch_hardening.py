@@ -1,4 +1,4 @@
-"""Regression tests for the M6 pre-launch security and correctness audit of hub/ (#42)."""
+"""Regression tests for the M6 pre-launch security and correctness audit of hub/ (#2)."""
 
 import json
 import os

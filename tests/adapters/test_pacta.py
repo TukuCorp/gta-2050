@@ -84,7 +84,7 @@ def test_the_synthetic_loan_book_gives_the_golden_result(data_root: Path) -> Non
     raw = json.loads((run.folder / record["entity"]["raw_result"]["path"]).read_text("utf-8"))
     loans = raw["matched_loanbook"]
     assert len(loans) == result["matched_loans"]
-    assert all(loan["company_id"] for loan in loans)  # what TRISK (#112) joins on
+    assert all(loan["company_id"] for loan in loans)  # what TRISK (#4) joins on
 
 
 @pytest.mark.docker
