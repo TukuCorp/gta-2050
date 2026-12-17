@@ -128,6 +128,7 @@ The decisions below were added 2026-10-27 from the design-phase gap analysis (`r
   - **Outside contributors** must disclose AI help, may not open autonomous-agent PRs and may not send AI-written replies to maintainers. Fabricated security reports lead to a ban (curl's wording).
   - **Human technical reviewer:** before launch and at each minor release, one human engineer (Q-013) reviews `hub/`, `spec/` and the Evidence schema, because agent review can't catch the agents' shared blind spots.
   - **Revised 2026-11-14 (Q-013, Q-014):** v0.1 has no human technical reviewer; `AI_POLICY.md` says the core was reviewed by agents only, and a human review is reconsidered for v0.2. Tung signs off the squashed launch commit and, after launch, merges every PR touching `hub/`, `spec/` or the Evidence schema.
+  - **Revised 2026-12-17 (Tung, V2-3 in `docs/v0.2-plan.html`):** a human technical reviewer joins for v0.2 changes to the Evidence schema (M8 data packs, M10 federation). Federation stays out of v0.2 unless a named user needs it (V2-1); city and corporate GHG move to v0.3 through the catalog funnel (V2-5).
   - **Limitations and intended use:** the README and docs carry a short note. Outputs are model estimates, not investment, financial or engineering advice. They depend on upstream engines and inputs and must be validated before any decision. No standard wording exists in climate or energy OSS, so gta writes its own.
   - **Verification:** milestone "done" claims are checked with `/verify`, not taken from summaries.
 
