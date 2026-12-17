@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>gta v0.2 plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F2F5F3; --panel:#FFFFFF; --fg:#16211E; --muted:#5B6964; --line:#D3DCD8;
+  --accent:#1E6B58; --accent-soft:#DCEDE6; --open:#B87A12; --open-soft:#F6EBD5; --later:#8A9691;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+h1{font-size:34px} h2{font-size:22px} h3{font-size:16px}
+.eyebrow{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lede{color:var(--muted);max-width:62ch;margin:8px 0 0}
+section{margin-top:34px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.tile b{display:block;font:600 28px var(--display);color:var(--accent)}
+.tile.warn b{color:var(--open)}
+.tile span{font-size:13px;color:var(--muted)}
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px}
+.card.risk{border-left-color:var(--open)} .card.later{border-left-color:var(--later);opacity:.85}
+.card .id{font:500 12px var(--mono);color:var(--muted)}
+.card p{margin:6px 0;font-size:14px}
+.card .done{font-size:13px;background:var(--accent-soft);border-radius:6px;padding:6px 8px;margin-top:8px}
+.card.risk .done{background:var(--open-soft)}
+.chip{display:inline-block;font:500 11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;color:var(--muted)}
+.chip.k{border-color:var(--open);color:var(--open)}
+.svgwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+svg text{font-family:var(--body);font-size:13px;fill:var(--fg)} svg .m{fill:var(--muted);font-size:11px;font-family:var(--mono)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase}
+.q{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.q .id{font:500 12px var(--mono);color:var(--open)}
+.q .rec{grid-column:2;font-size:13px;color:var(--muted)}
+footer{margin-top:40px;font-size:12px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.92em}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)} h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<span class="eyebrow">Draft · 2026-12-17 · for Tung's decision</span>
+<h1>gta v0.2 plan</h1>
+<p class="lede">What comes after the v0.1.0 release (Gate 2, M6, issue #2). v0.1 ships the PPA flagship, with grid as alpha and bank as experimental. v0.2 turns the deferred work into releases, in the order below.</p>
+
+<div class="tiles">
+  <div class="tile"><b>4</b><span>milestones proposed (M7–M10)</span></div>
+  <div class="tile"><b>2</b><span>issues already open: #3, #4</span></div>
+  <div class="tile warn"><b>1,818</b><span>hub lines, over the ~1,800 v0.1 budget (ADR 0020)</span></div>
+  <div class="tile warn"><b>5</b><span>decisions for you, below</span></div>
+</div>
+
+<section>
+  <div class="sec-head"><h2>Order of work</h2><span class="eyebrow">each bar = one milestone · blocks run left to right</span></div>
+  <div class="svgwrap">
+  <svg viewBox="0 0 960 250" width="100%" style="min-width:720px" role="img" aria-label="Sequence: v0.1.0 release, then M7 bank flagship, then M8 data pack and report view in parallel with M9 catalog funnel, then M10 federation, which is optional. City and corporate GHG stay after v0.2.">
+    <rect x="10" y="20" width="130" height="46" rx="6" fill="#16211E"/><text x="22" y="40" style="fill:#fff;font-weight:600">v0.1.0 release</text><text x="22" y="57" class="m" style="fill:#cfd8d4">Gate 2 · #2</text>
+    <path d="M140 43 H170" stroke="#5B6964" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="172" y="20" width="200" height="46" rx="6" fill="#DCEDE6" stroke="#1E6B58"/><text x="184" y="40" style="font-weight:600">M7 Bank flagship</text><text x="184" y="57" class="m">PACTA → TRISK · #3 #4</text>
+    <path d="M372 43 H402" stroke="#5B6964" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="404" y="20" width="250" height="46" rx="6" fill="#DCEDE6" stroke="#1E6B58"/><text x="416" y="40" style="font-weight:600">M8 Data pack + report view</text><text x="416" y="57" class="m">mod kinds · Evidence change</text>
+    <rect x="404" y="86" width="250" height="46" rx="6" fill="#DCEDE6" stroke="#1E6B58"/><text x="416" y="106" style="font-weight:600">M9 Catalog funnel</text><text x="416" y="123" class="m">DEC-016 · runs beside M8</text>
+    <path d="M654 43 H684" stroke="#5B6964" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="686" y="20" width="250" height="46" rx="6" fill="#F6EBD5" stroke="#B87A12" stroke-dasharray="5 3"/><text x="698" y="40" style="font-weight:600">M10 Federation (optional)</text><text x="698" y="57" class="m">DEC-006 · only with a real user</text>
+    <line x1="10" y1="170" x2="940" y2="170" stroke="#D3DCD8"/>
+    <rect x="10" y="186" width="300" height="40" rx="6" fill="#fff" stroke="#8A9691" stroke-dasharray="4 3"/><text x="22" y="211">After v0.2: city GHG, corporate GHG (DEC-004)</text>
+    <text x="330" y="211" class="m">v0.1.0-alpha builds keep shipping from main the whole time</text>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6964"/></marker></defs>
+  </svg>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Milestones</h2><span class="eyebrow">sized in agent units, not dates</span></div>
+  <div class="ms">
+    <div class="card"><span class="id">M7 · #3, #4 · DEC-004, ADR 0021–0022</span><h3>Bank flagship to beta</h3>
+      <p>The PACTA and TRISK adapters, the pinned <code>gta-r-engines</code> image and the <code>bank-transition-risk</code> playbook already exist as experimental. Finish TRISK chained from PACTA, then record a real agent run.</p>
+      <span class="chip">~3 PRs</span><span class="chip">1 recorded run</span><span class="chip k">needs Docker</span>
+      <div class="done"><b>Done when</b> a golden PACTA → TRISK chain runs in CI with lineage in the Evidence, and the experimental label comes off.</div></div>
+    <div class="card"><span class="id">M8 · DEC-025 mod kinds · ADR 0009</span><h3>Data pack and report view mods</h3>
+      <p>The two mod kinds held back from v0.1. A data pack lets a user bring their own tariffs or scenarios while keeping them private. A report view restyles the flagship report. Sharing works through a public repo tagged with the <code>gta-mod</code> topic.</p>
+      <span class="chip">~4 PRs</span><span class="chip k">Evidence schema change</span><span class="chip k">you merge (Q-014)</span>
+      <div class="done"><b>Done when</b> a <code>used</code> entity from a data pack carries its mod content hash and shows on the mod stamp (ADR 0009). The locked audit trail stays locked (DEC-025).</div></div>
+    <div class="card"><span class="id">M9 · DEC-016 · Q-006</span><h3>Catalog funnel</h3>
+      <p>Monthly <code>catalog → score → wrap</code>: a scored registry seeded from the OpenSustain.tech dataset, with the top 2–3 tools wrapped each month. Only adapters that pass conformance count as wrapped.</p>
+      <span class="chip">~3 PRs + monthly job</span><span class="chip">no hub code</span>
+      <div class="done"><b>Done when</b> <code>catalog/</code> lists entries with status (listed, wrapped, certified), the monthly PR runs, and one new adapter has gone from listed to wrapped.</div></div>
+    <div class="card risk"><span class="id">M10 · DEC-006 · threat model T6</span><h3>Federation (optional)</h3>
+      <p>Pass calls through to another project's MCP server, PowerMCP first. Before any call is proxied it needs <code>origin: federated</code>, a federation schema and hash-pinned tools.</p>
+      <span class="chip k">new trust boundary</span><span class="chip k">security review</span>
+      <div class="done"><b>Done when</b> a pinned allowlist of tools is proxied, every call is recorded in the Evidence, and T6 is mitigated and tested. Start it only once a named user needs it.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Contract changes</h2><span class="eyebrow">merged by you from Gate 1 (Q-014)</span></div>
+  <table>
+    <tr><th>Change</th><th>Milestone</th><th>Why</th></tr>
+    <tr><td>Evidence: a <code>used</code> entity marks a mod source and its content hash</td><td>M8</td><td>Data packs can't appear on the mod stamp without it (ADR 0009)</td></tr>
+    <tr><td>Evidence: <code>origin: federated</code>, plus a federation schema</td><td>M10</td><td>Evidence can't represent a federated call today (design review A5)</td></tr>
+    <tr><td>New ADR: v0.2 hub line budget</td><td>before M7</td><td>The hub is at 1,818 lines, past the ~1,800 budget (ADR 0020)</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Decisions for you</h2><span class="eyebrow">each with a recommendation</span></div>
+  <div class="q"><span class="id">V2-1</span><span>Is federation in v0.2 at all?</span><span class="rec">Recommend: no, unless a named user asks for it. It is the only item that adds a trust boundary.</span></div>
+  <div class="q"><span class="id">V2-2</span><span>What is the target window for v0.2?</span><span class="rec">Recommend: plan back from the first real engagement after v0.1.0, not from a fixed date (the Q-005 approach).</span></div>
+  <div class="q"><span class="id">V2-3</span><span>Should a human technical reviewer join (Q-013 revisit)?</span><span class="rec">Recommend: yes, for M8 and M10. Both change the Evidence schema.</span></div>
+  <div class="q"><span class="id">V2-4</span><span>What is the new hub budget?</span><span class="rec">Recommend: first a cut pass like #95 did, then about 2,000 lines, recorded in an ADR.</span></div>
+  <div class="q"><span class="id">V2-5</span><span>When do city and corporate GHG come in?</span><span class="rec">Recommend: v0.3, picked through the M9 catalog funnel rather than hand-chosen.</span></div>
+</section>
+
+<footer>Sources: <code>research/2026-10-26_green-transition-anything-brainstorm.md</code> (DEC-004, DEC-006, DEC-016, DEC-025), <code>docs/adr/</code> 0009, 0020–0022, 0026, <code>docs/security/threat-model.md</code> (T6), <code>docs/reviews/2026-11-19-design-review.md</code> (A5), <code>plans/2026-11-19-v0.1-build-plan.md</code>. Hub lines counted with <code>cat hub/*.py | wc -l</code> on 2026-12-17.</footer>
+</main>
+</body>
+</html>
