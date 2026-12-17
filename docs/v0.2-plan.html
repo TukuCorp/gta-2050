@@ -52,15 +52,15 @@ code{font-family:var(--mono);font-size:.92em}
 </head>
 <body>
 <main>
-<span class="eyebrow">Draft · 2026-12-17 · for Tung's decision</span>
+<span class="eyebrow">Decided 2026-12-17 · milestone v0.2</span>
 <h1>gta v0.2 plan</h1>
 <p class="lede">What comes after the v0.1.0 release (Gate 2, M6, issue #2). v0.1 ships the PPA flagship, with grid as alpha and bank as experimental. v0.2 turns the deferred work into releases, in the order below.</p>
 
 <div class="tiles">
-  <div class="tile"><b>4</b><span>milestones proposed (M7–M10)</span></div>
-  <div class="tile"><b>2</b><span>issues already open: #3, #4</span></div>
+  <div class="tile"><b>3</b><span>milestones in v0.2 (M7–M9); M10 on hold</span></div>
+  <div class="tile"><b>5</b><span>v0.2 issues: #3, #4, #7, #8, #9</span></div>
   <div class="tile warn"><b>1,818</b><span>hub lines, over the ~1,800 v0.1 budget (ADR 0020)</span></div>
-  <div class="tile warn"><b>5</b><span>decisions for you, below</span></div>
+  <div class="tile"><b>5</b><span>decisions taken, below</span></div>
 </div>
 
 <section>
@@ -90,11 +90,11 @@ code{font-family:var(--mono);font-size:.92em}
       <p>The PACTA and TRISK adapters, the pinned <code>gta-r-engines</code> image and the <code>bank-transition-risk</code> playbook already exist as experimental. Finish TRISK chained from PACTA, then record a real agent run.</p>
       <span class="chip">~3 PRs</span><span class="chip">1 recorded run</span><span class="chip k">needs Docker</span>
       <div class="done"><b>Done when</b> a golden PACTA → TRISK chain runs in CI with lineage in the Evidence, and the experimental label comes off.</div></div>
-    <div class="card"><span class="id">M8 · DEC-025 mod kinds · ADR 0009</span><h3>Data pack and report view mods</h3>
+    <div class="card"><span class="id">M8 · #8 · ADR 0009</span><h3>Data pack and report view mods</h3>
       <p>The two mod kinds held back from v0.1. A data pack lets a user bring their own tariffs or scenarios while keeping them private. A report view restyles the flagship report. Sharing works through a public repo tagged with the <code>gta-mod</code> topic.</p>
       <span class="chip">~4 PRs</span><span class="chip k">Evidence schema change</span><span class="chip k">you merge (Q-014)</span>
       <div class="done"><b>Done when</b> a <code>used</code> entity from a data pack carries its mod content hash and shows on the mod stamp (ADR 0009). The locked audit trail stays locked (DEC-025).</div></div>
-    <div class="card"><span class="id">M9 · DEC-016 · Q-006</span><h3>Catalog funnel</h3>
+    <div class="card"><span class="id">M9 · #9 · DEC-016 · Q-006</span><h3>Catalog funnel</h3>
       <p>Monthly <code>catalog → score → wrap</code>: a scored registry seeded from the OpenSustain.tech dataset, with the top 2–3 tools wrapped each month. Only adapters that pass conformance count as wrapped.</p>
       <span class="chip">~3 PRs + monthly job</span><span class="chip">no hub code</span>
       <div class="done"><b>Done when</b> <code>catalog/</code> lists entries with status (listed, wrapped, certified), the monthly PR runs, and one new adapter has gone from listed to wrapped.</div></div>
@@ -111,17 +111,17 @@ code{font-family:var(--mono);font-size:.92em}
     <tr><th>Change</th><th>Milestone</th><th>Why</th></tr>
     <tr><td>Evidence: a <code>used</code> entity marks a mod source and its content hash</td><td>M8</td><td>Data packs can't appear on the mod stamp without it (ADR 0009)</td></tr>
     <tr><td>Evidence: <code>origin: federated</code>, plus a federation schema</td><td>M10</td><td>Evidence can't represent a federated call today (design review A5)</td></tr>
-    <tr><td>New ADR: v0.2 hub line budget</td><td>before M7</td><td>The hub is at 1,818 lines, past the ~1,800 budget (ADR 0020)</td></tr>
+    <tr><td>New ADR: v0.2 hub line budget</td><td>before M7 · #7</td><td>The hub is at 1,818 lines, past the ~1,800 budget (ADR 0020)</td></tr>
   </table>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Decisions for you</h2><span class="eyebrow">each with a recommendation</span></div>
-  <div class="q"><span class="id">V2-1</span><span>Is federation in v0.2 at all?</span><span class="rec">Recommend: no, unless a named user asks for it. It is the only item that adds a trust boundary.</span></div>
-  <div class="q"><span class="id">V2-2</span><span>What is the target window for v0.2?</span><span class="rec">Recommend: plan back from the first real engagement after v0.1.0, not from a fixed date (the Q-005 approach).</span></div>
-  <div class="q"><span class="id">V2-3</span><span>Should a human technical reviewer join (Q-013 revisit)?</span><span class="rec">Recommend: yes, for M8 and M10. Both change the Evidence schema.</span></div>
-  <div class="q"><span class="id">V2-4</span><span>What is the new hub budget?</span><span class="rec">Recommend: first a cut pass like #95 did, then about 2,000 lines, recorded in an ADR.</span></div>
-  <div class="q"><span class="id">V2-5</span><span>When do city and corporate GHG come in?</span><span class="rec">Recommend: v0.3, picked through the M9 catalog funnel rather than hand-chosen.</span></div>
+  <div class="sec-head"><h2>Decisions</h2><span class="eyebrow">answered by Tung 2026-12-17 · recommendations taken</span></div>
+  <div class="q"><span class="id">V2-1</span><span>Is federation in v0.2 at all?</span><span class="rec">No, unless a named user asks for it. M10 gets no milestone until then.</span></div>
+  <div class="q"><span class="id">V2-2</span><span>What is the target window for v0.2?</span><span class="rec">Plan back from the first real engagement after v0.1.0, not from a fixed date.</span></div>
+  <div class="q"><span class="id">V2-3</span><span>Should a human technical reviewer join (Q-013 revisit)?</span><span class="rec">Yes, for M8 and M10. Both change the Evidence schema.</span></div>
+  <div class="q"><span class="id">V2-4</span><span>What is the new hub budget?</span><span class="rec">First a cut pass, then about 2,000 lines, recorded in an ADR (#7).</span></div>
+  <div class="q"><span class="id">V2-5</span><span>When do city and corporate GHG come in?</span><span class="rec">v0.3, picked through the M9 catalog funnel.</span></div>
 </section>
 
 <footer>Sources: <code>research/2026-10-26_green-transition-anything-brainstorm.md</code> (DEC-004, DEC-006, DEC-016, DEC-025), <code>docs/adr/</code> 0009, 0020–0022, 0026, <code>docs/security/threat-model.md</code> (T6), <code>docs/reviews/2026-11-19-design-review.md</code> (A5), <code>plans/2026-11-19-v0.1-build-plan.md</code>. Hub lines counted with <code>cat hub/*.py | wc -l</code> on 2026-12-17.</footer>
