@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "status": "succeeded",
+  "engine_version": "REopt API v3, REopt.jl 1.0.1",
+  "normalized_result": {
+    "pv_kw": 941.2,
+    "storage_kw": 203.8,
+    "storage_kwh": 992.8,
+    "year_one_pv_kwh": 1501287,
+    "annual_payment_to_owner": 155571,
+    "implied_ppa_price_per_kwh": 0.104,
+    "offtaker_npv": 400227,
+    "currency": "USD"
+  },
+  "raw_result": {
+    "path": "raw_result.json",
+    "sha256": "78c67dd61a899fc1fe36e50291a012fe0066fcd6486eb4069797753222fdcff8",
+    "media_type": "application/json"
+  },
+  "assumptions": [
+    "Synthetic 8,760-hour commercial load, 150-400 kW",
+    "Synthetic time-of-use tariff: $0.22/kWh weekday 14-20 h, $0.09/kWh otherwise; $12/kW demand charge",
+    "Owner discount rate 7 %, offtaker discount rate 10 %, 20 years"
+  ],
+  "warnings": [
+    "Implied PPA price is the annual payment divided by year-one PV output, not a contract price"
+  ]
+}

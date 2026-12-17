@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trisk transition_stress result",
+  "description": "Exposure-weighted probability of default (a fraction: 0.02 is 2 %) and expected loss (exposure x LGD x PD, in the loan book's currency) before and after the shock, for the whole covered book and per sector.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "baseline_scenario",
+    "target_scenario",
+    "carbon_price_model",
+    "shock_year",
+    "term",
+    "lgd",
+    "currency",
+    "total_exposure",
+    "covered_exposure",
+    "portfolio",
+    "sectors"
+  ],
+  "properties": {
+    "baseline_scenario": { "type": "string" },
+    "target_scenario": { "type": "string" },
+    "carbon_price_model": { "type": "string" },
+    "shock_year": { "type": "integer" },
+    "term": { "description": "The probability-of-default horizon in years.", "type": "integer" },
+    "lgd": { "type": "number", "minimum": 0, "maximum": 1 },
+    "currency": { "description": "The matched loans' outstanding-amount currency.", "type": "string" },
+    "total_exposure": {
+      "description": "Outstanding amount of every loan the PACTA run matched.",
+      "type": "number",
+      "minimum": 0
+    },
+    "covered_exposure": {
+      "description": "The part of total_exposure whose company TRISK priced.",
+      "type": "number",
+      "minimum": 0
+    },
+    "portfolio": { "$ref": "#/$defs/stress", "unevaluatedProperties": false },
+    "sectors": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/stress" }],
+        "required": ["sector", "exposure"],
+        "properties": {
+          "sector": { "description": "The PACTA sector name.", "type": "string" },
+          "exposure": { "type": "number", "minimum": 0 }
+        },
+        "unevaluatedProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "stress": {
+      "type": "object",
+      "required": [
+        "pd_baseline",
+        "pd_shock",
+        "pd_change",
+        "expected_loss_baseline",
+        "expected_loss_shock",
+        "expected_loss_change"
+      ],
+      "properties": {
+        "pd_baseline": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pd_shock": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pd_change": { "type": "number", "minimum": -1, "maximum": 1 },
+        "expected_loss_baseline": { "type": "number", "minimum": 0 },
+        "expected_loss_shock": { "type": "number", "minimum": 0 },
+        "expected_loss_change": { "type": "number" }
+      }
+    }
+  }
+}

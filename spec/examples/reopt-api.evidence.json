@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "evidence_id": "run_08914cb7e18e955541382545b0cbc35e",
+  "entity": {
+    "normalized_result": {
+      "pv_kw": 941.2,
+      "storage_kw": 203.8,
+      "storage_kwh": 992.8,
+      "year_one_pv_kwh": 1501287,
+      "annual_payment_to_owner": 155571,
+      "implied_ppa_price_per_kwh": 0.104,
+      "offtaker_npv": 400227,
+      "currency": "USD"
+    },
+    "raw_result": {
+      "path": "raw_result.json",
+      "sha256": "78c67dd61a899fc1fe36e50291a012fe0066fcd6486eb4069797753222fdcff8",
+      "media_type": "application/json"
+    }
+  },
+  "activity": {
+    "run_id": "run_08914cb7e18e955541382545b0cbc35e",
+    "run_type": "onsite_ppa",
+    "adapter": {
+      "name": "reopt-api",
+      "version": "0.1.0",
+      "origin": "built-in",
+      "content_hash": "b733af838d2dc66f36e35c0883575705a3980ff7285596722c39fb615e62bc98"
+    },
+    "engine": {
+      "name": "REopt",
+      "version": "REopt API v3, REopt.jl 1.0.1"
+    },
+    "started_at": "2026-11-14T09:41:12Z",
+    "ended_at": "2026-11-14T09:44:21Z",
+    "status": "succeeded"
+  },
+  "agent": {
+    "software": {
+      "name": "gta-2050",
+      "version": "0.1.0a1"
+    },
+    "client": {
+      "name": "example-mcp-client"
+    }
+  },
+  "used": [
+    {
+      "role": "site_and_tariff",
+      "sha256": "a8fbb456449329681907b258db9a1779f3e3d5bebd72002729357e9f24daaf60",
+      "media_type": "application/json",
+      "path": "inputs/a8fbb456449329681907b258db9a1779f3e3d5bebd72002729357e9f24daaf60/site.json",
+      "licence": "CC0-1.0"
+    },
+    {
+      "role": "load_profile",
+      "sha256": "bc753ed8875b69ef451ed98fb0ee55ab01c6caf66c8b2a63fede159246546885",
+      "media_type": "text/csv",
+      "path": "inputs/bc753ed8875b69ef451ed98fb0ee55ab01c6caf66c8b2a63fede159246546885/load_kw.csv",
+      "licence": "CC0-1.0"
+    }
+  ],
+  "wasDerivedFrom": [],
+  "assumptions": [
+    "Synthetic 8,760-hour commercial load, 150-400 kW",
+    "Synthetic time-of-use tariff: $0.22/kWh weekday 14-20 h, $0.09/kWh otherwise; $12/kW demand charge",
+    "Owner discount rate 7 %, offtaker discount rate 10 %, 20 years"
+  ],
+  "warnings": [
+    "Implied PPA price is the annual payment divided by year-one PV output, not a contract price"
+  ],
+  "methodology": [],
+  "limitations_note": "These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. On-site systems only; the PPA price is a REopt output."
+}

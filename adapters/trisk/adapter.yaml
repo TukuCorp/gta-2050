@@ -1,0 +1,28 @@
+schema_version: "0.1"
+name: trisk
+version: 0.1.0
+description: Stress-tests a loan book against a late, sudden transition and returns the shift in probability of default and expected loss by sector, using TRISK on the loans a PACTA run matched.
+engine:
+  name: trisk.model (TRISK)
+  version: "2.7.0"
+  # LICENSE is GPL-3.0 but DESCRIPTION says LGPL (>= 3); the stricter one is recorded until upstream settles it.
+  licence: GPL-3.0-only
+  source: https://github.com/Theia-Finance-Labs/trisk.model
+runtime:
+  kind: docker
+  image: ghcr.io/tukucorp/gta-r-engines@sha256:8d36e57724ef935c070aade6486b1e8c9904949c8161218983490933be64cc62
+command: [Rscript, /adapter/run.R]
+run_types:
+  - name: transition_stress
+    description: Probability-of-default and expected-loss shift per sector and for the whole book under a late, sudden shock to the target scenario versus the baseline, weighted by each matched loan's outstanding amount.
+    input_schema: schemas/transition_stress.input.json
+    result_schema: schemas/transition_stress.result.json
+    timeout_seconds: 1800
+methodology:
+  - name: TRISK transition risk stress test
+    url: https://github.com/Theia-Finance-Labs/trisk.model
+limitations:
+  - Models transition risk only; physical climate risk is out of scope.
+  - Covers only the loans a PACTA run matched to a company; loans whose company TRISK cannot price (no asset, scenario or financial data, or a Merton-incompatible balance sheet) are left out and reported.
+  - Results depend heavily on the shock year and the scenario pair; TRISK's own scenario file is not redistributed, so the user supplies scenarios, financial features and carbon prices.
+  - Probability-of-default shifts come from a Merton-style model on company financials, not from the bank's internal rating models; expected loss uses one loss-given-default for every loan.

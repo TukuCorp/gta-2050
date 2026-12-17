@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "opendss-hca node_hosting_capacity inputs",
+  "description": "A bundled feeder, the load levels to test at, the step size and the limits. Only feeders shipped in the adapter can be named; no feeder file is read from outside it (design review S7).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["feeder"],
+  "properties": {
+    "feeder": {
+      "description": "A feeder bundled with the adapter. synthetic_25bus is a gta-generated 12.47 kV radial feeder (CC0-1.0), not a real network.",
+      "enum": ["synthetic_25bus"]
+    },
+    "step_kw": {
+      "description": "How much PV or storage is added per step at each node.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 50
+    },
+    "max_kw": {
+      "description": "The search stops at this size; a node that reaches it reports max_kw_reached.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 20000,
+      "default": 5000
+    },
+    "pv_load_level": {
+      "description": "Load as a fraction of peak when PV is tested (minimum load is the worst case for overvoltage).",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0.3
+    },
+    "peak_load_level": {
+      "description": "Load as a fraction of peak when storage charging is tested.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 1.0
+    },
+    "voltage_min_pu": { "type": "number", "minimum": 0.8, "maximum": 1, "default": 0.95 },
+    "voltage_max_pu": { "type": "number", "minimum": 1, "maximum": 1.2, "default": 1.05 },
+    "thermal_limit_pct": {
+      "description": "Line current limit as a percentage of each line's normal rating.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "default": 100
+    }
+  }
+}

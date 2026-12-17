@@ -1,0 +1,222 @@
+{
+ "@context": [
+  "https://w3id.org/ro/crate/1.3/context",
+  "https://w3id.org/ro/terms/workflow-run/context"
+ ],
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   },
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.3"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Onsite solar PPA at 39.74, -104.99: system size and price for an 8% owner IRR",
+   "description": "How gta-2050 0.1.0a1 made report_5cd03a3a7450404c7f08cf908278fa74.html: each run in its lineage, its engine, and the files it used and made. A file's localPath is its path from the gta data root; the files are not copied into this crate.",
+   "datePublished": "2026-11-20T11:11:36.010Z",
+   "license": "gta grants no licence for these results; an input's licence, if known, is on its file.",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/wfrun/process/0.6"
+   },
+   "mainEntity": {
+    "@id": "#reports/report_5cd03a3a7450404c7f08cf908278fa74.html"
+   },
+   "mentions": [
+    {
+     "@id": "#run_33d671a2a6da84c240bade31de5f56bd"
+    },
+    {
+     "@id": "#run_9994d712c08759fb0848b28c1fd22652"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "#reports/report_5cd03a3a7450404c7f08cf908278fa74.html"
+    },
+    {
+     "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/input.json"
+    },
+    {
+     "@id": "#inputs/059a7bbff8a8fb95359ac1b9be5256934b293318ade69746955c5e710a48e176/load_8760_kw.csv"
+    },
+    {
+     "@id": "#inputs/d41b1535aebdcedd3318c2a383d60382cace62c71887e45d873aa095d80b8022/tou_rates_8760.csv"
+    },
+    {
+     "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/evidence.json"
+    },
+    {
+     "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/input.json"
+    },
+    {
+     "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/evidence.json"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.6",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.6"
+  },
+  {
+   "@id": "#reports/report_5cd03a3a7450404c7f08cf908278fa74.html",
+   "@type": "File",
+   "name": "report_5cd03a3a7450404c7f08cf908278fa74.html",
+   "sha256": "bfb7d87f3966e2430c17559dfd9e54ff3e9c6e9006eb6b6461897d6dbc659459",
+   "encodingFormat": "text/html",
+   "localPath": "reports/report_5cd03a3a7450404c7f08cf908278fa74.html"
+  },
+  {
+   "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "c248cbdab82014e1020397c5af560c9e9f32cb37d6d0d9b865c89b7af8b1b286",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_33d671a2a6da84c240bade31de5f56bd/input.json"
+  },
+  {
+   "@id": "#inputs/059a7bbff8a8fb95359ac1b9be5256934b293318ade69746955c5e710a48e176/load_8760_kw.csv",
+   "@type": "File",
+   "name": "load_8760_kw.csv",
+   "sha256": "059a7bbff8a8fb95359ac1b9be5256934b293318ade69746955c5e710a48e176",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/059a7bbff8a8fb95359ac1b9be5256934b293318ade69746955c5e710a48e176/load_8760_kw.csv"
+  },
+  {
+   "@id": "#inputs/d41b1535aebdcedd3318c2a383d60382cace62c71887e45d873aa095d80b8022/tou_rates_8760.csv",
+   "@type": "File",
+   "name": "tou_rates_8760.csv",
+   "sha256": "d41b1535aebdcedd3318c2a383d60382cace62c71887e45d873aa095d80b8022",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/d41b1535aebdcedd3318c2a383d60382cace62c71887e45d873aa095d80b8022/tou_rates_8760.csv"
+  },
+  {
+   "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "6db7ccd5a2d1e8479e8725351842fb773f0685bbb5e68a730642829f7f983b38",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_33d671a2a6da84c240bade31de5f56bd/raw_result.json"
+  },
+  {
+   "@id": "#engine-REopt%20API%20v3%2C%20REopt.jl%201.0.1",
+   "@type": "SoftwareApplication",
+   "name": "REopt",
+   "softwareVersion": "API v3, REopt.jl 1.0.1"
+  },
+  {
+   "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "a09f29077f1807b52bec5f7a24fc7deb0b0a5f112f4e641cebf806f381dfc639",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_33d671a2a6da84c240bade31de5f56bd/evidence.json"
+  },
+  {
+   "@id": "#run_33d671a2a6da84c240bade31de5f56bd",
+   "@type": "CreateAction",
+   "name": "reopt-api onsite_ppa (run_33d671a2a6da84c240bade31de5f56bd)",
+   "description": "Run by the reopt-api 0.1.0 adapter (built in), content hash 2e0952c8fd979102f7ee915b855cb7f5d49e665d9ec98fe7cb53d2b6a24250b9. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-REopt%20API%20v3%2C%20REopt.jl%201.0.1"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/input.json"
+    },
+    {
+     "@id": "#inputs/059a7bbff8a8fb95359ac1b9be5256934b293318ade69746955c5e710a48e176/load_8760_kw.csv"
+    },
+    {
+     "@id": "#inputs/d41b1535aebdcedd3318c2a383d60382cace62c71887e45d873aa095d80b8022/tou_rates_8760.csv"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/raw_result.json"
+    }
+   ],
+   "startTime": "2026-11-20T11:09:14.702Z",
+   "endTime": "2026-11-20T11:10:21.504Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/evidence.json"
+   }
+  },
+  {
+   "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "dc3c95d76e79260e3e9f943b63ec527c5344d1f3fd0a191134086e7de9eff2e3",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_9994d712c08759fb0848b28c1fd22652/input.json"
+  },
+  {
+   "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "b54c1486bf1b04988c55f933484432447cd8cbff3b2a8555a965405d67b7d773",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_9994d712c08759fb0848b28c1fd22652/raw_result.json"
+  },
+  {
+   "@id": "#engine-PySAM%20%28NLR-PySAM%29%208.0.0",
+   "@type": "SoftwareApplication",
+   "name": "PySAM (NLR-PySAM)",
+   "softwareVersion": "8.0.0"
+  },
+  {
+   "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "edd66a069e848b926e168ef03b99edc0004fbb812e45a898271722e9316f1f53",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_9994d712c08759fb0848b28c1fd22652/evidence.json"
+  },
+  {
+   "@id": "#run_9994d712c08759fb0848b28c1fd22652",
+   "@type": "CreateAction",
+   "name": "pysam ppa_single_owner (run_9994d712c08759fb0848b28c1fd22652)",
+   "description": "Run by the pysam 0.1.0 adapter (built in), content hash 6a55a09014318c7326849b318d0d82f1ee2a8d0849c544d22c5f82e3a35ccebe. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-PySAM%20%28NLR-PySAM%29%208.0.0"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/input.json"
+    },
+    {
+     "@id": "#runs/run_33d671a2a6da84c240bade31de5f56bd/raw_result.json"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/raw_result.json"
+    }
+   ],
+   "startTime": "2026-11-20T11:11:27.313Z",
+   "endTime": "2026-11-20T11:11:28.882Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_9994d712c08759fb0848b28c1fd22652/evidence.json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pysam ppa_single_owner result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "owner_irr",
+    "ppa_price_for_target_irr_per_kwh",
+    "target_irr",
+    "annual_generation_kwh",
+    "currency"
+  ],
+  "properties": {
+    "owner_irr": {
+      "description": "The owner's after-tax IRR at the offered price, as a fraction; null when the cash flows have no IRR.",
+      "type": ["number", "null"]
+    },
+    "ppa_price_for_target_irr_per_kwh": {
+      "description": "The first-year PPA price that gives the target IRR.",
+      "type": "number"
+    },
+    "target_irr": { "type": "number" },
+    "annual_generation_kwh": {
+      "description": "Net generation in the first year.",
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": { "const": "USD" }
+  }
+}

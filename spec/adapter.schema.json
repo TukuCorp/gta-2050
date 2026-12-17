@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TukuCorp/gta-2050/main/spec/adapter.schema.json",
+  "title": "gta-2050 adapter manifest (adapter.yaml)",
+  "description": "What an adapter's engine needs, accepts and returns. Built-in or mod is decided by where the adapter is installed, and wrap status by the conformance check, so neither is declared here.",
+  "$defs": {
+    "schema_path": {
+      "description": "Path relative to the adapter folder: lowercase, no . or .. segments, no Windows device names, no trailing dots, no segment starting with -.",
+      "type": "string",
+      "pattern": "^(?!.*(^|/)\\.\\.?(/|$))[a-z0-9_.-]+(/[a-z0-9_.-]+)*\\.json(?![\\s\\S])",
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "\\n"
+          },
+          {
+            "pattern": "(^|/)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\\.[^/]*)?(/|$)"
+          },
+          {
+            "pattern": "\\.(/|$)"
+          },
+          {
+            "pattern": "(^|/)-"
+          }
+        ]
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "version",
+    "description",
+    "engine",
+    "runtime",
+    "command",
+    "run_types",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "name": {
+      "description": "Unique adapter name, used in run requests.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}(?![\\s\\S])",
+      "not": {
+        "pattern": "^([cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])(?![\\s\\S])"
+      }
+    },
+    "version": {
+      "description": "The adapter's own SemVer version, separate from the engine version.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(?![\\s\\S])"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "licence",
+        "source"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "description": "Version or PEP 440 constraint the adapter is tested against. The run records the exact version used.",
+          "type": "string",
+          "minLength": 1
+        },
+        "licence": {
+          "description": "SPDX identifier, read from the engine's LICENSE file.",
+          "type": "string",
+          "minLength": 2
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+(?![\\s\\S])"
+        },
+        "citation": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "python",
+            "docker",
+            "hosted-api"
+          ]
+        },
+        "image": {
+          "description": "Docker image pinned by digest. Required when kind is docker.",
+          "type": "string",
+          "pattern": "^[a-z0-9][^\\s@]*@sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "base_url": {
+          "description": "Required when kind is hosted-api.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+(?![\\s\\S])"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "docker"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "image"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "hosted-api"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "base_url"
+            ]
+          }
+        }
+      ]
+    },
+    "command": {
+      "description": "The adapter CLI as an argv list of plain tokens. The hub appends its own arguments and never runs it through a shell. The first token is a bare program name and never a container launcher or shell: for docker adapters it runs inside the image and the hub builds the docker run line; for python adapters it is `python`, which the hub replaces with the adapter's own interpreter run in isolated mode.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_./=:@+-]+(?![\\s\\S])",
+        "not": {
+          "pattern": "\\n"
+        }
+      },
+      "prefixItems": [
+        {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(?![\\s\\S])",
+          "not": {
+            "pattern": "^([dD][oO][cC][kK][eE][rR]|[pP][oO][dD][mM][aA][nN]|[nN][eE][rR][dD][cC][tT][lL]|[wW][sS][lL]|[sS][uU][dD][oO]|[eE][nN][vV]|[sS][hH]|[bB][aA][sS][hH]|[zZ][sS][hH]|[dD][aA][sS][hH]|[kK][sS][hH]|[bB][uU][sS][yY][bB][oO][xX]|[cC][mM][dD]|[pP][oO][wW][eE][rR][sS][hH][eE][lL][lL]|[pP][wW][sS][hH]|[xX][aA][rR][gG][sS])(\\.[A-Za-z0-9.]*)?(?![\\s\\S])"
+          }
+        }
+      ]
+    },
+    "secrets": {
+      "description": "Environment variables the adapter reads. Names only; the hub never forwards a value to an agent.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "env",
+          "purpose"
+        ],
+        "properties": {
+          "env": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}(?![\\s\\S])",
+            "description": "Variable name. Names that steer a process (PATH, PYTHON*, LD_*, DOCKER_* and similar) are reserved for the hub.",
+            "not": {
+              "pattern": "^(PATH|PATHEXT|COMSPEC|SYSTEMROOT|WINDIR|HOME|USERPROFILE|TEMP|TMP|TMPDIR|NODE_OPTIONS|PYTHON[A-Z0-9_]*|LD_[A-Z0-9_]*|DYLD_[A-Z0-9_]*|DOCKER_[A-Z0-9_]*)(?![\\s\\S])"
+            }
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "run_types": {
+      "description": "The kinds of run this adapter offers. Every run goes through start_run, whatever its length.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "input_schema",
+          "result_schema",
+          "timeout_seconds"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,40}(?![\\s\\S])"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10
+          },
+          "input_schema": {
+            "description": "Path, relative to the adapter folder, of the JSON Schema for run inputs.",
+            "$ref": "#/$defs/schema_path"
+          },
+          "result_schema": {
+            "description": "Path of the JSON Schema for normalized_result.",
+            "$ref": "#/$defs/schema_path"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          }
+        }
+      }
+    },
+    "methodology": {
+      "description": "Standards or scenarios the engine's method follows, copied into each Evidence record.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^\\s]+(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "description": "Engine-specific limits, added to the limitations note of every report that uses this adapter.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "python",
+                  "hosted-api"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "properties": {
+          "command": {
+            "prefixItems": [
+              {
+                "const": "python"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

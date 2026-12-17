@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gta-2050"
+version = "0.1.0a1"
+description = "A thin MCP hub over CLI adapters for open-source climate and transition tools."
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "jsonschema>=4.26,<5",
+  "PyYAML>=6.0.3,<7",
+  "mcp>=2.3,<3",
+  "typer>=0.27,<0.28",
+]
+
+[project.scripts]
+gta = "hub.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hub"]
+
+# The contracts, built-ins and playbooks ride inside the package (ADR 0019, #93).
+[tool.hatch.build.targets.wheel.force-include]
+"spec" = "hub/_bundled/spec"
+"adapters" = "hub/_bundled/adapters"
+"playbooks" = "hub/_bundled/playbooks"
+
+[dependency-groups]
+test = ["pytest==8.4.2"]
+
+[tool.pytest.ini_options]
+# The REopt adapter is stdlib only, so its golden tests import it in-process (#61).
+pythonpath = [".", "adapters/reopt-api"]
+# Engine tests that need a pulled Docker image; CI's docker-adapters job runs `-m docker`.
+markers = ["docker: runs a Docker adapter's engine in its pinned image"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pyright]
+include = ["hub", "adapters", "scripts", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+# Tests import a stdlib-only adapter's pure functions for its golden halves (#61).
+extraPaths = ["adapters/reopt-api"]
+
+[tool.deptry]
+# Each adapter pins its own engine in its folder's requirements.lock (ADR 0011).
+exclude = ['^adapters/','\.venv', '\.git', '\.claude', '\.tmp', 'research', 'reports']
+package_module_name_map = { PyYAML = "yaml" }
+# The REopt adapter's package, imported by its golden tests and the re-recording script.
+known_first_party = ["gta_reopt_api"]
+# Tests are dev code; deptry cannot tell them from the package.
+per_rule_ignores = { DEP004 = ["pytest"] }
+
+[tool.importlinter]
+root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+# Adapters arrive as separate top-level packages; each joins this list with its own name.
+name = "the hub never imports an adapter"
+type = "forbidden"
+source_modules = ["hub"]
+forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "adapters never import each other"
+type = "independence"
+modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca"]

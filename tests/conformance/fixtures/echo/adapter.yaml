@@ -1,0 +1,57 @@
+schema_version: "0.1"
+name: echo
+version: 0.1.0
+description: Test fixture that reports what the hub gave it, so conformance tests can check how adapters are launched.
+engine:
+  name: echo
+  licence: MIT
+  source: https://github.com/TukuCorp/gta-2050
+runtime:
+  kind: python
+command: [python, -m, gta_echo]
+secrets:
+  - env: GTA_ECHO_TOKEN
+    purpose: checks that declared secrets reach the adapter
+run_types:
+  - name: echo
+    description: Returns its argv, inputs, environment and interpreter flags as the result.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 60
+  - name: hang
+    description: Sleeps past its timeout.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 1
+  - name: crash
+    description: Exits non-zero, printing the secret and the home path to stderr.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 60
+  - name: fail
+    description: Reports a failed run whose error message carries the secret.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 60
+  - name: mismatch
+    description: Returns a result that breaks its result schema.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/strict.result.json
+    timeout_seconds: 60
+  - name: raw_leak
+    description: Writes the secret into its raw result file.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 60
+  - name: replay
+    description: Writes its `file` input out as its raw result, so a recorded engine response can stand in for an earlier run.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 60
+  - name: bad_hash
+    description: Reports a raw result hash that does not match the file.
+    input_schema: schemas/echo.input.json
+    result_schema: schemas/echo.result.json
+    timeout_seconds: 60
+limitations:
+  - Test fixture only; it computes nothing.

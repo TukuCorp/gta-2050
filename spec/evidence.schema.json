@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TukuCorp/gta-2050/main/spec/evidence.schema.json",
+  "title": "gta-2050 Evidence record",
+  "description": "The provenance record of one run, written by the hub. Field names follow W3C PROV (entity, activity, agent, used, wasDerivedFrom). No mod can change this format, remove the lineage or limitations_note, or hide the mod stamp that reports compute from the lineage (ADR 0006, ADR 0009). Records are not signed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "entity",
+    "activity",
+    "agent",
+    "used",
+    "wasDerivedFrom",
+    "assumptions",
+    "warnings",
+    "methodology",
+    "limitations_note"
+  ],
+  "$defs": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "media_type"
+      ],
+      "properties": {
+        "path": {
+          "description": "Relative to this run's folder, <data root>/runs/<run_id>/; never absolute or with . or .. segments.",
+          "type": "string",
+          "pattern": "^(?!.*(^|/)\\.\\.?(/|$))[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*(?![\\s\\S])",
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "\\n"
+              },
+              {
+                "pattern": "(^|/)([cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])(\\.[^/]*)?(/|$)"
+              }
+            ]
+          }
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "media_type": {
+          "type": "string"
+        }
+      }
+    },
+    "utc_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z(?![\\s\\S])"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "evidence_id": {
+      "description": "Equal to the run id: one run, one Evidence record.",
+      "$ref": "#/$defs/run_id"
+    },
+    "entity": {
+      "description": "What the run produced (PROV entity, wasGeneratedBy the activity).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "normalized_result": {
+          "type": "object"
+        },
+        "raw_result": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "activity": {
+      "description": "The run itself (PROV activity).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "run_type",
+        "adapter",
+        "engine",
+        "started_at",
+        "ended_at",
+        "status"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/run_id"
+        },
+        "run_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,40}(?![\\s\\S])"
+        },
+        "adapter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "origin",
+            "content_hash"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "version": {
+              "$ref": "#/$defs/name"
+            },
+            "origin": {
+              "description": "Set by the hub from where the adapter is installed.",
+              "enum": [
+                "built-in",
+                "mod"
+              ]
+            },
+            "content_hash": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "engine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "version": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        "started_at": {
+          "$ref": "#/$defs/utc_time"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/utc_time"
+        },
+        "status": {
+          "enum": [
+            "succeeded",
+            "failed"
+          ]
+        },
+        "error": {
+          "description": "Error text after the hub has removed secret values and the home path.",
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "agent": {
+      "description": "The software that ran the activity (PROV agent, wasAssociatedWith).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "software"
+      ],
+      "properties": {
+        "software": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "const": "gta-2050"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "client": {
+          "description": "The MCP client that asked for the run, as it identified itself.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "used": {
+      "description": "Every input the run read, by content hash (PROV used).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "sha256",
+          "media_type"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!.*(^|/)\\.\\.?(/|$))(inputs|runs/run_[0-9a-f]{32})(/[A-Za-z0-9_.-]+)+(?![\\s\\S])",
+            "not": {
+              "anyOf": [
+                {
+                  "pattern": "\\n"
+                },
+                {
+                  "pattern": "(^|/)([cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])(\\.[^/]*)?(/|$)"
+                }
+              ]
+            },
+            "description": "Relative to the gta data root: a staged input under inputs/ or a file in an earlier run's folder under runs/<run_id>/."
+          },
+          "licence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wasDerivedFrom": {
+      "description": "Lineage: the Evidence records whose results this run used.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/run_id"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 200
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 200
+    },
+    "methodology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^\\s]+(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "limitations_note": {
+      "description": "The general limitations note plus the adapter's own limitations.",
+      "type": "string",
+      "minLength": 60,
+      "maxLength": 8000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "activity"
+        ],
+        "properties": {
+          "activity": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "succeeded"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entity": {
+            "required": [
+              "normalized_result",
+              "raw_result"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "activity"
+        ],
+        "properties": {
+          "activity": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activity": {
+            "required": [
+              "error"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

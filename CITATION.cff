@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you cite gta, please use the metadata below."
+title: "gta-2050: green-transition-anything"
+type: software
+authors:
+  - name: "The gta Authors"
+license: MIT
+repository-code: "https://github.com/TukuCorp/gta-2050"
+abstract: "One MCP hub that lets AI agents run open-source energy-transition and climate-finance tools, with a full provenance record behind every number."
+keywords:
+  - climate finance
+  - energy transition
+  - model context protocol
+  - provenance

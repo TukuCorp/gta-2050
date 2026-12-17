@@ -1,0 +1,241 @@
+company_id,name_company,lei,sector,technology,production_unit,year,production,emission_factor,plant_location,is_ultimate_owner,emission_factor_unit
+C001,Synthetic Power 01,,power,coalcap,MW,2025,288.00,0.9000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,coalcap,MW,2026,285.12,0.9000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,coalcap,MW,2027,282.27,0.9000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,coalcap,MW,2028,279.45,0.9000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,coalcap,MW,2029,276.65,0.9000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,coalcap,MW,2030,273.89,0.9000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,gascap,MW,2025,162.00,0.4000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,gascap,MW,2026,162.00,0.4000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,gascap,MW,2027,162.00,0.4000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,gascap,MW,2028,162.00,0.4000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,gascap,MW,2029,162.00,0.4000,XX,TRUE,tCO2/MWh
+C001,Synthetic Power 01,,power,gascap,MW,2030,162.00,0.4000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,coalcap,MW,2025,247.00,0.9000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,coalcap,MW,2026,237.12,0.9000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,coalcap,MW,2027,227.64,0.9000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,coalcap,MW,2028,218.53,0.9000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,coalcap,MW,2029,209.79,0.9000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,coalcap,MW,2030,201.40,0.9000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,renewablescap,MW,2025,133.00,0.0000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,renewablescap,MW,2026,143.64,0.0000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,renewablescap,MW,2027,155.13,0.0000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,renewablescap,MW,2028,167.54,0.0000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,renewablescap,MW,2029,180.95,0.0000,XX,TRUE,tCO2/MWh
+C002,Synthetic Power 02,,power,renewablescap,MW,2030,195.42,0.0000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,gascap,MW,2025,240.00,0.4000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,gascap,MW,2026,235.20,0.4000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,gascap,MW,2027,230.50,0.4000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,gascap,MW,2028,225.89,0.4000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,gascap,MW,2029,221.37,0.4000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,gascap,MW,2030,216.94,0.4000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,renewablescap,MW,2025,200.00,0.0000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,renewablescap,MW,2026,220.00,0.0000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,renewablescap,MW,2027,242.00,0.0000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,renewablescap,MW,2028,266.20,0.0000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,renewablescap,MW,2029,292.82,0.0000,XX,TRUE,tCO2/MWh
+C003,Synthetic Power 03,,power,renewablescap,MW,2030,322.10,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,renewablescap,MW,2025,187.00,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,renewablescap,MW,2026,203.83,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,renewablescap,MW,2027,222.17,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,renewablescap,MW,2028,242.17,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,renewablescap,MW,2029,263.97,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,renewablescap,MW,2030,287.72,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,hydrocap,MW,2025,136.00,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,hydrocap,MW,2026,137.36,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,hydrocap,MW,2027,138.73,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,hydrocap,MW,2028,140.12,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,hydrocap,MW,2029,141.52,0.0000,XX,TRUE,tCO2/MWh
+C004,Synthetic Power 04,,power,hydrocap,MW,2030,142.94,0.0000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,coalcap,MW,2025,288.00,0.9000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,coalcap,MW,2026,285.12,0.9000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,coalcap,MW,2027,282.27,0.9000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,coalcap,MW,2028,279.45,0.9000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,coalcap,MW,2029,276.65,0.9000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,coalcap,MW,2030,273.89,0.9000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,gascap,MW,2025,162.00,0.4000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,gascap,MW,2026,162.00,0.4000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,gascap,MW,2027,162.00,0.4000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,gascap,MW,2028,162.00,0.4000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,gascap,MW,2029,162.00,0.4000,XX,TRUE,tCO2/MWh
+C005,Synthetic Power 05,,power,gascap,MW,2030,162.00,0.4000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,coalcap,MW,2025,247.00,0.9000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,coalcap,MW,2026,237.12,0.9000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,coalcap,MW,2027,227.64,0.9000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,coalcap,MW,2028,218.53,0.9000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,coalcap,MW,2029,209.79,0.9000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,coalcap,MW,2030,201.40,0.9000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,renewablescap,MW,2025,133.00,0.0000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,renewablescap,MW,2026,143.64,0.0000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,renewablescap,MW,2027,155.13,0.0000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,renewablescap,MW,2028,167.54,0.0000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,renewablescap,MW,2029,180.95,0.0000,XX,TRUE,tCO2/MWh
+C006,Synthetic Power 06,,power,renewablescap,MW,2030,195.42,0.0000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,gascap,MW,2025,240.00,0.4000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,gascap,MW,2026,235.20,0.4000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,gascap,MW,2027,230.50,0.4000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,gascap,MW,2028,225.89,0.4000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,gascap,MW,2029,221.37,0.4000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,gascap,MW,2030,216.94,0.4000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,renewablescap,MW,2025,200.00,0.0000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,renewablescap,MW,2026,220.00,0.0000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,renewablescap,MW,2027,242.00,0.0000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,renewablescap,MW,2028,266.20,0.0000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,renewablescap,MW,2029,292.82,0.0000,XX,TRUE,tCO2/MWh
+C007,Synthetic Power 07,,power,renewablescap,MW,2030,322.10,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,renewablescap,MW,2025,187.00,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,renewablescap,MW,2026,203.83,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,renewablescap,MW,2027,222.17,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,renewablescap,MW,2028,242.17,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,renewablescap,MW,2029,263.97,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,renewablescap,MW,2030,287.72,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,hydrocap,MW,2025,136.00,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,hydrocap,MW,2026,137.36,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,hydrocap,MW,2027,138.73,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,hydrocap,MW,2028,140.12,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,hydrocap,MW,2029,141.52,0.0000,XX,TRUE,tCO2/MWh
+C008,Synthetic Power 08,,power,hydrocap,MW,2030,142.94,0.0000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,coalcap,MW,2025,288.00,0.9000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,coalcap,MW,2026,285.12,0.9000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,coalcap,MW,2027,282.27,0.9000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,coalcap,MW,2028,279.45,0.9000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,coalcap,MW,2029,276.65,0.9000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,coalcap,MW,2030,273.89,0.9000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,gascap,MW,2025,162.00,0.4000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,gascap,MW,2026,162.00,0.4000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,gascap,MW,2027,162.00,0.4000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,gascap,MW,2028,162.00,0.4000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,gascap,MW,2029,162.00,0.4000,XX,TRUE,tCO2/MWh
+C009,Synthetic Power 09,,power,gascap,MW,2030,162.00,0.4000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,coalcap,MW,2025,247.00,0.9000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,coalcap,MW,2026,237.12,0.9000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,coalcap,MW,2027,227.64,0.9000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,coalcap,MW,2028,218.53,0.9000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,coalcap,MW,2029,209.79,0.9000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,coalcap,MW,2030,201.40,0.9000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,renewablescap,MW,2025,133.00,0.0000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,renewablescap,MW,2026,143.64,0.0000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,renewablescap,MW,2027,155.13,0.0000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,renewablescap,MW,2028,167.54,0.0000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,renewablescap,MW,2029,180.95,0.0000,XX,TRUE,tCO2/MWh
+C010,Synthetic Power 10,,power,renewablescap,MW,2030,195.42,0.0000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,gascap,MW,2025,240.00,0.4000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,gascap,MW,2026,235.20,0.4000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,gascap,MW,2027,230.50,0.4000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,gascap,MW,2028,225.89,0.4000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,gascap,MW,2029,221.37,0.4000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,gascap,MW,2030,216.94,0.4000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,renewablescap,MW,2025,200.00,0.0000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,renewablescap,MW,2026,220.00,0.0000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,renewablescap,MW,2027,242.00,0.0000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,renewablescap,MW,2028,266.20,0.0000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,renewablescap,MW,2029,292.82,0.0000,XX,TRUE,tCO2/MWh
+C011,Synthetic Power 11,,power,renewablescap,MW,2030,322.10,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,renewablescap,MW,2025,187.00,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,renewablescap,MW,2026,203.83,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,renewablescap,MW,2027,222.17,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,renewablescap,MW,2028,242.17,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,renewablescap,MW,2029,263.97,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,renewablescap,MW,2030,287.72,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,hydrocap,MW,2025,136.00,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,hydrocap,MW,2026,137.36,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,hydrocap,MW,2027,138.73,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,hydrocap,MW,2028,140.12,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,hydrocap,MW,2029,141.52,0.0000,XX,TRUE,tCO2/MWh
+C012,Synthetic Power 12,,power,hydrocap,MW,2030,142.94,0.0000,XX,TRUE,tCO2/MWh
+C013,Synthetic Auto 01,,automotive,ice,# vehicles,2025,4032.00,0.1800,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,ice,# vehicles,2026,3991.68,0.1800,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,ice,# vehicles,2027,3951.76,0.1800,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,ice,# vehicles,2028,3912.25,0.1800,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,ice,# vehicles,2029,3873.12,0.1800,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,ice,# vehicles,2030,3834.39,0.1800,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,hybrid,# vehicles,2025,1152.00,0.1000,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,hybrid,# vehicles,2026,1198.08,0.1000,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,hybrid,# vehicles,2027,1246.00,0.1000,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,hybrid,# vehicles,2028,1295.84,0.1000,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,hybrid,# vehicles,2029,1347.68,0.1000,XX,TRUE,tCO2/vehicle
+C013,Synthetic Auto 01,,automotive,hybrid,# vehicles,2030,1401.58,0.1000,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,ice,# vehicles,2025,3672.00,0.1800,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,ice,# vehicles,2026,3525.12,0.1800,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,ice,# vehicles,2027,3384.12,0.1800,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,ice,# vehicles,2028,3248.75,0.1800,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,ice,# vehicles,2029,3118.80,0.1800,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,ice,# vehicles,2030,2994.05,0.1800,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,electric,# vehicles,2025,1020.00,0.0000,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,electric,# vehicles,2026,1173.00,0.0000,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,electric,# vehicles,2027,1348.95,0.0000,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,electric,# vehicles,2028,1551.29,0.0000,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,electric,# vehicles,2029,1783.99,0.0000,XX,TRUE,tCO2/vehicle
+C014,Synthetic Auto 02,,automotive,electric,# vehicles,2030,2051.58,0.0000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,hybrid,# vehicles,2025,1620.00,0.1000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,hybrid,# vehicles,2026,1701.00,0.1000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,hybrid,# vehicles,2027,1786.05,0.1000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,hybrid,# vehicles,2028,1875.35,0.1000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,hybrid,# vehicles,2029,1969.12,0.1000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,hybrid,# vehicles,2030,2067.58,0.1000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,electric,# vehicles,2025,1440.00,0.0000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,electric,# vehicles,2026,1699.20,0.0000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,electric,# vehicles,2027,2005.06,0.0000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,electric,# vehicles,2028,2365.97,0.0000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,electric,# vehicles,2029,2791.84,0.0000,XX,TRUE,tCO2/vehicle
+C015,Synthetic Auto 03,,automotive,electric,# vehicles,2030,3294.37,0.0000,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,ice,# vehicles,2025,2688.00,0.1800,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,ice,# vehicles,2026,2526.72,0.1800,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,ice,# vehicles,2027,2375.12,0.1800,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,ice,# vehicles,2028,2232.61,0.1800,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,ice,# vehicles,2029,2098.65,0.1800,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,ice,# vehicles,2030,1972.73,0.1800,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,electric,# vehicles,2025,1344.00,0.0000,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,electric,# vehicles,2026,1612.80,0.0000,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,electric,# vehicles,2027,1935.36,0.0000,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,electric,# vehicles,2028,2322.43,0.0000,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,electric,# vehicles,2029,2786.92,0.0000,XX,TRUE,tCO2/vehicle
+C016,Synthetic Auto 04,,automotive,electric,# vehicles,2030,3344.30,0.0000,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,ice,# vehicles,2025,4284.00,0.1800,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,ice,# vehicles,2026,4241.16,0.1800,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,ice,# vehicles,2027,4198.75,0.1800,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,ice,# vehicles,2028,4156.76,0.1800,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,ice,# vehicles,2029,4115.19,0.1800,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,ice,# vehicles,2030,4074.04,0.1800,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,hybrid,# vehicles,2025,1224.00,0.1000,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,hybrid,# vehicles,2026,1272.96,0.1000,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,hybrid,# vehicles,2027,1323.88,0.1000,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,hybrid,# vehicles,2028,1376.83,0.1000,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,hybrid,# vehicles,2029,1431.91,0.1000,XX,TRUE,tCO2/vehicle
+C017,Synthetic Auto 05,,automotive,hybrid,# vehicles,2030,1489.18,0.1000,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,ice,# vehicles,2025,3240.00,0.1800,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,ice,# vehicles,2026,3110.40,0.1800,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,ice,# vehicles,2027,2985.98,0.1800,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,ice,# vehicles,2028,2866.54,0.1800,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,ice,# vehicles,2029,2751.88,0.1800,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,ice,# vehicles,2030,2641.81,0.1800,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,electric,# vehicles,2025,900.00,0.0000,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,electric,# vehicles,2026,1035.00,0.0000,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,electric,# vehicles,2027,1190.25,0.0000,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,electric,# vehicles,2028,1368.79,0.0000,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,electric,# vehicles,2029,1574.11,0.0000,XX,TRUE,tCO2/vehicle
+C018,Synthetic Auto 06,,automotive,electric,# vehicles,2030,1810.22,0.0000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,hybrid,# vehicles,2025,1728.00,0.1000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,hybrid,# vehicles,2026,1814.40,0.1000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,hybrid,# vehicles,2027,1905.12,0.1000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,hybrid,# vehicles,2028,2000.38,0.1000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,hybrid,# vehicles,2029,2100.39,0.1000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,hybrid,# vehicles,2030,2205.41,0.1000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,electric,# vehicles,2025,1536.00,0.0000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,electric,# vehicles,2026,1812.48,0.0000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,electric,# vehicles,2027,2138.73,0.0000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,electric,# vehicles,2028,2523.70,0.0000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,electric,# vehicles,2029,2977.96,0.0000,XX,TRUE,tCO2/vehicle
+C019,Synthetic Auto 07,,automotive,electric,# vehicles,2030,3514.00,0.0000,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,ice,# vehicles,2025,2856.00,0.1800,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,ice,# vehicles,2026,2684.64,0.1800,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,ice,# vehicles,2027,2523.56,0.1800,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,ice,# vehicles,2028,2372.15,0.1800,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,ice,# vehicles,2029,2229.82,0.1800,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,ice,# vehicles,2030,2096.03,0.1800,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,electric,# vehicles,2025,1428.00,0.0000,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,electric,# vehicles,2026,1713.60,0.0000,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,electric,# vehicles,2027,2056.32,0.0000,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,electric,# vehicles,2028,2467.58,0.0000,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,electric,# vehicles,2029,2961.10,0.0000,XX,TRUE,tCO2/vehicle
+C020,Synthetic Auto 08,,automotive,electric,# vehicles,2030,3553.32,0.0000,XX,TRUE,tCO2/vehicle

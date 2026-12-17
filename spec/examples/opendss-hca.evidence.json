@@ -1,0 +1,83 @@
+{
+  "schema_version": "0.1",
+  "evidence_id": "run_4bb2ed1bf5e17953d47b77ee85e894e6",
+  "entity": {
+    "normalized_result": {
+      "feeder": "synthetic_25bus",
+      "nodes_tested": 24,
+      "pv_hosting_capacity_kw": {
+        "min": 3150,
+        "median": 4800.0,
+        "max": 5000
+      },
+      "pv_binding_limit_counts": {
+        "max_kw_reached": 10,
+        "overvoltage": 10,
+        "thermal": 4
+      },
+      "storage_hosting_capacity_kw": {
+        "min": 1800,
+        "median": 3000.0,
+        "max": 3300
+      },
+      "storage_binding_limit_counts": {
+        "thermal": 17,
+        "undervoltage": 7
+      }
+    },
+    "raw_result": {
+      "path": "raw_result.json",
+      "sha256": "391170277b5ff1c369fefc1b1c349d03e2764ccbdeff55f4cdc8276447eee558",
+      "media_type": "application/json"
+    }
+  },
+  "activity": {
+    "run_id": "run_4bb2ed1bf5e17953d47b77ee85e894e6",
+    "run_type": "node_hosting_capacity",
+    "adapter": {
+      "name": "opendss-hca",
+      "version": "0.1.0",
+      "origin": "built-in",
+      "content_hash": "d438e61bede57bfed2570c6b70c6ced9ccbab1023026faf7d6625924fff92924"
+    },
+    "engine": {
+      "name": "OpenDSS (DSS-Python)",
+      "version": "0.15.7"
+    },
+    "started_at": "2026-11-28T13:03:40.651Z",
+    "ended_at": "2026-11-28T13:04:27.744Z",
+    "status": "succeeded"
+  },
+  "agent": {
+    "software": {
+      "name": "gta-2050",
+      "version": "0.1.0a1"
+    },
+    "client": {
+      "name": "example-mcp-client"
+    }
+  },
+  "used": [
+    {
+      "role": "inputs",
+      "sha256": "33937d236752d623a3e15a6796fe9ac73cd0ddcc72a8b968ab61e96754e9ccfc",
+      "media_type": "application/json",
+      "path": "runs/run_4bb2ed1bf5e17953d47b77ee85e894e6/input.json"
+    }
+  ],
+  "wasDerivedFrom": [],
+  "assumptions": [
+    "PV injects at unity power factor at the PV load level",
+    "Storage charges at unity power factor at the peak load level",
+    "Loads and test elements stay constant power (model=1, Vminpu=0, Vmaxpu=2) across the tested voltage band",
+    "Thermal limit is each line's normal rating; voltage limits are checked on every bus",
+    "The feeder is read from the adapter's own feeders folder, so its content hash covers it"
+  ],
+  "warnings": [],
+  "methodology": [
+    {
+      "name": "Iterative (stepwise) hosting capacity analysis"
+    }
+  ],
+  "limitations_note": "These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. Snapshot power flows at the given load levels; time-series effects and protection coordination are not checked. One node is tested at a time; combined capacity across nodes is lower than the sum of the per-node results. Runs only on feeders bundled with the adapter; the synthetic feeder is balanced three-phase and is not a real network."
+}

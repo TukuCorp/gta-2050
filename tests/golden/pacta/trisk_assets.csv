@@ -1,0 +1,241 @@
+company_id,company_name,asset_id,country_iso2,asset_name,production_year,emission_factor,technology,sector,capacity,capacity_factor,production_unit
+C001,Synthetic Power 01,A001,XX,Synthetic Power 01 coalcap,2025,0.9000,coalcap,Power,288.00,1.0,MW
+C001,Synthetic Power 01,A001,XX,Synthetic Power 01 coalcap,2026,0.9000,coalcap,Power,285.12,1.0,MW
+C001,Synthetic Power 01,A001,XX,Synthetic Power 01 coalcap,2027,0.9000,coalcap,Power,282.27,1.0,MW
+C001,Synthetic Power 01,A001,XX,Synthetic Power 01 coalcap,2028,0.9000,coalcap,Power,279.45,1.0,MW
+C001,Synthetic Power 01,A001,XX,Synthetic Power 01 coalcap,2029,0.9000,coalcap,Power,276.65,1.0,MW
+C001,Synthetic Power 01,A001,XX,Synthetic Power 01 coalcap,2030,0.9000,coalcap,Power,273.89,1.0,MW
+C001,Synthetic Power 01,A002,XX,Synthetic Power 01 gascap,2025,0.4000,gascap,Power,162.00,1.0,MW
+C001,Synthetic Power 01,A002,XX,Synthetic Power 01 gascap,2026,0.4000,gascap,Power,162.00,1.0,MW
+C001,Synthetic Power 01,A002,XX,Synthetic Power 01 gascap,2027,0.4000,gascap,Power,162.00,1.0,MW
+C001,Synthetic Power 01,A002,XX,Synthetic Power 01 gascap,2028,0.4000,gascap,Power,162.00,1.0,MW
+C001,Synthetic Power 01,A002,XX,Synthetic Power 01 gascap,2029,0.4000,gascap,Power,162.00,1.0,MW
+C001,Synthetic Power 01,A002,XX,Synthetic Power 01 gascap,2030,0.4000,gascap,Power,162.00,1.0,MW
+C002,Synthetic Power 02,A003,XX,Synthetic Power 02 coalcap,2025,0.9000,coalcap,Power,247.00,1.0,MW
+C002,Synthetic Power 02,A003,XX,Synthetic Power 02 coalcap,2026,0.9000,coalcap,Power,237.12,1.0,MW
+C002,Synthetic Power 02,A003,XX,Synthetic Power 02 coalcap,2027,0.9000,coalcap,Power,227.64,1.0,MW
+C002,Synthetic Power 02,A003,XX,Synthetic Power 02 coalcap,2028,0.9000,coalcap,Power,218.53,1.0,MW
+C002,Synthetic Power 02,A003,XX,Synthetic Power 02 coalcap,2029,0.9000,coalcap,Power,209.79,1.0,MW
+C002,Synthetic Power 02,A003,XX,Synthetic Power 02 coalcap,2030,0.9000,coalcap,Power,201.40,1.0,MW
+C002,Synthetic Power 02,A004,XX,Synthetic Power 02 renewablescap,2025,0.0000,renewablescap,Power,133.00,1.0,MW
+C002,Synthetic Power 02,A004,XX,Synthetic Power 02 renewablescap,2026,0.0000,renewablescap,Power,143.64,1.0,MW
+C002,Synthetic Power 02,A004,XX,Synthetic Power 02 renewablescap,2027,0.0000,renewablescap,Power,155.13,1.0,MW
+C002,Synthetic Power 02,A004,XX,Synthetic Power 02 renewablescap,2028,0.0000,renewablescap,Power,167.54,1.0,MW
+C002,Synthetic Power 02,A004,XX,Synthetic Power 02 renewablescap,2029,0.0000,renewablescap,Power,180.95,1.0,MW
+C002,Synthetic Power 02,A004,XX,Synthetic Power 02 renewablescap,2030,0.0000,renewablescap,Power,195.42,1.0,MW
+C003,Synthetic Power 03,A005,XX,Synthetic Power 03 gascap,2025,0.4000,gascap,Power,240.00,1.0,MW
+C003,Synthetic Power 03,A005,XX,Synthetic Power 03 gascap,2026,0.4000,gascap,Power,235.20,1.0,MW
+C003,Synthetic Power 03,A005,XX,Synthetic Power 03 gascap,2027,0.4000,gascap,Power,230.50,1.0,MW
+C003,Synthetic Power 03,A005,XX,Synthetic Power 03 gascap,2028,0.4000,gascap,Power,225.89,1.0,MW
+C003,Synthetic Power 03,A005,XX,Synthetic Power 03 gascap,2029,0.4000,gascap,Power,221.37,1.0,MW
+C003,Synthetic Power 03,A005,XX,Synthetic Power 03 gascap,2030,0.4000,gascap,Power,216.94,1.0,MW
+C003,Synthetic Power 03,A006,XX,Synthetic Power 03 renewablescap,2025,0.0000,renewablescap,Power,200.00,1.0,MW
+C003,Synthetic Power 03,A006,XX,Synthetic Power 03 renewablescap,2026,0.0000,renewablescap,Power,220.00,1.0,MW
+C003,Synthetic Power 03,A006,XX,Synthetic Power 03 renewablescap,2027,0.0000,renewablescap,Power,242.00,1.0,MW
+C003,Synthetic Power 03,A006,XX,Synthetic Power 03 renewablescap,2028,0.0000,renewablescap,Power,266.20,1.0,MW
+C003,Synthetic Power 03,A006,XX,Synthetic Power 03 renewablescap,2029,0.0000,renewablescap,Power,292.82,1.0,MW
+C003,Synthetic Power 03,A006,XX,Synthetic Power 03 renewablescap,2030,0.0000,renewablescap,Power,322.10,1.0,MW
+C004,Synthetic Power 04,A007,XX,Synthetic Power 04 renewablescap,2025,0.0000,renewablescap,Power,187.00,1.0,MW
+C004,Synthetic Power 04,A007,XX,Synthetic Power 04 renewablescap,2026,0.0000,renewablescap,Power,203.83,1.0,MW
+C004,Synthetic Power 04,A007,XX,Synthetic Power 04 renewablescap,2027,0.0000,renewablescap,Power,222.17,1.0,MW
+C004,Synthetic Power 04,A007,XX,Synthetic Power 04 renewablescap,2028,0.0000,renewablescap,Power,242.17,1.0,MW
+C004,Synthetic Power 04,A007,XX,Synthetic Power 04 renewablescap,2029,0.0000,renewablescap,Power,263.97,1.0,MW
+C004,Synthetic Power 04,A007,XX,Synthetic Power 04 renewablescap,2030,0.0000,renewablescap,Power,287.72,1.0,MW
+C004,Synthetic Power 04,A008,XX,Synthetic Power 04 hydrocap,2025,0.0000,hydrocap,Power,136.00,1.0,MW
+C004,Synthetic Power 04,A008,XX,Synthetic Power 04 hydrocap,2026,0.0000,hydrocap,Power,137.36,1.0,MW
+C004,Synthetic Power 04,A008,XX,Synthetic Power 04 hydrocap,2027,0.0000,hydrocap,Power,138.73,1.0,MW
+C004,Synthetic Power 04,A008,XX,Synthetic Power 04 hydrocap,2028,0.0000,hydrocap,Power,140.12,1.0,MW
+C004,Synthetic Power 04,A008,XX,Synthetic Power 04 hydrocap,2029,0.0000,hydrocap,Power,141.52,1.0,MW
+C004,Synthetic Power 04,A008,XX,Synthetic Power 04 hydrocap,2030,0.0000,hydrocap,Power,142.94,1.0,MW
+C005,Synthetic Power 05,A009,XX,Synthetic Power 05 coalcap,2025,0.9000,coalcap,Power,288.00,1.0,MW
+C005,Synthetic Power 05,A009,XX,Synthetic Power 05 coalcap,2026,0.9000,coalcap,Power,285.12,1.0,MW
+C005,Synthetic Power 05,A009,XX,Synthetic Power 05 coalcap,2027,0.9000,coalcap,Power,282.27,1.0,MW
+C005,Synthetic Power 05,A009,XX,Synthetic Power 05 coalcap,2028,0.9000,coalcap,Power,279.45,1.0,MW
+C005,Synthetic Power 05,A009,XX,Synthetic Power 05 coalcap,2029,0.9000,coalcap,Power,276.65,1.0,MW
+C005,Synthetic Power 05,A009,XX,Synthetic Power 05 coalcap,2030,0.9000,coalcap,Power,273.89,1.0,MW
+C005,Synthetic Power 05,A010,XX,Synthetic Power 05 gascap,2025,0.4000,gascap,Power,162.00,1.0,MW
+C005,Synthetic Power 05,A010,XX,Synthetic Power 05 gascap,2026,0.4000,gascap,Power,162.00,1.0,MW
+C005,Synthetic Power 05,A010,XX,Synthetic Power 05 gascap,2027,0.4000,gascap,Power,162.00,1.0,MW
+C005,Synthetic Power 05,A010,XX,Synthetic Power 05 gascap,2028,0.4000,gascap,Power,162.00,1.0,MW
+C005,Synthetic Power 05,A010,XX,Synthetic Power 05 gascap,2029,0.4000,gascap,Power,162.00,1.0,MW
+C005,Synthetic Power 05,A010,XX,Synthetic Power 05 gascap,2030,0.4000,gascap,Power,162.00,1.0,MW
+C006,Synthetic Power 06,A011,XX,Synthetic Power 06 coalcap,2025,0.9000,coalcap,Power,247.00,1.0,MW
+C006,Synthetic Power 06,A011,XX,Synthetic Power 06 coalcap,2026,0.9000,coalcap,Power,237.12,1.0,MW
+C006,Synthetic Power 06,A011,XX,Synthetic Power 06 coalcap,2027,0.9000,coalcap,Power,227.64,1.0,MW
+C006,Synthetic Power 06,A011,XX,Synthetic Power 06 coalcap,2028,0.9000,coalcap,Power,218.53,1.0,MW
+C006,Synthetic Power 06,A011,XX,Synthetic Power 06 coalcap,2029,0.9000,coalcap,Power,209.79,1.0,MW
+C006,Synthetic Power 06,A011,XX,Synthetic Power 06 coalcap,2030,0.9000,coalcap,Power,201.40,1.0,MW
+C006,Synthetic Power 06,A012,XX,Synthetic Power 06 renewablescap,2025,0.0000,renewablescap,Power,133.00,1.0,MW
+C006,Synthetic Power 06,A012,XX,Synthetic Power 06 renewablescap,2026,0.0000,renewablescap,Power,143.64,1.0,MW
+C006,Synthetic Power 06,A012,XX,Synthetic Power 06 renewablescap,2027,0.0000,renewablescap,Power,155.13,1.0,MW
+C006,Synthetic Power 06,A012,XX,Synthetic Power 06 renewablescap,2028,0.0000,renewablescap,Power,167.54,1.0,MW
+C006,Synthetic Power 06,A012,XX,Synthetic Power 06 renewablescap,2029,0.0000,renewablescap,Power,180.95,1.0,MW
+C006,Synthetic Power 06,A012,XX,Synthetic Power 06 renewablescap,2030,0.0000,renewablescap,Power,195.42,1.0,MW
+C007,Synthetic Power 07,A013,XX,Synthetic Power 07 gascap,2025,0.4000,gascap,Power,240.00,1.0,MW
+C007,Synthetic Power 07,A013,XX,Synthetic Power 07 gascap,2026,0.4000,gascap,Power,235.20,1.0,MW
+C007,Synthetic Power 07,A013,XX,Synthetic Power 07 gascap,2027,0.4000,gascap,Power,230.50,1.0,MW
+C007,Synthetic Power 07,A013,XX,Synthetic Power 07 gascap,2028,0.4000,gascap,Power,225.89,1.0,MW
+C007,Synthetic Power 07,A013,XX,Synthetic Power 07 gascap,2029,0.4000,gascap,Power,221.37,1.0,MW
+C007,Synthetic Power 07,A013,XX,Synthetic Power 07 gascap,2030,0.4000,gascap,Power,216.94,1.0,MW
+C007,Synthetic Power 07,A014,XX,Synthetic Power 07 renewablescap,2025,0.0000,renewablescap,Power,200.00,1.0,MW
+C007,Synthetic Power 07,A014,XX,Synthetic Power 07 renewablescap,2026,0.0000,renewablescap,Power,220.00,1.0,MW
+C007,Synthetic Power 07,A014,XX,Synthetic Power 07 renewablescap,2027,0.0000,renewablescap,Power,242.00,1.0,MW
+C007,Synthetic Power 07,A014,XX,Synthetic Power 07 renewablescap,2028,0.0000,renewablescap,Power,266.20,1.0,MW
+C007,Synthetic Power 07,A014,XX,Synthetic Power 07 renewablescap,2029,0.0000,renewablescap,Power,292.82,1.0,MW
+C007,Synthetic Power 07,A014,XX,Synthetic Power 07 renewablescap,2030,0.0000,renewablescap,Power,322.10,1.0,MW
+C008,Synthetic Power 08,A015,XX,Synthetic Power 08 renewablescap,2025,0.0000,renewablescap,Power,187.00,1.0,MW
+C008,Synthetic Power 08,A015,XX,Synthetic Power 08 renewablescap,2026,0.0000,renewablescap,Power,203.83,1.0,MW
+C008,Synthetic Power 08,A015,XX,Synthetic Power 08 renewablescap,2027,0.0000,renewablescap,Power,222.17,1.0,MW
+C008,Synthetic Power 08,A015,XX,Synthetic Power 08 renewablescap,2028,0.0000,renewablescap,Power,242.17,1.0,MW
+C008,Synthetic Power 08,A015,XX,Synthetic Power 08 renewablescap,2029,0.0000,renewablescap,Power,263.97,1.0,MW
+C008,Synthetic Power 08,A015,XX,Synthetic Power 08 renewablescap,2030,0.0000,renewablescap,Power,287.72,1.0,MW
+C008,Synthetic Power 08,A016,XX,Synthetic Power 08 hydrocap,2025,0.0000,hydrocap,Power,136.00,1.0,MW
+C008,Synthetic Power 08,A016,XX,Synthetic Power 08 hydrocap,2026,0.0000,hydrocap,Power,137.36,1.0,MW
+C008,Synthetic Power 08,A016,XX,Synthetic Power 08 hydrocap,2027,0.0000,hydrocap,Power,138.73,1.0,MW
+C008,Synthetic Power 08,A016,XX,Synthetic Power 08 hydrocap,2028,0.0000,hydrocap,Power,140.12,1.0,MW
+C008,Synthetic Power 08,A016,XX,Synthetic Power 08 hydrocap,2029,0.0000,hydrocap,Power,141.52,1.0,MW
+C008,Synthetic Power 08,A016,XX,Synthetic Power 08 hydrocap,2030,0.0000,hydrocap,Power,142.94,1.0,MW
+C009,Synthetic Power 09,A017,XX,Synthetic Power 09 coalcap,2025,0.9000,coalcap,Power,288.00,1.0,MW
+C009,Synthetic Power 09,A017,XX,Synthetic Power 09 coalcap,2026,0.9000,coalcap,Power,285.12,1.0,MW
+C009,Synthetic Power 09,A017,XX,Synthetic Power 09 coalcap,2027,0.9000,coalcap,Power,282.27,1.0,MW
+C009,Synthetic Power 09,A017,XX,Synthetic Power 09 coalcap,2028,0.9000,coalcap,Power,279.45,1.0,MW
+C009,Synthetic Power 09,A017,XX,Synthetic Power 09 coalcap,2029,0.9000,coalcap,Power,276.65,1.0,MW
+C009,Synthetic Power 09,A017,XX,Synthetic Power 09 coalcap,2030,0.9000,coalcap,Power,273.89,1.0,MW
+C009,Synthetic Power 09,A018,XX,Synthetic Power 09 gascap,2025,0.4000,gascap,Power,162.00,1.0,MW
+C009,Synthetic Power 09,A018,XX,Synthetic Power 09 gascap,2026,0.4000,gascap,Power,162.00,1.0,MW
+C009,Synthetic Power 09,A018,XX,Synthetic Power 09 gascap,2027,0.4000,gascap,Power,162.00,1.0,MW
+C009,Synthetic Power 09,A018,XX,Synthetic Power 09 gascap,2028,0.4000,gascap,Power,162.00,1.0,MW
+C009,Synthetic Power 09,A018,XX,Synthetic Power 09 gascap,2029,0.4000,gascap,Power,162.00,1.0,MW
+C009,Synthetic Power 09,A018,XX,Synthetic Power 09 gascap,2030,0.4000,gascap,Power,162.00,1.0,MW
+C010,Synthetic Power 10,A019,XX,Synthetic Power 10 coalcap,2025,0.9000,coalcap,Power,247.00,1.0,MW
+C010,Synthetic Power 10,A019,XX,Synthetic Power 10 coalcap,2026,0.9000,coalcap,Power,237.12,1.0,MW
+C010,Synthetic Power 10,A019,XX,Synthetic Power 10 coalcap,2027,0.9000,coalcap,Power,227.64,1.0,MW
+C010,Synthetic Power 10,A019,XX,Synthetic Power 10 coalcap,2028,0.9000,coalcap,Power,218.53,1.0,MW
+C010,Synthetic Power 10,A019,XX,Synthetic Power 10 coalcap,2029,0.9000,coalcap,Power,209.79,1.0,MW
+C010,Synthetic Power 10,A019,XX,Synthetic Power 10 coalcap,2030,0.9000,coalcap,Power,201.40,1.0,MW
+C010,Synthetic Power 10,A020,XX,Synthetic Power 10 renewablescap,2025,0.0000,renewablescap,Power,133.00,1.0,MW
+C010,Synthetic Power 10,A020,XX,Synthetic Power 10 renewablescap,2026,0.0000,renewablescap,Power,143.64,1.0,MW
+C010,Synthetic Power 10,A020,XX,Synthetic Power 10 renewablescap,2027,0.0000,renewablescap,Power,155.13,1.0,MW
+C010,Synthetic Power 10,A020,XX,Synthetic Power 10 renewablescap,2028,0.0000,renewablescap,Power,167.54,1.0,MW
+C010,Synthetic Power 10,A020,XX,Synthetic Power 10 renewablescap,2029,0.0000,renewablescap,Power,180.95,1.0,MW
+C010,Synthetic Power 10,A020,XX,Synthetic Power 10 renewablescap,2030,0.0000,renewablescap,Power,195.42,1.0,MW
+C011,Synthetic Power 11,A021,XX,Synthetic Power 11 gascap,2025,0.4000,gascap,Power,240.00,1.0,MW
+C011,Synthetic Power 11,A021,XX,Synthetic Power 11 gascap,2026,0.4000,gascap,Power,235.20,1.0,MW
+C011,Synthetic Power 11,A021,XX,Synthetic Power 11 gascap,2027,0.4000,gascap,Power,230.50,1.0,MW
+C011,Synthetic Power 11,A021,XX,Synthetic Power 11 gascap,2028,0.4000,gascap,Power,225.89,1.0,MW
+C011,Synthetic Power 11,A021,XX,Synthetic Power 11 gascap,2029,0.4000,gascap,Power,221.37,1.0,MW
+C011,Synthetic Power 11,A021,XX,Synthetic Power 11 gascap,2030,0.4000,gascap,Power,216.94,1.0,MW
+C011,Synthetic Power 11,A022,XX,Synthetic Power 11 renewablescap,2025,0.0000,renewablescap,Power,200.00,1.0,MW
+C011,Synthetic Power 11,A022,XX,Synthetic Power 11 renewablescap,2026,0.0000,renewablescap,Power,220.00,1.0,MW
+C011,Synthetic Power 11,A022,XX,Synthetic Power 11 renewablescap,2027,0.0000,renewablescap,Power,242.00,1.0,MW
+C011,Synthetic Power 11,A022,XX,Synthetic Power 11 renewablescap,2028,0.0000,renewablescap,Power,266.20,1.0,MW
+C011,Synthetic Power 11,A022,XX,Synthetic Power 11 renewablescap,2029,0.0000,renewablescap,Power,292.82,1.0,MW
+C011,Synthetic Power 11,A022,XX,Synthetic Power 11 renewablescap,2030,0.0000,renewablescap,Power,322.10,1.0,MW
+C012,Synthetic Power 12,A023,XX,Synthetic Power 12 renewablescap,2025,0.0000,renewablescap,Power,187.00,1.0,MW
+C012,Synthetic Power 12,A023,XX,Synthetic Power 12 renewablescap,2026,0.0000,renewablescap,Power,203.83,1.0,MW
+C012,Synthetic Power 12,A023,XX,Synthetic Power 12 renewablescap,2027,0.0000,renewablescap,Power,222.17,1.0,MW
+C012,Synthetic Power 12,A023,XX,Synthetic Power 12 renewablescap,2028,0.0000,renewablescap,Power,242.17,1.0,MW
+C012,Synthetic Power 12,A023,XX,Synthetic Power 12 renewablescap,2029,0.0000,renewablescap,Power,263.97,1.0,MW
+C012,Synthetic Power 12,A023,XX,Synthetic Power 12 renewablescap,2030,0.0000,renewablescap,Power,287.72,1.0,MW
+C012,Synthetic Power 12,A024,XX,Synthetic Power 12 hydrocap,2025,0.0000,hydrocap,Power,136.00,1.0,MW
+C012,Synthetic Power 12,A024,XX,Synthetic Power 12 hydrocap,2026,0.0000,hydrocap,Power,137.36,1.0,MW
+C012,Synthetic Power 12,A024,XX,Synthetic Power 12 hydrocap,2027,0.0000,hydrocap,Power,138.73,1.0,MW
+C012,Synthetic Power 12,A024,XX,Synthetic Power 12 hydrocap,2028,0.0000,hydrocap,Power,140.12,1.0,MW
+C012,Synthetic Power 12,A024,XX,Synthetic Power 12 hydrocap,2029,0.0000,hydrocap,Power,141.52,1.0,MW
+C012,Synthetic Power 12,A024,XX,Synthetic Power 12 hydrocap,2030,0.0000,hydrocap,Power,142.94,1.0,MW
+C013,Synthetic Auto 01,A025,XX,Synthetic Auto 01 ice,2025,0.1800,ice,Automotive,4032.00,1.0,# vehicles
+C013,Synthetic Auto 01,A025,XX,Synthetic Auto 01 ice,2026,0.1800,ice,Automotive,3991.68,1.0,# vehicles
+C013,Synthetic Auto 01,A025,XX,Synthetic Auto 01 ice,2027,0.1800,ice,Automotive,3951.76,1.0,# vehicles
+C013,Synthetic Auto 01,A025,XX,Synthetic Auto 01 ice,2028,0.1800,ice,Automotive,3912.25,1.0,# vehicles
+C013,Synthetic Auto 01,A025,XX,Synthetic Auto 01 ice,2029,0.1800,ice,Automotive,3873.12,1.0,# vehicles
+C013,Synthetic Auto 01,A025,XX,Synthetic Auto 01 ice,2030,0.1800,ice,Automotive,3834.39,1.0,# vehicles
+C013,Synthetic Auto 01,A026,XX,Synthetic Auto 01 hybrid,2025,0.1000,hybrid,Automotive,1152.00,1.0,# vehicles
+C013,Synthetic Auto 01,A026,XX,Synthetic Auto 01 hybrid,2026,0.1000,hybrid,Automotive,1198.08,1.0,# vehicles
+C013,Synthetic Auto 01,A026,XX,Synthetic Auto 01 hybrid,2027,0.1000,hybrid,Automotive,1246.00,1.0,# vehicles
+C013,Synthetic Auto 01,A026,XX,Synthetic Auto 01 hybrid,2028,0.1000,hybrid,Automotive,1295.84,1.0,# vehicles
+C013,Synthetic Auto 01,A026,XX,Synthetic Auto 01 hybrid,2029,0.1000,hybrid,Automotive,1347.68,1.0,# vehicles
+C013,Synthetic Auto 01,A026,XX,Synthetic Auto 01 hybrid,2030,0.1000,hybrid,Automotive,1401.58,1.0,# vehicles
+C014,Synthetic Auto 02,A027,XX,Synthetic Auto 02 ice,2025,0.1800,ice,Automotive,3672.00,1.0,# vehicles
+C014,Synthetic Auto 02,A027,XX,Synthetic Auto 02 ice,2026,0.1800,ice,Automotive,3525.12,1.0,# vehicles
+C014,Synthetic Auto 02,A027,XX,Synthetic Auto 02 ice,2027,0.1800,ice,Automotive,3384.12,1.0,# vehicles
+C014,Synthetic Auto 02,A027,XX,Synthetic Auto 02 ice,2028,0.1800,ice,Automotive,3248.75,1.0,# vehicles
+C014,Synthetic Auto 02,A027,XX,Synthetic Auto 02 ice,2029,0.1800,ice,Automotive,3118.80,1.0,# vehicles
+C014,Synthetic Auto 02,A027,XX,Synthetic Auto 02 ice,2030,0.1800,ice,Automotive,2994.05,1.0,# vehicles
+C014,Synthetic Auto 02,A028,XX,Synthetic Auto 02 electric,2025,0.0000,electric,Automotive,1020.00,1.0,# vehicles
+C014,Synthetic Auto 02,A028,XX,Synthetic Auto 02 electric,2026,0.0000,electric,Automotive,1173.00,1.0,# vehicles
+C014,Synthetic Auto 02,A028,XX,Synthetic Auto 02 electric,2027,0.0000,electric,Automotive,1348.95,1.0,# vehicles
+C014,Synthetic Auto 02,A028,XX,Synthetic Auto 02 electric,2028,0.0000,electric,Automotive,1551.29,1.0,# vehicles
+C014,Synthetic Auto 02,A028,XX,Synthetic Auto 02 electric,2029,0.0000,electric,Automotive,1783.99,1.0,# vehicles
+C014,Synthetic Auto 02,A028,XX,Synthetic Auto 02 electric,2030,0.0000,electric,Automotive,2051.58,1.0,# vehicles
+C015,Synthetic Auto 03,A029,XX,Synthetic Auto 03 hybrid,2025,0.1000,hybrid,Automotive,1620.00,1.0,# vehicles
+C015,Synthetic Auto 03,A029,XX,Synthetic Auto 03 hybrid,2026,0.1000,hybrid,Automotive,1701.00,1.0,# vehicles
+C015,Synthetic Auto 03,A029,XX,Synthetic Auto 03 hybrid,2027,0.1000,hybrid,Automotive,1786.05,1.0,# vehicles
+C015,Synthetic Auto 03,A029,XX,Synthetic Auto 03 hybrid,2028,0.1000,hybrid,Automotive,1875.35,1.0,# vehicles
+C015,Synthetic Auto 03,A029,XX,Synthetic Auto 03 hybrid,2029,0.1000,hybrid,Automotive,1969.12,1.0,# vehicles
+C015,Synthetic Auto 03,A029,XX,Synthetic Auto 03 hybrid,2030,0.1000,hybrid,Automotive,2067.58,1.0,# vehicles
+C015,Synthetic Auto 03,A030,XX,Synthetic Auto 03 electric,2025,0.0000,electric,Automotive,1440.00,1.0,# vehicles
+C015,Synthetic Auto 03,A030,XX,Synthetic Auto 03 electric,2026,0.0000,electric,Automotive,1699.20,1.0,# vehicles
+C015,Synthetic Auto 03,A030,XX,Synthetic Auto 03 electric,2027,0.0000,electric,Automotive,2005.06,1.0,# vehicles
+C015,Synthetic Auto 03,A030,XX,Synthetic Auto 03 electric,2028,0.0000,electric,Automotive,2365.97,1.0,# vehicles
+C015,Synthetic Auto 03,A030,XX,Synthetic Auto 03 electric,2029,0.0000,electric,Automotive,2791.84,1.0,# vehicles
+C015,Synthetic Auto 03,A030,XX,Synthetic Auto 03 electric,2030,0.0000,electric,Automotive,3294.37,1.0,# vehicles
+C016,Synthetic Auto 04,A031,XX,Synthetic Auto 04 ice,2025,0.1800,ice,Automotive,2688.00,1.0,# vehicles
+C016,Synthetic Auto 04,A031,XX,Synthetic Auto 04 ice,2026,0.1800,ice,Automotive,2526.72,1.0,# vehicles
+C016,Synthetic Auto 04,A031,XX,Synthetic Auto 04 ice,2027,0.1800,ice,Automotive,2375.12,1.0,# vehicles
+C016,Synthetic Auto 04,A031,XX,Synthetic Auto 04 ice,2028,0.1800,ice,Automotive,2232.61,1.0,# vehicles
+C016,Synthetic Auto 04,A031,XX,Synthetic Auto 04 ice,2029,0.1800,ice,Automotive,2098.65,1.0,# vehicles
+C016,Synthetic Auto 04,A031,XX,Synthetic Auto 04 ice,2030,0.1800,ice,Automotive,1972.73,1.0,# vehicles
+C016,Synthetic Auto 04,A032,XX,Synthetic Auto 04 electric,2025,0.0000,electric,Automotive,1344.00,1.0,# vehicles
+C016,Synthetic Auto 04,A032,XX,Synthetic Auto 04 electric,2026,0.0000,electric,Automotive,1612.80,1.0,# vehicles
+C016,Synthetic Auto 04,A032,XX,Synthetic Auto 04 electric,2027,0.0000,electric,Automotive,1935.36,1.0,# vehicles
+C016,Synthetic Auto 04,A032,XX,Synthetic Auto 04 electric,2028,0.0000,electric,Automotive,2322.43,1.0,# vehicles
+C016,Synthetic Auto 04,A032,XX,Synthetic Auto 04 electric,2029,0.0000,electric,Automotive,2786.92,1.0,# vehicles
+C016,Synthetic Auto 04,A032,XX,Synthetic Auto 04 electric,2030,0.0000,electric,Automotive,3344.30,1.0,# vehicles
+C017,Synthetic Auto 05,A033,XX,Synthetic Auto 05 ice,2025,0.1800,ice,Automotive,4284.00,1.0,# vehicles
+C017,Synthetic Auto 05,A033,XX,Synthetic Auto 05 ice,2026,0.1800,ice,Automotive,4241.16,1.0,# vehicles
+C017,Synthetic Auto 05,A033,XX,Synthetic Auto 05 ice,2027,0.1800,ice,Automotive,4198.75,1.0,# vehicles
+C017,Synthetic Auto 05,A033,XX,Synthetic Auto 05 ice,2028,0.1800,ice,Automotive,4156.76,1.0,# vehicles
+C017,Synthetic Auto 05,A033,XX,Synthetic Auto 05 ice,2029,0.1800,ice,Automotive,4115.19,1.0,# vehicles
+C017,Synthetic Auto 05,A033,XX,Synthetic Auto 05 ice,2030,0.1800,ice,Automotive,4074.04,1.0,# vehicles
+C017,Synthetic Auto 05,A034,XX,Synthetic Auto 05 hybrid,2025,0.1000,hybrid,Automotive,1224.00,1.0,# vehicles
+C017,Synthetic Auto 05,A034,XX,Synthetic Auto 05 hybrid,2026,0.1000,hybrid,Automotive,1272.96,1.0,# vehicles
+C017,Synthetic Auto 05,A034,XX,Synthetic Auto 05 hybrid,2027,0.1000,hybrid,Automotive,1323.88,1.0,# vehicles
+C017,Synthetic Auto 05,A034,XX,Synthetic Auto 05 hybrid,2028,0.1000,hybrid,Automotive,1376.83,1.0,# vehicles
+C017,Synthetic Auto 05,A034,XX,Synthetic Auto 05 hybrid,2029,0.1000,hybrid,Automotive,1431.91,1.0,# vehicles
+C017,Synthetic Auto 05,A034,XX,Synthetic Auto 05 hybrid,2030,0.1000,hybrid,Automotive,1489.18,1.0,# vehicles
+C018,Synthetic Auto 06,A035,XX,Synthetic Auto 06 ice,2025,0.1800,ice,Automotive,3240.00,1.0,# vehicles
+C018,Synthetic Auto 06,A035,XX,Synthetic Auto 06 ice,2026,0.1800,ice,Automotive,3110.40,1.0,# vehicles
+C018,Synthetic Auto 06,A035,XX,Synthetic Auto 06 ice,2027,0.1800,ice,Automotive,2985.98,1.0,# vehicles
+C018,Synthetic Auto 06,A035,XX,Synthetic Auto 06 ice,2028,0.1800,ice,Automotive,2866.54,1.0,# vehicles
+C018,Synthetic Auto 06,A035,XX,Synthetic Auto 06 ice,2029,0.1800,ice,Automotive,2751.88,1.0,# vehicles
+C018,Synthetic Auto 06,A035,XX,Synthetic Auto 06 ice,2030,0.1800,ice,Automotive,2641.81,1.0,# vehicles
+C018,Synthetic Auto 06,A036,XX,Synthetic Auto 06 electric,2025,0.0000,electric,Automotive,900.00,1.0,# vehicles
+C018,Synthetic Auto 06,A036,XX,Synthetic Auto 06 electric,2026,0.0000,electric,Automotive,1035.00,1.0,# vehicles
+C018,Synthetic Auto 06,A036,XX,Synthetic Auto 06 electric,2027,0.0000,electric,Automotive,1190.25,1.0,# vehicles
+C018,Synthetic Auto 06,A036,XX,Synthetic Auto 06 electric,2028,0.0000,electric,Automotive,1368.79,1.0,# vehicles
+C018,Synthetic Auto 06,A036,XX,Synthetic Auto 06 electric,2029,0.0000,electric,Automotive,1574.11,1.0,# vehicles
+C018,Synthetic Auto 06,A036,XX,Synthetic Auto 06 electric,2030,0.0000,electric,Automotive,1810.22,1.0,# vehicles
+C019,Synthetic Auto 07,A037,XX,Synthetic Auto 07 hybrid,2025,0.1000,hybrid,Automotive,1728.00,1.0,# vehicles
+C019,Synthetic Auto 07,A037,XX,Synthetic Auto 07 hybrid,2026,0.1000,hybrid,Automotive,1814.40,1.0,# vehicles
+C019,Synthetic Auto 07,A037,XX,Synthetic Auto 07 hybrid,2027,0.1000,hybrid,Automotive,1905.12,1.0,# vehicles
+C019,Synthetic Auto 07,A037,XX,Synthetic Auto 07 hybrid,2028,0.1000,hybrid,Automotive,2000.38,1.0,# vehicles
+C019,Synthetic Auto 07,A037,XX,Synthetic Auto 07 hybrid,2029,0.1000,hybrid,Automotive,2100.39,1.0,# vehicles
+C019,Synthetic Auto 07,A037,XX,Synthetic Auto 07 hybrid,2030,0.1000,hybrid,Automotive,2205.41,1.0,# vehicles
+C019,Synthetic Auto 07,A038,XX,Synthetic Auto 07 electric,2025,0.0000,electric,Automotive,1536.00,1.0,# vehicles
+C019,Synthetic Auto 07,A038,XX,Synthetic Auto 07 electric,2026,0.0000,electric,Automotive,1812.48,1.0,# vehicles
+C019,Synthetic Auto 07,A038,XX,Synthetic Auto 07 electric,2027,0.0000,electric,Automotive,2138.73,1.0,# vehicles
+C019,Synthetic Auto 07,A038,XX,Synthetic Auto 07 electric,2028,0.0000,electric,Automotive,2523.70,1.0,# vehicles
+C019,Synthetic Auto 07,A038,XX,Synthetic Auto 07 electric,2029,0.0000,electric,Automotive,2977.96,1.0,# vehicles
+C019,Synthetic Auto 07,A038,XX,Synthetic Auto 07 electric,2030,0.0000,electric,Automotive,3514.00,1.0,# vehicles
+C020,Synthetic Auto 08,A039,XX,Synthetic Auto 08 ice,2025,0.1800,ice,Automotive,2856.00,1.0,# vehicles
+C020,Synthetic Auto 08,A039,XX,Synthetic Auto 08 ice,2026,0.1800,ice,Automotive,2684.64,1.0,# vehicles
+C020,Synthetic Auto 08,A039,XX,Synthetic Auto 08 ice,2027,0.1800,ice,Automotive,2523.56,1.0,# vehicles
+C020,Synthetic Auto 08,A039,XX,Synthetic Auto 08 ice,2028,0.1800,ice,Automotive,2372.15,1.0,# vehicles
+C020,Synthetic Auto 08,A039,XX,Synthetic Auto 08 ice,2029,0.1800,ice,Automotive,2229.82,1.0,# vehicles
+C020,Synthetic Auto 08,A039,XX,Synthetic Auto 08 ice,2030,0.1800,ice,Automotive,2096.03,1.0,# vehicles
+C020,Synthetic Auto 08,A040,XX,Synthetic Auto 08 electric,2025,0.0000,electric,Automotive,1428.00,1.0,# vehicles
+C020,Synthetic Auto 08,A040,XX,Synthetic Auto 08 electric,2026,0.0000,electric,Automotive,1713.60,1.0,# vehicles
+C020,Synthetic Auto 08,A040,XX,Synthetic Auto 08 electric,2027,0.0000,electric,Automotive,2056.32,1.0,# vehicles
+C020,Synthetic Auto 08,A040,XX,Synthetic Auto 08 electric,2028,0.0000,electric,Automotive,2467.58,1.0,# vehicles
+C020,Synthetic Auto 08,A040,XX,Synthetic Auto 08 electric,2029,0.0000,electric,Automotive,2961.10,1.0,# vehicles
+C020,Synthetic Auto 08,A040,XX,Synthetic Auto 08 electric,2030,0.0000,electric,Automotive,3553.32,1.0,# vehicles

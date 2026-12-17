@@ -1,0 +1,147 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Scan full history for secrets
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+      - name: Scan tracked files and full history for client names
+        env:
+          DENYLIST_CONTENT: ${{ secrets.GTA_DENYLIST }}
+        run: |
+          if [ -z "$DENYLIST_CONTENT" ]; then
+            echo "::error::GTA_DENYLIST secret is not set"
+            exit 1
+          fi
+          printf '%s\n' "$DENYLIST_CONTENT" > "$RUNNER_TEMP/denylist.txt"
+          git log -p --text --format=%B > "$RUNNER_TEMP/history.txt"
+          { git ls-files -z; printf '%s\0' "$RUNNER_TEMP/history.txt"; } \
+            | GTA_DENYLIST="$RUNNER_TEMP/denylist.txt" xargs -0 python3 scripts/scan_denylist.py
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes -r requirements-test.txt
+          "$RUNNER_TEMP/venv/bin/python" -m pytest tests -q
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install pinned tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes -r requirements-test.txt -r requirements-dev.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: ruff
+        run: ruff check hub adapters scripts tests && ruff format --check hub adapters scripts tests
+      - name: pyright strict
+        run: pyright
+      - name: vulture (dead code)
+        run: vulture hub adapters scripts tests --min-confidence 80
+      - name: import-linter (module boundaries)
+        run: lint-imports
+        env:
+          PYTHONPATH: adapters/pysam:adapters/reopt-api:adapters/opendss-hca
+      - name: deptry (unused or missing dependencies)
+        run: |
+          deptry .
+          (cd adapters/pysam && deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM)
+          (cd adapters/reopt-api && deptry . --requirements-files requirements.in --known-first-party gta_reopt_api)
+          (cd adapters/opendss-hca && deptry . --requirements-files requirements.in --known-first-party gta_opendss_hca --package-module-name-map dss-python=dss)
+
+  pr-size:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Warn on PRs over 400 changed lines (DEC-018)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --numstat "$BASE_SHA"...HEAD -- . ':(exclude)requirements-*.txt' \
+            | awk '{ s += $1 + $2 } END { print s + 0 }')
+          echo "Changed lines (lock files excluded): $changed"
+          if [ "$changed" -gt 400 ]; then
+            echo "::warning::This PR changes $changed lines (budget ~400, DEC-018). Say why in the PR summary or split it."
+          fi
+
+  docker-adapters:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes -r requirements-test.txt
+      - name: Pull each Docker adapter's pinned image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+          "$RUNNER_TEMP/venv/bin/python" scripts/docker_images.py \
+            | xargs -r -n1 docker pull
+      - name: Run the Docker adapters' engine tests
+        env:
+          GTA_REQUIRE_DOCKER: "1"
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest tests/adapters -m docker -q -rs'
+
+  r-engines-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/tukucorp/gta-r-engines
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build gta-r-engines image
+        run: docker build -t "$IMAGE:${GITHUB_SHA}" docker/gta-r-engines
+      - name: Smoke-test pinned R packages in a locked-down container
+        run: |
+          docker run --rm --network=none --read-only --tmpfs /tmp \
+            --cap-drop=ALL --security-opt=no-new-privileges --user 65534:65534 \
+            "$IMAGE:${GITHUB_SHA}" \
+            Rscript -e '
+              pkgs <- c("r2dii.data", "r2dii.match", "r2dii.analysis", "r2dii.plot", "pacta.loanbook", "trisk.model", "jsonlite")
+              invisible(lapply(pkgs, library, character.only = TRUE))
+              stopifnot(identical(system.file("testdata", package = "trisk.model"), ""))
+              cat(paste(pkgs, vapply(pkgs, function(p) as.character(packageVersion(p)), character(1)), sep = "=", collapse = " "), "\n")
+            '
+      - name: Push image to GHCR and print digest
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+          docker push "$IMAGE:${GITHUB_SHA}"
+          digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:${GITHUB_SHA}")
+          echo "Published image digest: $digest"
+          echo "Published image digest: \`$digest\`" >> "$GITHUB_STEP_SUMMARY"

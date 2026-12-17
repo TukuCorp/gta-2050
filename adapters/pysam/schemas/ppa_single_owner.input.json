@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pysam ppa_single_owner inputs",
+  "description": "A PV system's hourly generation, its costs and an offered PPA price. Money is USD; rates are fractions (0.08 is 8 %).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["system_capacity_kw", "installed_cost", "ppa_price_per_kwh", "target_irr"],
+  "oneOf": [{ "required": ["generation_kw"] }, { "required": ["generation_profile"] }],
+  "dependentRequired": { "generation_pointer": ["generation_profile"] },
+  "properties": {
+    "system_capacity_kw": {
+      "description": "AC nameplate capacity.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "generation_kw": {
+      "description": "Hourly AC generation for one year, 8760 values in kW.",
+      "type": "array",
+      "minItems": 8760,
+      "maxItems": 8760,
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "generation_profile": {
+      "description": "CSV file with one generation_kw column and 8760 hourly rows in kW. With generation_pointer, a JSON file instead, such as an earlier run's raw result (run_<id>/raw_result.json).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "generation_pointer": {
+      "description": "JSON Pointer (RFC 6901) to the 8760-value hourly series inside the generation_profile JSON file, for example /outputs/PV/production_factor_series in a REopt raw result.",
+      "type": "string",
+      "pattern": "^(/([^~/]|~[01])*)+$"
+    },
+    "generation_per_kw": {
+      "description": "The series is per kW of capacity (a production factor), so each value is multiplied by system_capacity_kw. Give system_capacity_kw on the same basis as the series: for REopt's production_factor_series, its PV size_kw (DC).",
+      "type": "boolean",
+      "default": false
+    },
+    "installed_cost": {
+      "description": "Total installed cost.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "om_cost_per_kw_year": {
+      "description": "Fixed operations and maintenance cost per kW of capacity per year.",
+      "type": "number",
+      "minimum": 0,
+      "default": 20
+    },
+    "ppa_price_per_kwh": {
+      "description": "The offered PPA price in the first year.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "ppa_escalation": {
+      "description": "Yearly escalation of the PPA price.",
+      "type": "number",
+      "minimum": -0.1,
+      "maximum": 0.2,
+      "default": 0
+    },
+    "target_irr": {
+      "description": "The owner's after-tax target IRR over the analysis period.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.5
+    },
+    "analysis_period_years": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 40,
+      "default": 25
+    },
+    "degradation_per_year": {
+      "description": "Yearly loss of generation.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05,
+      "default": 0.005
+    }
+  }
+}

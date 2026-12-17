@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "opendss-hca node_hosting_capacity result",
+  "description": "Per-node hosting capacity summarized across the feeder; the per-node values are in the raw result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feeder",
+    "nodes_tested",
+    "pv_hosting_capacity_kw",
+    "pv_binding_limit_counts",
+    "storage_hosting_capacity_kw",
+    "storage_binding_limit_counts"
+  ],
+  "$defs": {
+    "spread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "median", "max"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "median": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 }
+      }
+    },
+    "counts": {
+      "description": "How many nodes stopped on each limit.",
+      "type": "object",
+      "propertyNames": {
+        "enum": ["overvoltage", "undervoltage", "thermal", "not_converged", "max_kw_reached"]
+      },
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    }
+  },
+  "properties": {
+    "feeder": { "type": "string" },
+    "nodes_tested": { "type": "integer", "minimum": 1 },
+    "pv_hosting_capacity_kw": { "$ref": "#/$defs/spread" },
+    "pv_binding_limit_counts": { "$ref": "#/$defs/counts" },
+    "storage_hosting_capacity_kw": { "$ref": "#/$defs/spread" },
+    "storage_binding_limit_counts": { "$ref": "#/$defs/counts" }
+  }
+}

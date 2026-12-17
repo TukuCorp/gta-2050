@@ -1,0 +1,24 @@
+name: Feature
+description: Propose a change to gta
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: mod
+    attributes:
+      label: Could this be a mod instead?
+      description: Mods live in your own repo and need no change to gta.
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Did you use AI to write this request?
+      options:
+        - "No"
+        - "Yes, and I checked it myself"
+    validations:
+      required: true

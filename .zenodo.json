@@ -1,0 +1,8 @@
+{
+  "title": "gta-2050: green-transition-anything",
+  "upload_type": "software",
+  "description": "One MCP hub that lets AI agents run open-source energy-transition and climate-finance tools, with a full provenance record behind every number.",
+  "creators": [{ "name": "The gta Authors" }],
+  "license": "MIT",
+  "keywords": ["climate finance", "energy transition", "model context protocol", "provenance"]
+}

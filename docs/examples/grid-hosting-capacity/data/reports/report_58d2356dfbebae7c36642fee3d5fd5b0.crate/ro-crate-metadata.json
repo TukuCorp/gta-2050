@@ -1,0 +1,122 @@
+{
+ "@context": [
+  "https://w3id.org/ro/crate/1.3/context",
+  "https://w3id.org/ro/terms/workflow-run/context"
+ ],
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   },
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.3"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "How much rooftop PV and battery storage can each node of the synthetic 25-bus feeder take?",
+   "description": "How gta-2050 0.1.0a1 made report_58d2356dfbebae7c36642fee3d5fd5b0.html: each run in its lineage, its engine, and the files it used and made. A file's localPath is its path from the gta data root; the files are not copied into this crate.",
+   "datePublished": "2026-11-28T13:30:42.466Z",
+   "license": "gta grants no licence for these results; an input's licence, if known, is on its file.",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/wfrun/process/0.6"
+   },
+   "mainEntity": {
+    "@id": "#reports/report_58d2356dfbebae7c36642fee3d5fd5b0.html"
+   },
+   "mentions": [
+    {
+     "@id": "#run_a3ea651fdda206f223055e0864c1f5e4"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "#reports/report_58d2356dfbebae7c36642fee3d5fd5b0.html"
+    },
+    {
+     "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/input.json"
+    },
+    {
+     "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/evidence.json"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.6",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.6"
+  },
+  {
+   "@id": "#reports/report_58d2356dfbebae7c36642fee3d5fd5b0.html",
+   "@type": "File",
+   "name": "report_58d2356dfbebae7c36642fee3d5fd5b0.html",
+   "sha256": "58f1c758a0e21bd53c7dab6e92f5f68575bd2bcabb1d0ec2ee100775d717d948",
+   "encodingFormat": "text/html",
+   "localPath": "reports/report_58d2356dfbebae7c36642fee3d5fd5b0.html"
+  },
+  {
+   "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "33937d236752d623a3e15a6796fe9ac73cd0ddcc72a8b968ab61e96754e9ccfc",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_a3ea651fdda206f223055e0864c1f5e4/input.json"
+  },
+  {
+   "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "391170277b5ff1c369fefc1b1c349d03e2764ccbdeff55f4cdc8276447eee558",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_a3ea651fdda206f223055e0864c1f5e4/raw_result.json"
+  },
+  {
+   "@id": "#engine-OpenDSS%20%28DSS-Python%29%200.15.7",
+   "@type": "SoftwareApplication",
+   "name": "OpenDSS (DSS-Python)",
+   "softwareVersion": "0.15.7"
+  },
+  {
+   "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "3978fdabf15e4419a20411557fb29bca6bd16e15e10ccb4f3c828021af795d87",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_a3ea651fdda206f223055e0864c1f5e4/evidence.json"
+  },
+  {
+   "@id": "#run_a3ea651fdda206f223055e0864c1f5e4",
+   "@type": "CreateAction",
+   "name": "opendss-hca node_hosting_capacity (run_a3ea651fdda206f223055e0864c1f5e4)",
+   "description": "Run by the opendss-hca 0.1.0 adapter (built in), content hash 72bcb211712269258f885a7f7b512d8bc1dce2799d9713e1929eb61ef11e9a00. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-OpenDSS%20%28DSS-Python%29%200.15.7"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/input.json"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/raw_result.json"
+    }
+   ],
+   "startTime": "2026-11-28T13:26:52.263Z",
+   "endTime": "2026-11-28T13:27:42.089Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_a3ea651fdda206f223055e0864c1f5e4/evidence.json"
+   }
+  }
+ ]
+}

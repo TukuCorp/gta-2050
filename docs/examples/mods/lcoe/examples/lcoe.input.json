@@ -1,0 +1,7 @@
+{
+  "capital_cost": 1000000,
+  "annual_operating_cost": 15000,
+  "annual_energy_kwh": 1500000,
+  "discount_rate": 0.07,
+  "life_years": 25
+}

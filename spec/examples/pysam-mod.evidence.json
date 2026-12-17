@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1",
+  "evidence_id": "run_a7d6f03d526834f2d32d99531a6634af",
+  "entity": {
+    "normalized_result": {
+      "owner_irr": 0.081,
+      "ppa_price_for_target_irr_per_kwh": 0.097,
+      "target_irr": 0.08,
+      "currency": "USD"
+    },
+    "raw_result": {
+      "path": "raw_result.json",
+      "sha256": "af45045327845ba7c1983dc2f8776a718e0a4de5a654f9da6c03b1ab31df47f0",
+      "media_type": "application/json"
+    }
+  },
+  "activity": {
+    "run_id": "run_a7d6f03d526834f2d32d99531a6634af",
+    "run_type": "ppa_single_owner",
+    "adapter": {
+      "name": "my-ppa-pricing",
+      "version": "0.2.0",
+      "origin": "mod",
+      "content_hash": "80a3234b33c34c2c125329d050bcff05aaac270571881384162a365c9b9c923c"
+    },
+    "engine": {
+      "name": "PySAM (NLR-PySAM)",
+      "version": "8.0.0"
+    },
+    "started_at": "2026-11-14T09:45:02Z",
+    "ended_at": "2026-11-14T09:45:09Z",
+    "status": "succeeded"
+  },
+  "agent": {
+    "software": {
+      "name": "gta-2050",
+      "version": "0.1.0a1"
+    },
+    "client": {
+      "name": "example-mcp-client"
+    }
+  },
+  "used": [
+    {
+      "role": "system_sizes",
+      "sha256": "ab61711c0bc8e7172db53383afad3c82f84327b836ef3c2fd12894ff2d6d2811",
+      "media_type": "application/json",
+      "path": "runs/run_08914cb7e18e955541382545b0cbc35e/normalized_result.json"
+    },
+    {
+      "role": "financial_inputs",
+      "sha256": "491246dcf8587114428ac6db19d632f109f812f1ef947a06227bfbeac6d6c244",
+      "media_type": "application/json",
+      "path": "inputs/491246dcf8587114428ac6db19d632f109f812f1ef947a06227bfbeac6d6c244/finance.json",
+      "licence": "CC0-1.0"
+    }
+  ],
+  "wasDerivedFrom": [
+    "run_08914cb7e18e955541382545b0cbc35e"
+  ],
+  "assumptions": [
+    "Target owner IRR 8 %",
+    "Generic tax and incentive inputs"
+  ],
+  "warnings": [],
+  "methodology": [
+    {
+      "name": "SAM Single Owner financial model",
+      "url": "https://sam.nlr.gov"
+    }
+  ],
+  "limitations_note": "These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. Single Owner model only; generic tax inputs."
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reopt-api onsite_ppa result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pv_kw",
+    "storage_kw",
+    "storage_kwh",
+    "year_one_pv_kwh",
+    "annual_payment_to_owner",
+    "implied_ppa_price_per_kwh",
+    "offtaker_npv",
+    "currency"
+  ],
+  "properties": {
+    "pv_kw": { "description": "Optimal PV size, kW DC.", "type": "number", "minimum": 0 },
+    "storage_kw": { "description": "Optimal battery power.", "type": "number", "minimum": 0 },
+    "storage_kwh": { "description": "Optimal battery energy capacity.", "type": "number", "minimum": 0 },
+    "year_one_pv_kwh": { "description": "PV energy produced in the first year.", "type": "number", "minimum": 0 },
+    "annual_payment_to_owner": {
+      "description": "The level annual payment from the offtaker to the owner that gives the owner its discount rate.",
+      "type": "number"
+    },
+    "implied_ppa_price_per_kwh": {
+      "description": "The annual payment divided by first-year PV energy; not a contract price. Null when the system has no PV.",
+      "type": ["number", "null"]
+    },
+    "offtaker_npv": {
+      "description": "The offtaker's net present value over the analysis period, against keeping today's bill.",
+      "type": "number"
+    },
+    "currency": { "const": "USD" }
+  }
+}

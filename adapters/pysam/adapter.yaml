@@ -1,0 +1,24 @@
+schema_version: "0.1"
+name: pysam
+version: 0.1.0
+description: Prices a PPA offer from the owner's side with SAM's Single Owner financial model, using PySAM.
+engine:
+  name: PySAM (NLR-PySAM)
+  version: ">=8,<9"
+  licence: BSD-3-Clause
+  source: https://github.com/NatLabRockies/pysam
+runtime:
+  kind: python
+command: [python, -m, gta_pysam]
+run_types:
+  - name: ppa_single_owner
+    description: Owner cash flows, IRR and the PPA price needed to reach a target return for a given system. Generation comes from an hourly 8760 `generation_kw` series, a staged CSV profile, or a series inside a JSON file such as an earlier run's raw result, named by `generation_pointer` and optionally per kW of capacity; the adapter does not model the plant.
+    input_schema: schemas/ppa_single_owner.input.json
+    result_schema: schemas/ppa_single_owner.result.json
+    timeout_seconds: 300
+methodology:
+  - name: SAM Single Owner financial model
+    url: https://sam.nlr.gov
+limitations:
+  - Single Owner model only; partnership flips and sale-leasebacks are not covered.
+  - Tax and incentive inputs are generic and must be replaced with the project's own.

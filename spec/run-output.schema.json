@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TukuCorp/gta-2050/main/spec/run-output.schema.json",
+  "title": "gta-2050 adapter run output",
+  "description": "What an adapter CLI prints to stdout when a run ends. The hub builds the Evidence record from it and adds every audit-trail field itself, so an adapter has no way to write or omit them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "engine_version",
+    "assumptions",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed"
+      ]
+    },
+    "engine_version": {
+      "description": "Exact engine version (or API version) used for this run.",
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_result": {
+      "description": "The result in the shape of the run type's result_schema.",
+      "type": "object"
+    },
+    "raw_result": {
+      "description": "The engine's untouched output, written to the run's output folder with secrets removed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "media_type"
+      ],
+      "properties": {
+        "path": {
+          "description": "A file name inside the run folder.",
+          "type": "string",
+          "pattern": "^(?!\\.\\.?$)[A-Za-z0-9_.-]+(?![\\s\\S])",
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "\\n"
+              },
+              {
+                "pattern": "(^|/)([cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][0-9]|[lL][pP][tT][0-9])(\\.[^/]*)?(/|$)"
+              }
+            ]
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "media_type": {
+          "type": "string"
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000
+      },
+      "maxItems": 200
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000
+      },
+      "maxItems": 200
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 4000
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "succeeded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "normalized_result",
+          "raw_result"
+        ],
+        "not": {
+          "required": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    }
+  ]
+}

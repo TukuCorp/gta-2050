@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>gta Design Game Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one engineering-notebook column; a stepper spine, then diagram panels and compact boards. */
+:root{
+  --bg:#F2F5F3; --panel:#FFFFFF; --fg:#16211E; --muted:#5B6964; --line:#D3DCD8;
+  --accent:#1E6B58; --accent-soft:#DCEDE6; --open:#B87A12; --open-soft:#F6EBD5; --later:#8A9691;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1513; --panel:#16201D; --fg:#E2EAE6; --muted:#97A5A0; --line:#2A3833;
+  --accent:#5BC2A2; --accent-soft:#1C3A31; --open:#E2A94B; --open-soft:#3A2E16; --later:#6E7B76; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1513; --panel:#16201D; --fg:#E2EAE6; --muted:#97A5A0; --line:#2A3833;
+  --accent:#5BC2A2; --accent-soft:#1C3A31; --open:#E2A94B; --open-soft:#3A2E16; --later:#6E7B76; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-head .eyebrow{white-space:normal}
+
+/* header */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.top p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat.zero b{color:var(--open)}
+@media (max-width:760px){.top{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,auto)}}
+
+/* legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot-done{background:var(--accent)} .dot-next{background:var(--open)} .dot-later{background:transparent;border:2px solid var(--later)}
+
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.step .t{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.2}
+.step .k{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.step.done{border-top:3px solid var(--accent)}
+.step.done .n b{color:var(--accent)}
+.step.next{border-top:3px solid var(--open);background:var(--open-soft)}
+.step.next .n b{color:var(--open)}
+.step.later{border-top:3px dashed var(--later)}
+.step.gate{border:2px solid var(--fg);border-top-width:3px}
+.step.gate .n b{color:var(--fg)}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.scroll{overflow-x:auto}
+svg text{font-family:var(--body);fill:var(--fg)}
+svg .m{font-family:var(--mono);fill:var(--muted);font-size:11px}
+svg .box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+svg .hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg .fed{fill:var(--panel);stroke:var(--later);stroke-width:1.5;stroke-dasharray:5 4}
+svg .wire{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .wire.d{stroke-dasharray:5 4}
+svg .arrow{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .lbl{font-size:13px;font-weight:600}
+svg .sm{font-size:12px}
+
+/* flagships */
+.flag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.flag-grid{grid-template-columns:1fr}}
+.flag{display:flex;flex-direction:column;gap:12px}
+.flag .who{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.chip.eng{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chip.fedc{border-style:dashed;border-color:var(--later)}
+.flow .to{color:var(--muted);font-size:13px}
+.out{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.later-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.later-row .eyebrow{margin-right:4px}
+.chip.lat{border-style:dashed;color:var(--muted)}
+
+/* decisions */
+.dec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.dec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dec-grid{grid-template-columns:1fr}}
+.dec h3{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dec h3 span{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.dec ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dec li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.35}
+.dec li code{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:2px}
+.dec.new{border-color:var(--accent)}
+
+/* shipping lane (DEC-017) */
+.ship{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+@media (max-width:900px){.ship{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.ship{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ship li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ship .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:3px;align-self:flex-start;border:1px solid var(--line);color:var(--muted)}
+.ship .who.you{background:var(--open-soft);border-color:var(--open);color:var(--open)}
+.ship .who.ci{border-style:dashed}
+.ship .t{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.2}
+.ship .k{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.ship li.you{border:2px solid var(--open)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.rules{grid-template-columns:1fr}}
+.rules ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.4}
+.rules code{font-family:var(--mono);font-size:12px}
+
+/* funnel */
+.funnel-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.funnel-wrap{grid-template-columns:1fr}}
+.status-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.status-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.status-track div{border:1px solid var(--line);border-radius:4px;padding:8px;font-size:12.5px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.status-track b{font-family:var(--mono);font-size:12px}
+.status-track div:nth-child(1){border-style:dashed}
+.status-track div:nth-child(3){border-color:var(--accent)}
+.status-track div:nth-child(4){border-color:var(--accent);background:var(--accent-soft)}
+.rubric{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* questions */
+.q-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.q-board{grid-template-columns:1fr}}
+.lane{display:flex;flex-direction:column;gap:8px}
+.lane-h{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:600;font-size:15px}
+.lane-h span{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.q{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.q .id{font-family:var(--mono);font-size:11px;color:var(--open);display:flex;justify-content:space-between;gap:6px}
+.q .id em{font-style:normal;color:var(--muted)}
+.q .txt{font-size:14px;font-weight:500;line-height:1.3}
+.q .def{font-size:12.5px;color:var(--muted)}
+.q.done{border-left-color:var(--accent)}
+.q.done .id{color:var(--accent)}
+
+/* files + gate */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.tree{font-family:var(--mono);font-size:13px;line-height:1.85;margin:0;white-space:pre;overflow-x:auto}
+.tree .y{color:var(--accent)} .tree .p{color:var(--open)} .tree .c{color:var(--muted)}
+.gate-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gate-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.box-ck{width:18px;height:18px;border:2px solid var(--open);border-radius:3px;margin-top:2px}
+.box-ck.on{background:var(--accent);border-color:var(--accent)}
+.gate-list small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.oos{display:flex;flex-wrap:wrap;gap:6px}
+.oos .chip{text-decoration:line-through;text-decoration-color:var(--later);color:var(--muted)}
+footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="eyebrow">green-transition-anything · build phase · M5 done · building in public (ADR 0026) · updated 2026-12-17</div>
+    <h1>gta-2050 design game plan</h1>
+    <p>One MCP hub that lets agents run open-source transition tools, with an audit trail behind every number.</p>
+  </div>
+  <div class="stats" aria-label="Status">
+    <div class="stat"><b>26</b><span>decisions</span></div>
+    <div class="stat"><b>1</b><span>open Q</span></div>
+    <div class="stat"><b>3</b><span>v0.1 flagships</span></div>
+    <div class="stat"><b>1,818</b><span>hub lines</span></div>
+  </div>
+</header>
+
+<section class="sec" id="path">
+  <div class="sec-head"><h2>The path to code</h2>
+    <div class="legend"><span><i class="dot-done"></i>done</span><span><i class="dot-next"></i>next</span><span><i class="dot-later"></i>later</span></div></div>
+  <ol class="steps">
+    <li class="step done"><div class="n"><b>✓ done</b>brainstorm</div><div class="t">Shape the idea</div><div class="k">/brainstorm · 20 DECs</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>tooling</div><div class="t">Install skills</div><div class="k">mcp-builder · cli-anything · superpowers</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>scope</div><div class="t">Catalog funnel</div><div class="k">DEC-016 · OpenSustain</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>process</div><div class="t">Maintainer workflow</div><div class="k">DEC-017 · issues · PRs · releases</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>discipline</div><div class="t">Lean by design</div><div class="k">DEC-018 · modular · minimal</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>rollout</div><div class="t">Build in public</div><div class="k">DEC-019 revised · ADR 0026 · go public, then release</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>agents</div><div class="t">Two-tier agents</div><div class="k">DEC-020 · Opus reviews · Codex workers</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>blind spots</div><div class="t">Gap analysis</div><div class="k">reports/…gap-analysis.md · DEC-021–024</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>repo</div><div class="t">Repo + guardrails</div><div class="k">TukuCorp/gta · AGENTS.md · gta-work · hooks + CI · worker dry run · community files</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>evidence</div><div class="t">Close open Qs</div><div class="k">REopt API spike passes (Q-003) · funnel calibrated (Q-006) · Q-010 after 10 issues</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>you</div><div class="t">Your calls</div><div class="k">PPA launches · gta-2050 · no event yet · no v0.1 reviewer · you sign the public commit + core merges</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>language</div><div class="t">Glossary + ADRs</div><div class="k">CONTEXT.md · ADRs 0001–0006</div></li>
+    <li class="step later"><div class="n"><b>4</b>what &amp; why</div><div class="t">PRD</div><div class="k">docs/prd.html draft ✓ · target-user calls · limitations note</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>contracts</div><div class="t">Schemas + tool list</div><div class="k">manifest · run output · Evidence (PROV) · report mod stamp · 7 MCP tools · threat model · ADR 0007</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>critique</div><div class="t">Design review</div><div class="k">architecture-critic · security-auditor · 8 serious resolved · docs/reviews/2026-11-19</div></li>
+    <li class="step done"><div class="n"><b>✓ done</b>rules</div><div class="t">Full CLAUDE.md</div><div class="k">checks table · budgets · review layers · CI lint job · ADR 0008</div></li>
+    <li class="step next gate"><div class="n"><b>8 · now</b>plan</div><div class="t">/plan → code</div><div class="k">✓ M1 PySAM walking skeleton (v0.1.0-alpha.1) · ✓ M2 PPA flagship (v0.1.0-alpha.2) · ✓ M3 mods + creator guide (v0.1.0-alpha.3) · M4 bank alpha: deferred to v0.2 (needs Docker; T11/T12, R image, CC0 loan book, PACTA, TRISK and playbook code stay as experimental) · ✓ M5 grid alpha (#41 closed: CC0 feeder, opendss-hca + S7, playbook, recorded run, #141 fixes) · M6 release prep done (#123–#128) · ✓ pre-launch hub hardening (#149, #151) · launch checklist next</div></li>
+  </ol>
+</section>
+
+<section class="sec" id="architecture">
+  <div class="sec-head"><h2>Architecture</h2><span class="eyebrow">DEC-005 · 006 · 011 · 013</span></div>
+  <div class="panel scroll">
+    <svg viewBox="0 0 980 400" width="100%" style="min-width:760px" role="img" aria-label="Agents call flagship playbooks, which call the gta MCP hub. The hub runs PACTA and TRISK in Docker, PySAM natively, REopt through NLR's hosted API, and OpenDSS hosting capacity through its own adapter. PowerMCP federation is deferred to v0.2.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs>
+      <!-- agents -->
+      <rect x="20" y="20" width="200" height="60" rx="6" class="box"/>
+      <text x="120" y="46" text-anchor="middle" class="lbl">Any agent</text>
+      <text x="120" y="66" text-anchor="middle" class="m">Claude · Codex · opencode</text>
+      <!-- playbooks -->
+      <rect x="290" y="20" width="670" height="60" rx="6" class="box"/>
+      <text x="310" y="44" class="lbl">Playbook skills</text>
+      <text x="310" y="64" class="m">bank-alignment-stress · corporate-re-procurement · feeder-hosting-capacity</text>
+      <path d="M220 50 H284" class="wire" marker-end="url(#ah)"/>
+      <!-- hub -->
+      <rect x="20" y="130" width="940" height="84" rx="8" class="hub"/>
+      <text x="40" y="158" class="lbl">gta MCP hub</text>
+      <text x="40" y="178" class="sm">auto-exposes adapters · gta doctor · start / status / result job tools</text>
+      <text x="40" y="198" class="m">MCP SDK 2.x pinned · no MCP Tasks until the SDK supports it · threat model DEC-023</text>
+      <rect x="640" y="140" width="300" height="66" rx="5" class="box"/>
+      <text x="656" y="160" class="lbl" style="font-size:12.5px">Evidence record</text>
+      <text x="656" y="178" class="m">id · result · raw · engine@ver · input hash · methods · lineage</text>
+      <text x="656" y="196" class="m">W3C PROV names · RO-Crate export</text>
+      <path d="M625 80 V124" class="wire" marker-end="url(#ah)"/>
+      <path d="M120 80 V124" class="wire" marker-end="url(#ah)"/>
+      <!-- adapters -->
+      <g>
+        <rect x="20" y="270" width="170" height="70" rx="6" class="box"/>
+        <text x="36" y="296" class="lbl">PACTA</text><text x="36" y="318" class="m">R · Docker</text>
+        <rect x="205" y="270" width="170" height="70" rx="6" class="box"/>
+        <text x="221" y="296" class="lbl">TRISK</text><text x="221" y="318" class="m">R · Docker</text>
+        <rect x="390" y="270" width="170" height="70" rx="6" class="box"/>
+        <text x="406" y="296" class="lbl">PySAM</text><text x="406" y="318" class="m">Python · native</text>
+        <rect x="575" y="270" width="170" height="70" rx="6" class="box"/>
+        <text x="591" y="296" class="lbl">REopt</text><text x="591" y="318" class="m">NLR (ex-NREL) API · key</text>
+        <rect x="770" y="270" width="190" height="70" rx="6" class="fed"/>
+        <text x="786" y="296" class="lbl">OpenDSS</text><text x="786" y="314" class="m">own HCA adapter</text><text x="786" y="330" class="m">federation in v0.2</text>
+      </g>
+      <path d="M105 214 V264" class="wire" marker-end="url(#ah)"/>
+      <path d="M290 214 V264" class="wire" marker-end="url(#ah)"/>
+      <path d="M475 214 V264" class="wire" marker-end="url(#ah)"/>
+      <path d="M660 214 V264" class="wire" marker-end="url(#ah)"/>
+      <path d="M865 214 V264" class="wire d" marker-end="url(#ah)"/>
+      <text x="20" y="372" class="m">CLI-first adapters (JSON in/out + SKILL.md) · each one passes the conformance suite</text>
+      <text x="960" y="372" text-anchor="end" class="m">dashed = includes someone else's MCP (allowlisted, hash-pinned)</text>
+    </svg>
+  </div>
+  <div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <span class="eyebrow" style="margin-right:6px">The "anything" method · DEC-010</span>
+    <span class="chip eng">wrap-climate-tool skill</span><span class="to">+</span>
+    <span class="chip eng">adapter.yaml spec</span><span class="to">+</span>
+    <span class="chip eng">conformance tests</span><span class="to">→</span>
+    <span class="chip">analyze</span><span class="chip">design</span><span class="chip">implement</span><span class="chip">golden-test</span><span class="chip">document</span><span class="chip">package</span>
+  </div>
+</section>
+
+<section class="sec" id="flagships">
+  <div class="sec-head"><h2>v0.1 flagships</h2><span class="eyebrow">DEC-004 · 012 · 014</span></div>
+  <div class="flag-grid">
+    <article class="panel flag">
+      <div><h3>Bank alignment + stress</h3><div class="who">banks · DFIs · PCAF audience</div></div>
+      <div class="flow"><span class="chip">loan book</span><span class="to">→</span><span class="chip eng">PACTA</span><span class="to">→</span><span class="chip eng">TRISK</span><span class="to">→</span><span class="chip">report</span></div>
+      <div class="out">Alignment gap and transition-risk PD shift on a synthetic bank</div>
+    </article>
+    <article class="panel flag">
+      <div><h3>Corporate RE procurement</h3><div class="who">corporates · CEBA audience</div></div>
+      <div class="flow"><span class="chip">load profile</span><span class="to">→</span><span class="chip eng">REopt</span><span class="to">→</span><span class="chip eng">PySAM</span><span class="to">→</span><span class="chip">PPA economics</span></div>
+      <div class="out">Solar + BESS sizing, onsite vs offsite PPA, NPV and $/MWh</div>
+    </article>
+    <article class="panel flag">
+      <div><h3>Feeder hosting capacity</h3><div class="who">utilities · GEAPP audience</div></div>
+      <div class="flow"><span class="chip">synthetic 25-bus feeder</span><span class="to">→</span><span class="chip eng">OpenDSS HCA adapter</span><span class="to">→</span><span class="chip">HCA map</span></div>
+      <div class="out">kW of rooftop PV and BESS each node can take</div>
+    </article>
+  </div>
+  <div class="later-row"><span class="eyebrow">Launch scope · Q-011</span><span class="chip eng">PPA flagship at launch (decided)</span><span class="chip lat">bank · deferred to v0.2</span><span class="chip lat">grid · alpha</span></div>
+  <div class="later-row"><span class="eyebrow">v0.2+</span><span class="chip lat">City GHG</span><span class="chip lat">Corporate GHG</span><span class="chip lat">Catalog funnel</span></div>
+  <div class="panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <span class="eyebrow" style="margin-right:6px">Each playbook ships</span>
+    <span class="chip">offline HTML report</span><span class="chip">recorded agent run</span><span class="chip">Evidence lineage</span><span class="chip">golden outputs</span><span class="chip">pinned release tag</span>
+  </div>
+</section>
+
+<section class="sec" id="decisions">
+  <div class="sec-head"><h2>What's decided</h2><span class="eyebrow">26 decisions · research/…-brainstorm.md</span></div>
+  <div class="dec-grid">
+    <div class="panel dec"><h3>Purpose <span>why</span></h3><ul>
+      <li><code>DEC-001</code>Public OSS, for thought leadership</li>
+      <li><code>DEC-002</code>Success means flagship demos cited at events</li>
+      <li><code>DEC-009</code>TukuCorp GitHub org · MIT (revised 10-27)</li></ul></div>
+    <div class="panel dec"><h3>Shape <span>what</span></h3><ul>
+      <li><code>DEC-003</code>A repeatable method plus a curated set</li>
+      <li><code>DEC-004</code>3 flagships in v0.1, GHG later</li>
+      <li><code>DEC-010</code>Skill + spec + conformance tests</li>
+      <li><code>DEC-012</code>Playbook skills chain the tools, no workflow engine</li></ul></div>
+    <div class="panel dec"><h3>Architecture <span>how</span></h3><ul>
+      <li><code>DEC-005</code>CLI-first adapters, thin MCP hub; slow runs via job-handle tools, not MCP Tasks (revised 10-27)</li>
+      <li><code>DEC-006</code>Own OpenDSS hosting-capacity adapter; PowerMCP federation deferred to v0.2 (revised 11-19)</li>
+      <li><code>DEC-011</code>REopt via NLR (ex-NREL) API · R in Docker (revised 10-27)</li></ul></div>
+    <div class="panel dec"><h3>Data <span>what goes in</span></h3><ul>
+      <li><code>DEC-007</code>Synthetic data only, generic</li>
+      <li><code>DEC-008</code>No country packs; Vietnam stays in your repos</li></ul></div>
+    <div class="panel dec"><h3>Trust <span>quality</span></h3><ul>
+      <li><code>DEC-013</code>Full provenance on every result · W3C PROV names · versioned schemas</li>
+      <li><code>DEC-014</code>Offline HTML report + recorded run</li>
+      <li><code>DEC-015</code>Golden tests on PRs, with tolerances · live end-to-end nightly</li></ul></div>
+    <div class="panel dec"><h3>Growth <span>scale</span></h3><ul>
+      <li><code>DEC-016</code>Monthly catalog → score → wrap funnel</li></ul></div>
+    <div class="panel dec"><h3>Maintenance <span>how it's run</span></h3><ul>
+      <li><code>DEC-017</code>Run it like a well-kept OSS project: agents do the git work and merge after review (revised 11-09), you decide</li>
+      <li><code>DEC-018</code>Modular, design-first, minimal: rules in CLAUDE.md, checked by CI</li>
+      <li><code>DEC-019</code>Build in public: go public at Gate 1, release v0.1.0 at Gate 2 (revised 12-17, ADR 0026)</li>
+      <li><code>DEC-020</code>Opus orchestrates and reviews; Codex workers on opencode-go models write the bulk code</li></ul></div>
+    <div class="panel dec new"><h3>Safeguards <span>new · 10-27</span></h3><ul>
+      <li><code>DEC-021</code>Only redistributable data in fixtures; GPL notices for the TRISK image</li>
+      <li><code>DEC-022</code>Built to be cited and installed: DOI, CITATION.cff, PyPI, MCP Registry, one-click bundle</li>
+      <li><code>DEC-023</code>Threat model at step 5; each control is a conformance test</li>
+      <li><code>DEC-024</code>Say openly that AI writes the code; a human signs off and merges the core; no human reviewer in v0.1</li></ul></div>
+    <div class="panel dec new"><h3>Malleability <span>new · 11-09</span></h3><ul>
+      <li><code>DEC-025</code>Everything is a mod except the audit trail: shipped parts load like yours, agents build mods, no sandbox</li></ul></div>
+    <div class="panel dec new"><h3>Independence <span>new · 11-14</span></h3><ul>
+      <li><code>DEC-026</code>Needs no one's consent: personal identity, no employer named, written fresh, public repo starts from one clean commit</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="shipping">
+  <div class="sec-head"><h2>How a change ships</h2><span class="eyebrow">DEC-017 · from the first commit</span></div>
+  <ol class="ship" aria-label="Issue, branch, pull request, automated checks, agent review and merge, release">
+    <li><span class="who">agent</span><div class="t">1 · Issue</div><div class="k">plain-language what + why · label · milestone</div></li>
+    <li><span class="who">agent</span><div class="t">2 · Branch</div><div class="k">feat/12-trisk-adapter · one per issue</div></li>
+    <li><span class="who">agent</span><div class="t">3 · Pull request</div><div class="k">small · Closes #12 · summary: what, why, how checked, risks</div></li>
+    <li><span class="who ci">CI</span><div class="t">4 · Checks</div><div class="k">golden · conformance · lint · client-name scan</div></li>
+    <li><span class="who">agent</span><div class="t">5 · Review + merge</div><div class="k">review ok + checks green → squash-merge</div></li>
+    <li><span class="who ci">auto</span><div class="t">6 · Release</div><div class="k">release-please · v0.1.0 · CHANGELOG</div></li>
+  </ol>
+  <div class="rules">
+    <div class="panel"><h3>Rules on main</h3><ul>
+      <li>Until go-public: enforced via CLAUDE.md; GitHub protection from Gate 1 (Q-009, ADR 0026)</li>
+      <li>No direct pushes, agents included</li>
+      <li>Checks must pass before merge</li>
+      <li>Opus merges after review and checks; workers never merge</li>
+      <li>Undo with a revert PR, never rewrite history</li>
+      <li><code>/code-review</code> on hub, spec or Evidence changes</li></ul></div>
+    <div class="panel"><h3>Before going public</h3><ul>
+      <li>README · LICENSE (MIT) · CONTRIBUTING</li>
+      <li>CODE_OF_CONDUCT · SECURITY · CODEOWNERS</li>
+      <li>AI_POLICY · SUPPORT · GOVERNANCE</li>
+      <li>CITATION.cff · THIRD_PARTY_NOTICES</li>
+      <li>Issue templates: bug · feature · wrap request</li>
+      <li>PR template with the plain-language summary</li>
+      <li>AGENTS.md / CLAUDE.md encode these rules</li></ul></div>
+    <div class="panel"><h3>Hygiene</h3><ul>
+      <li>Conventional Commits · DCO sign-off by you only, never by agents (Q-014)</li>
+      <li>Pre-commit gitleaks + client-name scan: the first PR, and the only real guard until go-public</li>
+      <li>Dependabot · Actions pinned to commit SHAs</li>
+      <li>From Gate 1: secret scanning + push protection, Scorecard (paid or unavailable on a private repo)</li>
+      <li>Linux-only CI until go-public (2,000 min/month)</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="agents">
+  <div class="sec-head"><h2>Who writes the code</h2><span class="eyebrow">DEC-020 · Opus orchestrates · Codex workers implement</span></div>
+  <ol class="ship" aria-label="Opus writes the brief and failing test, creates a worktree, a Codex worker implements headless, returns a JSON handoff, Opus re-verifies and reviews, then opens and merges the PR">
+    <li><span class="who">opus</span><div class="t">1 · Brief</div><div class="k">issue · allowed files · hard constraints · failing test</div></li>
+    <li><span class="who">opus</span><div class="t">2 · Worktree</div><div class="k">one branch per task · max 3 in parallel</div></li>
+    <li><span class="who ci">worker</span><div class="t">3 · Implement</div><div class="k">codex exec · deepseek-v4.1-flash · sandbox: no .git, no network · leaves changes uncommitted</div></li>
+    <li><span class="who ci">worker</span><div class="t">4 · Handoff</div><div class="k">JSON: status · files · commands run · deviations</div></li>
+    <li><span class="who">opus</span><div class="t">5 · Verify + review</div><div class="k">re-run tests itself · /simplify · /code-review · ≤2 rework rounds</div></li>
+    <li><span class="who">opus</span><div class="t">6 · Merge</div><div class="k">commits the worker's changes · opens the PR · squash-merges after review and checks</div></li>
+  </ol>
+  <div class="rules">
+    <div class="panel"><h3>Opus keeps</h3><ul>
+      <li>Issues, briefs, all reviews, push, PR and merge</li>
+      <li><code>hub/</code>, <code>spec/</code>, the Evidence schema</li>
+      <li>Anything touching <code>gta-work</code> or client data</li>
+      <li>API keys and live REopt runs</li></ul></div>
+    <div class="panel"><h3>Workers get</h3><ul>
+      <li>Fixtures, golden tests, docs</li>
+      <li>Adapter boilerplate to a written spec</li>
+      <li>Only tasks whose brief names an acceptance command</li>
+      <li>Rule: stop and report <code>blocked</code>, never redesign</li></ul></div>
+    <div class="panel"><h3>Guardrails</h3><ul>
+      <li>Sandbox overrides the global <code>danger-full-access</code> and never gets write access to <code>.git</code></li>
+      <li>opencode-go sends code to third parties → synthetic gta only</li>
+      <li><code>Assisted-by:</code> trailer, no <code>Signed-off-by</code> on agent commits</li>
+      <li>One rulebook: <code>AGENTS.md</code>, imported by <code>CLAUDE.md</code></li>
+      <li>Log model and rework rounds per issue (Q-010)</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="lean">
+  <div class="sec-head"><h2>Keeping it lean</h2><span class="eyebrow">DEC-018 · CI checks what it can</span></div>
+  <div class="panel scroll">
+    <svg viewBox="0 0 980 250" width="100%" style="min-width:760px" role="img" aria-label="The hub talks to every adapter only through adapter.yaml and the Evidence schema. Adapters are self-contained folders that never import each other; PySAM is built first as the thin slice.">
+      <rect x="20" y="20" width="940" height="56" rx="8" class="hub"/>
+      <text x="40" y="44" class="lbl">gta hub core</text>
+      <text x="40" y="63" class="m">never names an engine · budget ≈1,800 lines (ADR 0020) in v0.1</text>
+      <rect x="560" y="30" width="380" height="36" rx="5" class="box"/>
+      <text x="750" y="53" text-anchor="middle" class="m">only contract: adapter.yaml + Evidence schema</text>
+      <rect x="20" y="130" width="215" height="80" rx="6" class="box" style="stroke:var(--accent);stroke-width:2"/>
+      <text x="36" y="154" class="lbl">adapters/pysam/</text>
+      <text x="36" y="174" class="m">yaml · CLI · SKILL.md · golden</text>
+      <text x="36" y="194" class="m" style="fill:var(--accent)">built first · thin slice</text>
+      <rect x="255" y="130" width="215" height="80" rx="6" class="box"/>
+      <text x="271" y="154" class="lbl">adapters/pacta/</text>
+      <text x="271" y="174" class="m">yaml · CLI · SKILL.md · golden</text>
+      <rect x="490" y="130" width="215" height="80" rx="6" class="box"/>
+      <text x="506" y="154" class="lbl">adapters/trisk/</text>
+      <text x="506" y="174" class="m">yaml · CLI · SKILL.md · golden</text>
+      <rect x="725" y="130" width="235" height="80" rx="6" class="box"/>
+      <text x="741" y="154" class="lbl">adapters/reopt-api/</text>
+      <text x="741" y="174" class="m">yaml · CLI · SKILL.md · golden</text>
+      <path d="M127 76 V124" class="wire"/><path d="M362 76 V124" class="wire"/><path d="M597 76 V124" class="wire"/><path d="M842 76 V124" class="wire"/>
+      <g style="stroke:var(--open);stroke-width:2"><path d="M238 162 l14 14 M252 162 l-14 14"/><path d="M473 162 l14 14 M487 162 l-14 14"/><path d="M708 162 l14 14 M722 162 l-14 14"/></g>
+      <text x="20" y="238" class="m">✕ = adapters never import each other (import-linter) · deleting any one folder breaks nothing else</text>
+    </svg>
+  </div>
+  <div class="rules">
+    <div class="panel"><h3>Fixed stack</h3><ul>
+      <li>Python 3.11+ · <code>uv</code></li>
+      <li><code>ruff</code> · <code>pyright</code> strict · <code>pytest</code></li>
+      <li>MCP Python SDK · <code>pydantic</code> · <code>typer</code></li>
+      <li>R only inside the PACTA/TRISK Docker image</li>
+      <li>New dependency = short ADR</li></ul></div>
+    <div class="panel"><h3>Anti-slop rules</h3><ul>
+      <li>No speculative features or config options</li>
+      <li>No catch-all <code>utils</code></li>
+      <li>No placeholder or TODO code merged</li>
+      <li>No mocked engine tests</li>
+      <li>Generalize only once 2–3 adapters need it</li></ul></div>
+    <div class="panel"><h3>Checks and reviews</h3><ul>
+      <li>CI: vulture · deptry · import-linter</li>
+      <li>PR over ~400 lines → warning</li>
+      <li><code>/simplify</code> + <code>/code-review</code> every PR</li>
+      <li><code>/codebase</code> review each milestone</li>
+      <li>Your question: what could be deleted?</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="rollout">
+  <div class="sec-head"><h2>Build in public, release at v0.1.0</h2><span class="eyebrow">DEC-019 revised · ADR 0026 · release Feb – Mar 2027</span></div>
+  <ol class="ship" aria-label="Rollout: two repos, go public from one clean commit, alpha tags, dogfood on real work, bugs become tests, v0.1.0 release gate">
+    <li><span class="who">done</span><div class="t">1 · Two repos</div><div class="k">gta (tool, goes public) · gta-work (your real work, private forever)</div></li>
+    <li class="you"><span class="who you">you</span><div class="t">2 · Gate 1: go public</div><div class="k">one squashed commit, personal identity (DEC-026) · you sign it · denylist filled, scan clean · rulesets · push protection · Software Heritage</div></li>
+    <li><span class="who">ongoing</span><div class="t">3 · Build in the open</div><div class="k">issues, PRs, alpha tags v0.1.0-alpha.N · gta-work pins the latest</div></li>
+    <li class="you"><span class="who you">you</span><div class="t">4 · Use it for real</div><div class="k">friction → generic dogfood issue</div></li>
+    <li><span class="who ci">CI</span><div class="t">5 · Bugs → tests</div><div class="k">each real bug rebuilt on synthetic data as a golden case</div></li>
+    <li><span class="who">release</span><div class="t">6 · Gate 2: v0.1.0</div><div class="k">checklist beside · Zenodo · PyPI + MCP Registry</div></li>
+  </ol>
+  <div class="two">
+    <div class="panel scroll">
+      <svg viewBox="0 0 520 220" width="100%" style="min-width:420px" role="img" aria-label="gta-work, private forever with client data, installs a pinned gta tag. Generic dogfood issues flow back to gta. Client data never crosses into gta.">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs>
+        <rect x="20" y="20" width="200" height="150" rx="8" class="hub"/>
+        <text x="36" y="46" class="lbl">gta</text>
+        <text x="36" y="66" class="m">public from Gate 1</text>
+        <text x="36" y="96" class="sm">tool + synthetic data</text>
+        <text x="36" y="116" class="sm">all DEC rules</text>
+        <text x="36" y="136" class="sm">denylist scan</text>
+        <rect x="300" y="20" width="200" height="150" rx="8" class="box" style="stroke-dasharray:5 4"/>
+        <text x="316" y="46" class="lbl">gta-work</text>
+        <text x="316" y="66" class="m">private forever</text>
+        <text x="316" y="96" class="sm">client configs</text>
+        <text x="316" y="116" class="sm">client data · outputs</text>
+        <text x="316" y="136" class="sm">time-saved log</text>
+        <path d="M222 60 H294" class="wire" marker-end="url(#ah2)"/>
+        <text x="258" y="52" text-anchor="middle" class="m">pinned tag</text>
+        <path d="M298 110 H226" class="wire d" marker-end="url(#ah2)"/>
+        <text x="258" y="102" text-anchor="middle" class="m">issues</text>
+        <text x="258" y="126" text-anchor="middle" class="m">(generic)</text>
+        <path d="M248 150 l20 20 M268 150 l-20 20" style="stroke:var(--open);stroke-width:2"/>
+        <text x="20" y="205" class="m">✕ client data never enters gta, its issues or its PRs</text>
+      </svg>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow">Gate 1 · go public</span>
+      <ul class="gate-list">
+        <li><span class="box-ck"></span><div>Hosting org shows no public repos tied to paid work<small>DEC-026 · Q-001 answered: no consent needed</small></div></li>
+        <li><span class="box-ck"></span><div>Public repo starts from one squashed commit by the personal identity; that tree scans clean<small>gitleaks + CON-001 denylist + DEC-021 data check · DEC-026</small></div></li>
+        <li><span class="box-ck"></span><div>You sign that commit (DCO)<small>Q-014</small></div></li>
+      </ul>
+      <span class="eyebrow">Gate 2 · v0.1.0 release</span>
+      <ul class="gate-list">
+        <li><span class="box-ck"></span><div>The launch flagship used on at least one real engagement<small>Q-011</small></div></li>
+        <li><span class="box-ck"></span><div>No open dogfood + critical issues</div></li>
+        <li><span class="box-ck"></span><div>AI_POLICY.md says v0.1 core had agent review only<small>Q-013 · DEC-024 revised</small></div></li>
+        <li><span class="box-ck"></span><div>A colleague runs one flagship from the README on a clean machine</div></li>
+        <li><span class="box-ck"></span><div>Demo recordings made from a tagged release</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="funnel">
+  <div class="sec-head"><h2>Scaling the catalog</h2><span class="eyebrow">DEC-016 · v0.2</span></div>
+  <div class="funnel-wrap">
+    <div class="panel scroll">
+      <svg viewBox="0 0 560 240" width="100%" style="min-width:420px" role="img" aria-label="Funnel: 2,836 reviewed OpenSustain projects, 957 after the transition filter, about 600 alive, scored, then 2 to 3 wrapped per month.">
+        <path d="M20 20 H540 L470 80 H90 Z" class="box"/>
+        <text x="280" y="46" text-anchor="middle" class="lbl">OpenSustain.tech · 2,836 reviewed</text>
+        <text x="280" y="66" text-anchor="middle" class="m">ecosyste.ms API · CC-BY-SA-4.0 · + seed list</text>
+        <path d="M95 88 H465 L405 148 H155 Z" class="box"/>
+        <text x="280" y="114" text-anchor="middle" class="lbl">Transition filter · 957</text>
+        <text x="280" y="134" text-anchor="middle" class="m">~600 alive · Q-006, 2026-11-14</text>
+        <path d="M160 156 H400 L350 216 H210 Z" class="hub"/>
+        <text x="280" y="182" text-anchor="middle" class="lbl">Scored registry</text>
+        <text x="280" y="202" text-anchor="middle" class="m">top 2–3 wrapped / month</text>
+      </svg>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow">catalog/ status</span>
+      <div class="status-track">
+        <div><b>listed</b>score + metadata</div>
+        <div><b>stub</b>adapter.yaml</div>
+        <div><b>wrapped</b>passes tests</div>
+        <div><b>certified</b>in a flagship</div>
+      </div>
+      <span class="eyebrow">rubric · 0–2 each</span>
+      <div class="rubric"><span class="chip">alive</span><span class="chip">licence</span><span class="chip">callable interface</span><span class="chip">synthetic data</span><span class="chip">workflow fit</span><span class="chip">runtime cost</span></div>
+      <span class="eyebrow">feeds</span>
+      <div class="rubric"><span class="chip">monthly PR</span><span class="chip">/swarm triage</span><span class="chip">wrap-request issues</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="questions">
+  <div class="sec-head"><h2>Still open</h2><span class="eyebrow">1 open · 13 answered</span></div>
+  <div class="q-board">
+    <div class="lane">
+      <div class="lane-h">You decide <span>step 2</span></div>
+      <div class="q done"><div class="id">Q-001 <em>answered 11-14</em></div><div class="txt">Does publishing gta need an employer's sign-off?</div><div class="def">no: contract doesn't cover personal tools · personal identity, no employer named (DEC-026)</div></div>
+      <div class="q done"><div class="id">Q-011 <em>answered 11-14 · updated 12-06</em></div><div class="txt">Which flagship launches?</div><div class="def">PPA (PySAM + REopt API) launches · grid ships as alpha · bank moves to v0.2 (needs Docker)</div></div>
+      <div class="q done"><div class="id">Q-012 <em>answered 11-14</em></div><div class="txt">What is the distribution name?</div><div class="def">gta-2050 on PyPI and as the public repo · CLI stays gta · small "GTA" mark risk accepted</div></div>
+      <div class="q done"><div class="id">Q-013 <em>answered 11-14</em></div><div class="txt">Who is the human technical reviewer?</div><div class="def">none for v0.1: agent review only, said in AI_POLICY.md · revisit at v0.2</div></div>
+      <div class="q done"><div class="id">Q-014 <em>answered 11-14</em></div><div class="txt">With agents merging, who certifies the DCO and who is accountable once public?</div><div class="def">you sign the squashed public commit · from Gate 1 you merge hub, spec and Evidence; agents merge the rest (ADR 0026)</div></div>
+      <div class="q done"><div class="id">Q-005 <em>answered 11-14</em></div><div class="txt">Which event comes first?</div><div class="def">no event yet · launch on readiness, now Feb to Mar 2027 (moved 11-19 after the design review)</div></div>
+      <div class="q done"><div class="id">Q-007 <em>answered 11-14</em></div><div class="txt">GitHub won't let you approve your own PR. What counts as approval?</div><div class="def">default: passing checks are the gate; bot account later</div></div>
+      <div class="q done"><div class="id">Q-008 <em>answered 11-14</em></div><div class="txt">Start git history fresh?</div><div class="def">yes · DEC-026: public repo starts from one squashed commit</div></div>
+      <div class="q done"><div class="id">Q-009 <em>answered 11-14</em></div><div class="txt">Pay for GitHub Team while private?</div><div class="def">no · Free while private; hooks + CI guard until go-public (Gate 1)</div></div>
+    </div>
+    <div class="lane">
+      <div class="lane-h">Test runs <span>step 1</span></div>
+      <div class="q done"><div class="id">Q-003 <em>answered 11-14</em></div><div class="txt">Can the REopt API v3 (NLR, ex-NREL; developer.nlr.gov) handle PPA inputs?</div><div class="def">yes, on-site: solved in ~3 min · PPA price is an output, so PySAM prices fixed offers · strip the echoed api_key</div></div>
+      <div class="q done"><div class="id">Q-004 <em>answered 10-27</em></div><div class="txt">Can PowerMCP run hosting capacity?</div><div class="def">no: no HCA tool → own HCA adapter (DEC-006 revised)</div></div>
+      <div class="q"><div class="id">Q-010 <em>shapes: cost</em></div><div class="txt">Is deepseek-v4.1-flash good enough as the default worker?</div><div class="def">default: low-risk tasks first; compare rework per model after 10 issues</div></div>
+    </div>
+    <div class="lane">
+      <div class="lane-h">Desk research <span>step 1</span></div>
+      <div class="q done"><div class="id">Q-002 <em>answered 10-27</em></div><div class="txt">What licences do trisk, pacta and PowerMCP use?</div><div class="def">pacta MIT · PowerMCP MIT · trisk GPL-3 → separate process + notices (DEC-021)</div></div>
+      <div class="q done"><div class="id">Q-006 <em>answered 11-14</em></div><div class="txt">How big is the funnel? Are the rubric weights right?</div><div class="def">957 filtered, ~600 alive · weights fine (flagships 9–12/12) · read LICENSE files · add a seed list (no OpenDSS, TRISK)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="docs">
+  <div class="sec-head"><h2>Documents and the gate</h2><span class="eyebrow">PRD at step 4 · CLAUDE.md at steps 0 and 7</span></div>
+  <div class="two">
+    <div class="panel">
+<pre class="tree">gta/
+├─ <span class="y">research/…-brainstorm.md</span>   <span class="c">✓ 26 DECs</span>
+├─ <span class="y">research/…-design-gaps-*</span>   <span class="c">✓ sources</span>
+├─ <span class="y">reports/…-gap-analysis.md</span>  <span class="c">✓ blind spots</span>
+├─ <span class="y">.claude/settings.json</span>      <span class="c">✓ plugins</span>
+├─ <span class="y">.claude/skills/mcp-builder</span> <span class="c">✓</span>
+├─ <span class="y">.github/</span>                   <span class="c">✓ templates · CI · CODEOWNERS</span>
+├─ <span class="y">README · LICENSE</span>           <span class="c">✓ · CONTRIBUTING · SUPPORT … ✓</span>
+├─ <span class="y">AI_POLICY · CITATION.cff</span>   <span class="c">✓ DEC-022 · 024</span>
+├─ <span class="y">AGENTS.md</span>                  <span class="c">✓ shared rules (DEC-020)</span>
+├─ <span class="y">CLAUDE.md</span>                  <span class="c">✓ full (step 7)</span>
+├─ <span class="y">docs/agents/</span>               <span class="c">✓ brief + handoff schema</span>
+├─ <span class="y">CONTEXT.md</span>                 <span class="c">✓ glossary</span>
+├─ <span class="y">docs/adr/</span>                  <span class="c">✓ template · 0001–0026</span>
+├─ <span class="y">docs/security/</span>             <span class="c">✓ threat model</span>
+├─ <span class="y">docs/prd.html</span>              <span class="c">✓ draft → 4 final</span>
+├─ <span class="y">docs/launch-checklist.md</span>   <span class="c">✓ Gate 1 go public + Gate 2 v0.1.0 release</span>
+├─ <span class="y">spec/*.schema.json</span>         <span class="c">✓ 3 schemas + 3 flagship examples</span>
+├─ <span class="y">adapters/ · playbooks/</span>     <span class="c">✓ 5 built-ins · 3 playbooks</span>
+└─ <span class="y">plans/</span>                     <span class="c">✓ M1–M3 done · M4 deferred to v0.2 (needs Docker) · M5 done · M6 prep done</span></pre>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow">Gate · before /plan</span>
+      <ul class="gate-list">
+        <li><span class="box-ck on"></span><div>Q-001 to Q-014 answered or deferred<small>Q-010 deferred until 10 delegated issues</small></div></li>
+        <li><span class="box-ck on"></span><div>Private gta + gta-work repos live, community files merged<small>done 2026-11-14 (#11)</small></div></li>
+        <li><span class="box-ck on"></span><div>CLAUDE.md holds the stack, budgets and anti-slop rules; CI runs the DEC-018 checks<small>ruff · pyright strict · vulture · deptry · PR size, 2026-11-19 (#28) · import-linter joins with the first package</small></div></li>
+        <li><span class="box-ck on"></span><div>REopt API spike passes, or the fallback is chosen<small>Q-003 passed 2026-11-14 · grid HCA adapter still to scope (DEC-006)</small></div></li>
+        <li><span class="box-ck on"></span><div>Threat model written; conformance covers path escape, argv injection, HTML escaping<small>DEC-023 · T1–T5 and T7–T14 pass as conformance tests; T6 deferred with federation</small></div></li>
+        <li><span class="box-ck on"></span><div>Every PRD term is defined in CONTEXT.md<small>done 2026-11-14 · PRD wording aligned to the glossary</small></div></li>
+        <li><span class="box-ck on"></span><div>One example per flagship validates against the schemas<small>PPA 2026-11-14 · bank (PACTA → TRISK) and grid (OpenDSS HCA) 2026-11-19, illustrative values (#24)</small></div></li>
+        <li><span class="box-ck on"></span><div>Design review has no unresolved serious issues<small>2026-11-19 · 4 decisions by Tung + contract hardening (#27, docs/reviews/2026-11-19-design-review.md)</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="out">
+  <div class="sec-head"><h2>Out of scope</h2><span class="eyebrow">non-goals</span></div>
+  <div class="oos">
+    <span class="chip">Vietnam or client data</span><span class="chip">country packs</span><span class="chip">prototype ports</span>
+    <span class="chip">hosted service / web UI</span><span class="chip">auto <span class="mono">gta wrap &lt;url&gt;</span></span>
+    <span class="chip">PyPSA / NDC pathways</span><span class="chip">signed Evidence</span>
+    <span class="chip">MCP Tasks dependency (for now)</span><span class="chip">mod sandbox</span><span class="chip">IEA · NGFS · ABCD data</span>
+  </div>
+</section>
+
+<footer>Source: research/2026-10-26_green-transition-anything-brainstorm.md · design decisions DEC-001 to DEC-026 · ADRs 0001–0026 · M1 done 2026-11-20 (v0.1.0-alpha.1) · M2 done 2026-11-20 (v0.1.0-alpha.2) · M3 done 2026-11-21 (v0.1.0-alpha.3) · M4 bank adapters, playbook and M6 release prep 2026-11-27 · M5 grid flagship closed 2026-11-30 (#41, #141) · pre-launch hub hardening merged 2026-12-04 (#149, #151) · build in public 2026-12-17 (ADR 0026)</footer>
+</div>
+</body>
+</html>

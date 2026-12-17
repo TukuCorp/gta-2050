@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "gta-2050",
+  "display_name": "gta-2050 (green-transition-anything)",
+  "version": "0.1.0-alpha.1",
+  "description": "A thin MCP hub over CLI adapters for open-source climate and transition tools.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TukuCorp/gta-2050"
+  },
+  "author": {
+    "name": "The gta Authors"
+  },
+  "server": {
+    "type": "binary",
+    "entry_point": "uvx",
+    "mcp_config": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "gta-2050",
+        "gta",
+        "serve",
+        "--data-root",
+        "${user_config.data_root}",
+        "--inputs",
+        "${user_config.inputs_folder}"
+      ],
+      "env": {
+        "NLR_DEVELOPER_API_KEY": "${user_config.nlr_developer_api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "data_root": {
+      "type": "directory",
+      "title": "Data root folder",
+      "description": "Folder where gta stores runs, environments, mods, and reports.",
+      "required": true
+    },
+    "inputs_folder": {
+      "type": "directory",
+      "title": "Inputs folder",
+      "description": "Folder gta reads user-supplied CSV and JSON input files from.",
+      "required": true
+    },
+    "nlr_developer_api_key": {
+      "type": "string",
+      "title": "NLR Developer API key",
+      "description": "Optional API key for the hosted REopt adapter (developer.nlr.gov).",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

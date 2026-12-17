@@ -1,0 +1,26 @@
+schema_version: "0.1"
+name: reopt-api
+version: 0.1.0
+description: Sizes on-site PV and battery storage for one site and returns the two-party (PPA) payment, using the hosted REopt API.
+engine:
+  name: REopt
+  version: API v3
+  licence: Apache-2.0
+  source: https://github.com/NatLabRockies/REopt.jl
+runtime:
+  kind: hosted-api
+  base_url: https://developer.nlr.gov/api/reopt/stable
+command: [python, -m, gta_reopt_api]
+secrets:
+  - env: NLR_DEVELOPER_API_KEY
+    purpose: The user's own NLR developer key, sent only to developer.nlr.gov.
+run_types:
+  - name: onsite_ppa
+    description: Optimal PV and storage sizes, bill savings and the annual payment to the owner for an on-site PPA.
+    input_schema: schemas/onsite_ppa.input.json
+    result_schema: schemas/onsite_ppa.result.json
+    timeout_seconds: 1500
+limitations:
+  - On-site (behind-the-meter) systems only; offsite and virtual PPAs are out of scope.
+  - The PPA price is an output that gives the owner its discount rate; a fixed offered price cannot be tested here.
+  - Results come from the hosted API, whose engine version can change between runs; the version used is recorded.

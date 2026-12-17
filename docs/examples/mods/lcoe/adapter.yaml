@@ -1,0 +1,23 @@
+schema_version: "0.1"
+name: lcoe
+version: 0.1.0
+description: Levelized cost of energy for a system with a fixed yearly output, from its capital cost, yearly operating cost, discount rate and life. An example mod for the creator guide.
+engine:
+  name: LCOE formula (example mod)
+  licence: MIT
+  source: https://github.com/TukuCorp/gta-2050
+runtime:
+  kind: python
+command: [python, -m, gta_lcoe]
+run_types:
+  - name: lcoe
+    description: Discounted lifetime cost divided by discounted lifetime energy, with costs and energy at the end of each year and no degradation, tax or financing.
+    input_schema: schemas/lcoe.input.json
+    result_schema: schemas/lcoe.result.json
+    timeout_seconds: 60
+methodology:
+  - name: Simple levelized cost of energy (NREL)
+    url: https://www.nrel.gov/analysis/tech-lcoe-documentation.html
+limitations:
+  - No degradation, taxes, incentives, financing structure or inflation.
+  - The same energy every year; a real plant's output varies.

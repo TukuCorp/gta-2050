@@ -1,0 +1,337 @@
+scenario,scenario_type,scenario_geography,sector,technology,scenario_year,price_unit,scenario_price,pathway_unit,scenario_pathway,technology_type,scenario_capacity_factor,country_iso2_list,scenario_provider
+synthetic_baseline,baseline,Global,Power,coalcap,2025,USD/MWh,55.0000,MW,1000.0000,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2026,USD/MWh,55.2750,MW,985.0000,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2027,USD/MWh,55.5514,MW,970.2250,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2028,USD/MWh,55.8291,MW,955.6716,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2029,USD/MWh,56.1083,MW,941.3366,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2030,USD/MWh,56.3888,MW,927.2165,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2031,USD/MWh,56.6708,MW,913.3083,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2032,USD/MWh,56.9541,MW,899.6086,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2033,USD/MWh,57.2389,MW,886.1145,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2034,USD/MWh,57.5251,MW,872.8228,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2035,USD/MWh,57.8127,MW,859.7304,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2036,USD/MWh,58.1018,MW,846.8345,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2037,USD/MWh,58.3923,MW,834.1320,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2038,USD/MWh,58.6842,MW,821.6200,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2039,USD/MWh,58.9777,MW,809.2957,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,coalcap,2040,USD/MWh,59.2726,MW,797.1563,carbontech,0.55,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2025,USD/MWh,65.0000,MW,900.0000,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2026,USD/MWh,65.3250,MW,904.5000,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2027,USD/MWh,65.6516,MW,909.0225,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2028,USD/MWh,65.9799,MW,913.5676,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2029,USD/MWh,66.3098,MW,918.1355,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2030,USD/MWh,66.6413,MW,922.7261,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2031,USD/MWh,66.9745,MW,927.3398,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2032,USD/MWh,67.3094,MW,931.9765,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2033,USD/MWh,67.6460,MW,936.6363,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2034,USD/MWh,67.9842,MW,941.3195,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2035,USD/MWh,68.3241,MW,946.0261,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2036,USD/MWh,68.6657,MW,950.7562,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2037,USD/MWh,69.0091,MW,955.5100,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2038,USD/MWh,69.3541,MW,960.2876,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2039,USD/MWh,69.7009,MW,965.0890,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,gascap,2040,USD/MWh,70.0494,MW,969.9145,carbontech,0.45,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2025,USD/MWh,50.0000,MW,700.0000,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2026,USD/MWh,49.7500,MW,728.0000,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2027,USD/MWh,49.5012,MW,757.1200,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2028,USD/MWh,49.2537,MW,787.4048,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2029,USD/MWh,49.0075,MW,818.9010,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2030,USD/MWh,48.7624,MW,851.6570,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2031,USD/MWh,48.5186,MW,885.7233,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2032,USD/MWh,48.2760,MW,921.1522,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2033,USD/MWh,48.0347,MW,957.9983,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2034,USD/MWh,47.7945,MW,996.3183,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2035,USD/MWh,47.5555,MW,1036.1710,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2036,USD/MWh,47.3177,MW,1077.6178,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2037,USD/MWh,47.0811,MW,1120.7226,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2038,USD/MWh,46.8457,MW,1165.5515,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2039,USD/MWh,46.6115,MW,1212.1735,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,renewablescap,2040,USD/MWh,46.3784,MW,1260.6605,greentech,0.30,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2025,USD/MWh,52.0000,MW,400.0000,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2026,USD/MWh,52.0000,MW,404.0000,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2027,USD/MWh,52.0000,MW,408.0400,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2028,USD/MWh,52.0000,MW,412.1204,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2029,USD/MWh,52.0000,MW,416.2416,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2030,USD/MWh,52.0000,MW,420.4040,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2031,USD/MWh,52.0000,MW,424.6081,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2032,USD/MWh,52.0000,MW,428.8541,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2033,USD/MWh,52.0000,MW,433.1427,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2034,USD/MWh,52.0000,MW,437.4741,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2035,USD/MWh,52.0000,MW,441.8489,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2036,USD/MWh,52.0000,MW,446.2673,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2037,USD/MWh,52.0000,MW,450.7300,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2038,USD/MWh,52.0000,MW,455.2373,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2039,USD/MWh,52.0000,MW,459.7897,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Power,hydrocap,2040,USD/MWh,52.0000,MW,464.3876,greentech,0.40,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2025,USD/vehicle,28000.0000,# vehicles,60000.0000,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2026,USD/vehicle,28084.0000,# vehicles,59400.0000,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2027,USD/vehicle,28168.2520,# vehicles,58806.0000,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2028,USD/vehicle,28252.7568,# vehicles,58217.9400,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2029,USD/vehicle,28337.5150,# vehicles,57635.7606,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2030,USD/vehicle,28422.5276,# vehicles,57059.4030,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2031,USD/vehicle,28507.7952,# vehicles,56488.8090,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2032,USD/vehicle,28593.3185,# vehicles,55923.9209,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2033,USD/vehicle,28679.0985,# vehicles,55364.6817,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2034,USD/vehicle,28765.1358,# vehicles,54811.0348,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2035,USD/vehicle,28851.4312,# vehicles,54262.9245,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2036,USD/vehicle,28937.9855,# vehicles,53720.2953,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2037,USD/vehicle,29024.7994,# vehicles,53183.0923,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2038,USD/vehicle,29111.8738,# vehicles,52651.2614,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2039,USD/vehicle,29199.2095,# vehicles,52124.7488,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,ice,2040,USD/vehicle,29286.8071,# vehicles,51603.5013,carbontech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2025,USD/vehicle,32000.0000,# vehicles,20000.0000,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2026,USD/vehicle,32064.0000,# vehicles,20600.0000,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2027,USD/vehicle,32128.1280,# vehicles,21218.0000,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2028,USD/vehicle,32192.3843,# vehicles,21854.5400,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2029,USD/vehicle,32256.7690,# vehicles,22510.1762,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2030,USD/vehicle,32321.2826,# vehicles,23185.4815,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2031,USD/vehicle,32385.9251,# vehicles,23881.0459,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2032,USD/vehicle,32450.6970,# vehicles,24597.4773,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2033,USD/vehicle,32515.5984,# vehicles,25335.4016,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2034,USD/vehicle,32580.6296,# vehicles,26095.4637,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2035,USD/vehicle,32645.7908,# vehicles,26878.3276,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2036,USD/vehicle,32711.0824,# vehicles,27684.6774,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2037,USD/vehicle,32776.5046,# vehicles,28515.2177,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2038,USD/vehicle,32842.0576,# vehicles,29370.6743,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2039,USD/vehicle,32907.7417,# vehicles,30251.7945,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,hybrid,2040,USD/vehicle,32973.5572,# vehicles,31159.3483,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2025,USD/vehicle,35000.0000,# vehicles,20000.0000,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2026,USD/vehicle,34825.0000,# vehicles,21200.0000,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2027,USD/vehicle,34650.8750,# vehicles,22472.0000,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2028,USD/vehicle,34477.6206,# vehicles,23820.3200,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2029,USD/vehicle,34305.2325,# vehicles,25249.5392,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2030,USD/vehicle,34133.7064,# vehicles,26764.5116,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2031,USD/vehicle,33963.0378,# vehicles,28370.3822,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2032,USD/vehicle,33793.2226,# vehicles,30072.6052,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2033,USD/vehicle,33624.2565,# vehicles,31876.9615,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2034,USD/vehicle,33456.1352,# vehicles,33789.5792,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2035,USD/vehicle,33288.8546,# vehicles,35816.9539,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2036,USD/vehicle,33122.4103,# vehicles,37965.9712,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2037,USD/vehicle,32956.7982,# vehicles,40243.9294,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2038,USD/vehicle,32792.0143,# vehicles,42658.5652,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2039,USD/vehicle,32628.0542,# vehicles,45218.0791,greentech,1.00,NA,Synthetic
+synthetic_baseline,baseline,Global,Automotive,electric,2040,USD/vehicle,32464.9139,# vehicles,47931.1639,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2025,USD/MWh,55.0000,MW,1000.0000,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2026,USD/MWh,54.4500,MW,945.0000,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2027,USD/MWh,53.9055,MW,893.0250,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2028,USD/MWh,53.3664,MW,843.9086,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2029,USD/MWh,52.8328,MW,797.4937,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2030,USD/MWh,52.3045,MW,753.6315,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2031,USD/MWh,51.7814,MW,712.1818,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2032,USD/MWh,51.2636,MW,673.0118,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2033,USD/MWh,50.7510,MW,635.9961,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2034,USD/MWh,50.2434,MW,601.0163,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2035,USD/MWh,49.7410,MW,567.9604,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2036,USD/MWh,49.2436,MW,536.7226,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2037,USD/MWh,48.7512,MW,507.2029,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2038,USD/MWh,48.2637,MW,479.3067,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2039,USD/MWh,47.7810,MW,452.9448,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,coalcap,2040,USD/MWh,47.3032,MW,428.0329,carbontech,0.55,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2025,USD/MWh,65.0000,MW,900.0000,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2026,USD/MWh,64.6750,MW,873.0000,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2027,USD/MWh,64.3516,MW,846.8100,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2028,USD/MWh,64.0299,MW,821.4057,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2029,USD/MWh,63.7097,MW,796.7635,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2030,USD/MWh,63.3912,MW,772.8606,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2031,USD/MWh,63.0742,MW,749.6748,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2032,USD/MWh,62.7588,MW,727.1846,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2033,USD/MWh,62.4450,MW,705.3690,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2034,USD/MWh,62.1328,MW,684.2080,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2035,USD/MWh,61.8222,MW,663.6817,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2036,USD/MWh,61.5130,MW,643.7713,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2037,USD/MWh,61.2055,MW,624.4581,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2038,USD/MWh,60.8995,MW,605.7244,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2039,USD/MWh,60.5950,MW,587.5526,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,gascap,2040,USD/MWh,60.2920,MW,569.9261,carbontech,0.45,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2025,USD/MWh,50.0000,MW,700.0000,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2026,USD/MWh,50.2500,MW,759.5000,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2027,USD/MWh,50.5012,MW,824.0575,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2028,USD/MWh,50.7538,MW,894.1024,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2029,USD/MWh,51.0075,MW,970.1011,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2030,USD/MWh,51.2626,MW,1052.5597,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2031,USD/MWh,51.5189,MW,1142.0273,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2032,USD/MWh,51.7765,MW,1239.0996,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2033,USD/MWh,52.0354,MW,1344.4230,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2034,USD/MWh,52.2955,MW,1458.6990,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2035,USD/MWh,52.5570,MW,1582.6884,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2036,USD/MWh,52.8198,MW,1717.2169,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2037,USD/MWh,53.0839,MW,1863.1804,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2038,USD/MWh,53.3493,MW,2021.5507,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2039,USD/MWh,53.6161,MW,2193.3825,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,renewablescap,2040,USD/MWh,53.8841,MW,2379.8200,greentech,0.30,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2025,USD/MWh,52.0000,MW,400.0000,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2026,USD/MWh,52.1560,MW,410.0000,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2027,USD/MWh,52.3125,MW,420.2500,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2028,USD/MWh,52.4694,MW,430.7562,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2029,USD/MWh,52.6268,MW,441.5252,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2030,USD/MWh,52.7847,MW,452.5633,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2031,USD/MWh,52.9430,MW,463.8774,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2032,USD/MWh,53.1019,MW,475.4743,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2033,USD/MWh,53.2612,MW,487.3612,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2034,USD/MWh,53.4210,MW,499.5452,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2035,USD/MWh,53.5812,MW,512.0338,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2036,USD/MWh,53.7420,MW,524.8347,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2037,USD/MWh,53.9032,MW,537.9555,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2038,USD/MWh,54.0649,MW,551.4044,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2039,USD/MWh,54.2271,MW,565.1895,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Power,hydrocap,2040,USD/MWh,54.3898,MW,579.3193,greentech,0.40,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2025,USD/vehicle,28000.0000,# vehicles,60000.0000,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2026,USD/vehicle,27776.0000,# vehicles,57000.0000,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2027,USD/vehicle,27553.7920,# vehicles,54150.0000,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2028,USD/vehicle,27333.3617,# vehicles,51442.5000,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2029,USD/vehicle,27114.6948,# vehicles,48870.3750,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2030,USD/vehicle,26897.7772,# vehicles,46426.8562,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2031,USD/vehicle,26682.5950,# vehicles,44105.5134,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2032,USD/vehicle,26469.1342,# vehicles,41900.2378,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2033,USD/vehicle,26257.3812,# vehicles,39805.2259,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2034,USD/vehicle,26047.3221,# vehicles,37814.9646,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2035,USD/vehicle,25838.9435,# vehicles,35924.2164,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2036,USD/vehicle,25632.2320,# vehicles,34128.0055,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2037,USD/vehicle,25427.1741,# vehicles,32421.6053,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2038,USD/vehicle,25223.7567,# vehicles,30800.5250,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2039,USD/vehicle,25021.9667,# vehicles,29260.4987,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,ice,2040,USD/vehicle,24821.7910,# vehicles,27797.4738,carbontech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2025,USD/vehicle,32000.0000,# vehicles,20000.0000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2026,USD/vehicle,32128.0000,# vehicles,21000.0000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2027,USD/vehicle,32256.5120,# vehicles,22050.0000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2028,USD/vehicle,32385.5380,# vehicles,23152.5000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2029,USD/vehicle,32515.0802,# vehicles,24310.1250,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2030,USD/vehicle,32645.1405,# vehicles,25525.6313,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2031,USD/vehicle,32775.7211,# vehicles,26801.9128,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2032,USD/vehicle,32906.8240,# vehicles,28142.0085,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2033,USD/vehicle,33038.4513,# vehicles,29549.1089,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2034,USD/vehicle,33170.6051,# vehicles,31026.5643,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2035,USD/vehicle,33303.2875,# vehicles,32577.8925,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2036,USD/vehicle,33436.5006,# vehicles,34206.7872,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2037,USD/vehicle,33570.2466,# vehicles,35917.1265,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2038,USD/vehicle,33704.5276,# vehicles,37712.9828,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2039,USD/vehicle,33839.3457,# vehicles,39598.6320,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,hybrid,2040,USD/vehicle,33974.7031,# vehicles,41578.5636,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2025,USD/vehicle,35000.0000,# vehicles,20000.0000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2026,USD/vehicle,35105.0000,# vehicles,22400.0000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2027,USD/vehicle,35210.3150,# vehicles,25088.0000,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2028,USD/vehicle,35315.9459,# vehicles,28098.5600,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2029,USD/vehicle,35421.8938,# vehicles,31470.3872,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2030,USD/vehicle,35528.1595,# vehicles,35246.8337,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2031,USD/vehicle,35634.7439,# vehicles,39476.4537,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2032,USD/vehicle,35741.6482,# vehicles,44213.6281,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2033,USD/vehicle,35848.8731,# vehicles,49519.2635,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2034,USD/vehicle,35956.4197,# vehicles,55461.5751,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2035,USD/vehicle,36064.2890,# vehicles,62116.9642,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2036,USD/vehicle,36172.4819,# vehicles,69570.9999,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2037,USD/vehicle,36280.9993,# vehicles,77919.5199,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2038,USD/vehicle,36389.8423,# vehicles,87269.8622,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2039,USD/vehicle,36499.0118,# vehicles,97742.2457,greentech,1.00,NA,Synthetic
+synthetic_transition,target,Global,Automotive,electric,2040,USD/vehicle,36608.5089,# vehicles,109471.3152,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2025,USD/MWh,55.0000,MW,1000.0000,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2026,USD/MWh,53.9000,MW,900.0000,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2027,USD/MWh,52.8220,MW,810.0000,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2028,USD/MWh,51.7656,MW,729.0000,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2029,USD/MWh,50.7302,MW,656.1000,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2030,USD/MWh,49.7156,MW,590.4900,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2031,USD/MWh,48.7213,MW,531.4410,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2032,USD/MWh,47.7469,MW,478.2969,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2033,USD/MWh,46.7920,MW,430.4672,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2034,USD/MWh,45.8561,MW,387.4205,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2035,USD/MWh,44.9390,MW,348.6784,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2036,USD/MWh,44.0402,MW,313.8106,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2037,USD/MWh,43.1594,MW,282.4295,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2038,USD/MWh,42.2962,MW,254.1866,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2039,USD/MWh,41.4503,MW,228.7679,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,coalcap,2040,USD/MWh,40.6213,MW,205.8911,carbontech,0.55,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2025,USD/MWh,65.0000,MW,900.0000,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2026,USD/MWh,64.0250,MW,841.5000,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2027,USD/MWh,63.0646,MW,786.8025,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2028,USD/MWh,62.1187,MW,735.6603,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2029,USD/MWh,61.1869,MW,687.8424,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2030,USD/MWh,60.2691,MW,643.1327,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2031,USD/MWh,59.3650,MW,601.3290,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2032,USD/MWh,58.4746,MW,562.2426,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2033,USD/MWh,57.5974,MW,525.6969,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2034,USD/MWh,56.7335,MW,491.5266,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2035,USD/MWh,55.8825,MW,459.5774,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2036,USD/MWh,55.0442,MW,429.7048,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2037,USD/MWh,54.2186,MW,401.7740,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2038,USD/MWh,53.4053,MW,375.6587,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2039,USD/MWh,52.6042,MW,351.2409,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,gascap,2040,USD/MWh,51.8152,MW,328.4102,carbontech,0.45,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2025,USD/MWh,50.0000,MW,700.0000,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2026,USD/MWh,50.5000,MW,791.0000,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2027,USD/MWh,51.0050,MW,893.8300,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2028,USD/MWh,51.5151,MW,1010.0279,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2029,USD/MWh,52.0302,MW,1141.3315,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2030,USD/MWh,52.5505,MW,1289.7046,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2031,USD/MWh,53.0760,MW,1457.3662,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2032,USD/MWh,53.6068,MW,1646.8238,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2033,USD/MWh,54.1428,MW,1860.9109,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2034,USD/MWh,54.6843,MW,2102.8294,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2035,USD/MWh,55.2311,MW,2376.1972,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2036,USD/MWh,55.7834,MW,2685.1028,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2037,USD/MWh,56.3413,MW,3034.1662,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2038,USD/MWh,56.9047,MW,3428.6078,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2039,USD/MWh,57.4737,MW,3874.3268,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,renewablescap,2040,USD/MWh,58.0484,MW,4377.9893,greentech,0.30,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2025,USD/MWh,52.0000,MW,400.0000,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2026,USD/MWh,52.2600,MW,416.0000,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2027,USD/MWh,52.5213,MW,432.6400,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2028,USD/MWh,52.7839,MW,449.9456,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2029,USD/MWh,53.0478,MW,467.9434,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2030,USD/MWh,53.3131,MW,486.6612,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2031,USD/MWh,53.5796,MW,506.1276,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2032,USD/MWh,53.8475,MW,526.3727,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2033,USD/MWh,54.1168,MW,547.4276,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2034,USD/MWh,54.3874,MW,569.3247,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2035,USD/MWh,54.6593,MW,592.0977,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2036,USD/MWh,54.9326,MW,615.7816,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2037,USD/MWh,55.2072,MW,640.4129,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2038,USD/MWh,55.4833,MW,666.0294,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2039,USD/MWh,55.7607,MW,692.6706,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Power,hydrocap,2040,USD/MWh,56.0395,MW,720.3774,greentech,0.40,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2025,USD/vehicle,28000.0000,# vehicles,60000.0000,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2026,USD/vehicle,27496.0000,# vehicles,54300.0000,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2027,USD/vehicle,27001.0720,# vehicles,49141.5000,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2028,USD/vehicle,26515.0527,# vehicles,44473.0575,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2029,USD/vehicle,26037.7818,# vehicles,40248.1170,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2030,USD/vehicle,25569.1017,# vehicles,36424.5459,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2031,USD/vehicle,25108.8579,# vehicles,32964.2141,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2032,USD/vehicle,24656.8984,# vehicles,29832.6137,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2033,USD/vehicle,24213.0742,# vehicles,26998.5154,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2034,USD/vehicle,23777.2389,# vehicles,24433.6565,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2035,USD/vehicle,23349.2486,# vehicles,22112.4591,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2036,USD/vehicle,22928.9621,# vehicles,20011.7755,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2037,USD/vehicle,22516.2408,# vehicles,18110.6568,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2038,USD/vehicle,22110.9485,# vehicles,16390.1444,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2039,USD/vehicle,21712.9514,# vehicles,14833.0807,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,ice,2040,USD/vehicle,21322.1183,# vehicles,13423.9380,carbontech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2025,USD/vehicle,32000.0000,# vehicles,20000.0000,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2026,USD/vehicle,32064.0000,# vehicles,20700.0000,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2027,USD/vehicle,32128.1280,# vehicles,21424.5000,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2028,USD/vehicle,32192.3843,# vehicles,22174.3575,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2029,USD/vehicle,32256.7690,# vehicles,22950.4600,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2030,USD/vehicle,32321.2826,# vehicles,23753.7261,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2031,USD/vehicle,32385.9251,# vehicles,24585.1065,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2032,USD/vehicle,32450.6970,# vehicles,25445.5853,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2033,USD/vehicle,32515.5984,# vehicles,26336.1807,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2034,USD/vehicle,32580.6296,# vehicles,27257.9471,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2035,USD/vehicle,32645.7908,# vehicles,28211.9752,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2036,USD/vehicle,32711.0824,# vehicles,29199.3943,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2037,USD/vehicle,32776.5046,# vehicles,30221.3731,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2038,USD/vehicle,32842.0576,# vehicles,31279.1212,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2039,USD/vehicle,32907.7417,# vehicles,32373.8904,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,hybrid,2040,USD/vehicle,32973.5572,# vehicles,33506.9766,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2025,USD/vehicle,35000.0000,# vehicles,20000.0000,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2026,USD/vehicle,35280.0000,# vehicles,23600.0000,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2027,USD/vehicle,35562.2400,# vehicles,27848.0000,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2028,USD/vehicle,35846.7379,# vehicles,32860.6400,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2029,USD/vehicle,36133.5118,# vehicles,38775.5552,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2030,USD/vehicle,36422.5799,# vehicles,45755.1551,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2031,USD/vehicle,36713.9606,# vehicles,53991.0831,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2032,USD/vehicle,37007.6722,# vehicles,63709.4780,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2033,USD/vehicle,37303.7336,# vehicles,75177.1841,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2034,USD/vehicle,37602.1635,# vehicles,88709.0772,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2035,USD/vehicle,37902.9808,# vehicles,104676.7111,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2036,USD/vehicle,38206.2046,# vehicles,123518.5191,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2037,USD/vehicle,38511.8543,# vehicles,145751.8525,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2038,USD/vehicle,38819.9491,# vehicles,171987.1860,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2039,USD/vehicle,39130.5087,# vehicles,202944.8794,greentech,1.00,NA,Synthetic
+synthetic_net_zero,target,Global,Automotive,electric,2040,USD/vehicle,39443.5528,# vehicles,239474.9577,greentech,1.00,NA,Synthetic

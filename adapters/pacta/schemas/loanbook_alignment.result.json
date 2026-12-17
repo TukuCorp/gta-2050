@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pacta loanbook_alignment result",
+  "description": "Technology-mix alignment of the matched loan book in the target year. Shares are fractions of a sector's production (0.4 is 40 %).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target_scenario",
+    "region",
+    "start_year",
+    "target_year",
+    "total_loans",
+    "matched_loans",
+    "matched_loan_share",
+    "technologies",
+    "aligned_sectors",
+    "misaligned_sectors"
+  ],
+  "properties": {
+    "target_scenario": { "type": "string" },
+    "region": { "type": "string" },
+    "start_year": { "description": "The first year of the scenario.", "type": "integer" },
+    "target_year": { "type": "integer" },
+    "total_loans": { "type": "integer", "minimum": 0 },
+    "matched_loans": { "type": "integer", "minimum": 0 },
+    "matched_loan_share": {
+      "description": "Matched loans' share of total outstanding loan value.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sector", "technology", "projected_share", "target_share", "aligned"],
+        "properties": {
+          "sector": { "type": "string" },
+          "technology": { "type": "string" },
+          "projected_share": { "type": "number", "minimum": 0, "maximum": 1 },
+          "target_share": { "type": "number", "minimum": 0, "maximum": 1 },
+          "aligned": {
+            "description": "For a technology the scenario grows, the projected share is at least the target; for one it shrinks, at most the target.",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "aligned_sectors": { "type": "array", "items": { "type": "string" } },
+    "misaligned_sectors": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pacta loanbook_alignment inputs",
+  "description": "A loan book, asset-level production for the companies it lends to, a market-share scenario and its region map, as CSV files in the column layout r2dii.match and r2dii.analysis read.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["loanbook", "asset_level_production", "scenario", "region_isos", "target_scenario"],
+  "properties": {
+    "loanbook": {
+      "description": "Loan book CSV in the r2dii.match layout (id_loan, name_direct_loantaker, loan_size_outstanding, sector_classification_system, ...).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "asset_level_production": {
+      "description": "Asset-level production CSV per company, sector, technology and year (company_id, name_company, sector, technology, year, production, ...).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "scenario": {
+      "description": "Market-share scenario CSV (scenario, sector, technology, region, year, tmsr, smsp, scenario_source).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "region_isos": {
+      "description": "CSV mapping each scenario region to the ISO codes of plant locations (region, isos, source).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "target_scenario": {
+      "description": "The scenario name in the scenario file to measure alignment against.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "region": {
+      "description": "The scenario region to report.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_ .-]{1,100}$",
+      "default": "global"
+    },
+    "target_year": {
+      "description": "The year whose projected and target technology shares are compared.",
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100,
+      "default": 2030
+    }
+  }
+}

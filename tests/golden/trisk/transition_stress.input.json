@@ -1,0 +1,9 @@
+{
+  "assets": "trisk_assets.csv",
+  "scenarios": "trisk_scenarios.csv",
+  "financial_features": "financial_features.csv",
+  "carbon_price": "carbon_price.csv",
+  "baseline_scenario": "synthetic_baseline",
+  "target_scenario": "synthetic_transition",
+  "carbon_price_model": "synthetic_carbon_tax"
+}

@@ -1,0 +1,53 @@
+{
+  "task": "Secret and denylist guardrails for uncommitted work on chore/5-scan-secrets",
+  "claims": [
+    {
+      "id": "a-tests",
+      "claim": "The full test suite passes (17 tests).",
+      "run": "uv run --no-project --python 3.12 --with pytest pytest tests -q",
+      "expect_exit": 0,
+      "expect_output": "\\b17 passed\\b",
+      "timeout": 600
+    },
+    {
+      "id": "b-secret-blocked",
+      "claim": "With the repo's pre-commit hooks active, a real git commit is blocked when a staged file contains a realistic secret.",
+      "run": "python -I .verify/checks/commit_guard.py secret",
+      "expect_exit": 0,
+      "expect_output": "^OK: secret commit blocked by gitleaks",
+      "timeout": 600
+    },
+    {
+      "id": "c-denylist-content-blocked",
+      "claim": "A real git commit is blocked when a staged file contains a name from the denylist.",
+      "run": "python -I .verify/checks/commit_guard.py content",
+      "expect_exit": 0,
+      "expect_output": "^OK: denylisted content blocked by the file scan",
+      "timeout": 600
+    },
+    {
+      "id": "d-denylist-message-blocked",
+      "claim": "A real git commit is blocked when the commit message contains a name from the denylist.",
+      "run": "python -I .verify/checks/commit_guard.py message",
+      "expect_exit": 0,
+      "expect_output": "^OK: denylisted commit message blocked by the commit-msg scan",
+      "timeout": 600
+    },
+    {
+      "id": "e-name-not-in-output",
+      "claim": "The denylist name never appears in the hook or scanner output when it blocks.",
+      "run": "python -I .verify/checks/commit_guard.py no-leak",
+      "expect_exit": 0,
+      "expect_output": "^OK: name absent from output in 5 blocked commits",
+      "timeout": 600
+    },
+    {
+      "id": "f-clean-commit-succeeds",
+      "claim": "A clean commit still succeeds with the hooks active, so the hooks are not simply failing everything.",
+      "run": "python -I .verify/checks/commit_guard.py clean",
+      "expect_exit": 0,
+      "expect_output": "^OK: clean commit succeeded with all three hooks Passed",
+      "timeout": 600
+    }
+  ]
+}

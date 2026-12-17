@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How much rooftop PV and battery storage can each node of the synthetic 25-bus feeder take?</title><style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#1b1b1b}
+h1{font-size:1.5rem}h2{margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse;width:100%;margin:.5rem 0;table-layout:fixed}
+th,td{border:1px solid #ddd;padding:.25rem .5rem;text-align:left;vertical-align:top}
+th,td,code,pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0}
+#answer{border-left:4px solid #b26b00;padding-left:1rem}
+#mods,.limits{background:#f6f6f6;padding:.5rem 1rem}
+</style></head><body><header><h1>How much rooftop PV and battery storage can each node of the synthetic 25-bus feeder take?</h1></header><main><section id="answer"><h2>Answer</h2><p><small>Written by the AI agent that asked for this report. It is not a result of gta or of any engine; check it against the runs below.</small></p><pre>24 nodes were tested, one at a time, with default limits (voltage 0.95 to 1.05 pu, line current up to 100% of normal rating, 50 kW steps, search stopped at 5,000 kW).
+
+PV (at 30% of peak load): 3,150 to 5,000 kW per node, median 4,800 kW. Overvoltage binds at 10 nodes and the thermal limit at 4. The other 10 nodes reached the 5,000 kW search ceiling without hitting a limit, so their real capacity is higher and the 5,000 kW maximum is not a limit of the feeder.
+
+Battery storage, charging (at 100% of peak load): 1,800 to 3,300 kW per node, median 3,000 kW. The thermal limit binds at 17 nodes and undervoltage at 7. These are power values in kW; energy capacity in kWh was not assessed.
+
+Each node is tested alone, so the feeder cannot take the sum of the per-node results at once. These are snapshot power flows at two load levels: time-series effects and protection are not checked, and PV and storage are modelled at unity power factor. The feeder is invented by gta and balanced three-phase. It is not a real network; a real feeder model must come from the utility and be validated by it.</pre></section><section id="mods"><h2>Mods</h2><p>No mods: every run here used a built-in adapter.</p></section><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision.</p><section><h2>Run <code>run_a3ea651fdda206f223055e0864c1f5e4</code></h2><table><tbody><tr><td>Status</td><td>succeeded</td></tr><tr><td>Run type</td><td>node_hosting_capacity</td></tr><tr><td>Adapter</td><td>opendss-hca 0.1.0 (built-in)</td></tr><tr><td>Adapter content hash</td><td>72bcb211712269258f885a7f7b512d8bc1dce2799d9713e1929eb61ef11e9a00</td></tr><tr><td>Engine</td><td>OpenDSS (DSS-Python) 0.15.7</td></tr><tr><td>Started</td><td>2026-11-28T13:26:52.263Z</td></tr><tr><td>Ended</td><td>2026-11-28T13:27:42.089Z</td></tr><tr><td>Derived from</td><td>nothing</td></tr></tbody></table><h3>Result</h3><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>feeder</td><td>synthetic_25bus</td></tr><tr><td>nodes_tested</td><td>24</td></tr><tr><td>pv_hosting_capacity_kw</td><td><pre>{
+ &quot;min&quot;: 3150,
+ &quot;median&quot;: 4800.0,
+ &quot;max&quot;: 5000
+}</pre></td></tr><tr><td>pv_binding_limit_counts</td><td><pre>{
+ &quot;max_kw_reached&quot;: 10,
+ &quot;overvoltage&quot;: 10,
+ &quot;thermal&quot;: 4
+}</pre></td></tr><tr><td>storage_hosting_capacity_kw</td><td><pre>{
+ &quot;min&quot;: 1800,
+ &quot;median&quot;: 3000.0,
+ &quot;max&quot;: 3300
+}</pre></td></tr><tr><td>storage_binding_limit_counts</td><td><pre>{
+ &quot;thermal&quot;: 17,
+ &quot;undervoltage&quot;: 7
+}</pre></td></tr></tbody></table><p>Raw result: <code>raw_result.json</code>, sha256 391170277b5ff1c369fefc1b1c349d03e2764ccbdeff55f4cdc8276447eee558</p><h3>Inputs used</h3><table><thead><tr><th>Role</th><th>Path</th><th>sha256</th><th>Licence</th></tr></thead><tbody><tr><td>inputs</td><td>runs/run_a3ea651fdda206f223055e0864c1f5e4/input.json</td><td>33937d236752d623a3e15a6796fe9ac73cd0ddcc72a8b968ab61e96754e9ccfc</td><td></td></tr></tbody></table><h3>Assumptions</h3><ul><li>PV injects at unity power factor at the PV load level</li><li>Storage charges at unity power factor at the peak load level</li><li>Thermal limit is each line&#x27;s normal rating; voltage limits are checked on every bus</li><li>The feeder is read from the adapter&#x27;s own feeders folder, so its content hash covers it</li></ul><h3>Warnings</h3><p>None.</p><h3>Methodology</h3><ul><li>Iterative (stepwise) hosting capacity analysis</li></ul><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. Snapshot power flows at the given load levels; time-series effects and protection coordination are not checked. One node is tested at a time; combined capacity across nodes is lower than the sum of the per-node results. Runs only on feeders bundled with the adapter; the synthetic feeder is balanced three-phase and is not a real network.</p></section></main><footer><small>Built offline by gta-2050 0.1.0a1 from the Evidence records named above.</small></footer></body></html>

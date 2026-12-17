@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>gta Visual PRD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: same engineering-notebook system as the gta game plan; each section is one picture with minimal copy. */
+:root{
+  --bg:#F2F5F3; --panel:#FFFFFF; --fg:#16211E; --muted:#5B6964; --line:#D3DCD8;
+  --accent:#1E6B58; --accent-soft:#DCEDE6; --open:#B87A12; --open-soft:#F6EBD5; --later:#8A9691;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1513; --panel:#16201D; --fg:#E2EAE6; --muted:#97A5A0; --line:#2A3833;
+  --accent:#5BC2A2; --accent-soft:#1C3A31; --open:#E2A94B; --open-soft:#3A2E16; --later:#6E7B76; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1513; --panel:#16201D; --fg:#E2EAE6; --muted:#97A5A0; --line:#2A3833;
+  --accent:#5BC2A2; --accent-soft:#1C3A31; --open:#E2A94B; --open-soft:#3A2E16; --later:#6E7B76; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.cap{font-size:13.5px;color:var(--muted);margin:0}
+.scroll{overflow-x:auto}
+.tag{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.chip.eng{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.to{color:var(--muted);font-size:13px}
+
+/* header */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.top p{margin:8px 0 0;font-size:18px;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat.zero b{color:var(--open)}
+@media (max-width:760px){.top{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,auto);justify-content:start}}
+.draft{background:var(--open-soft);border:1px solid var(--open);border-radius:6px;padding:9px 14px;font-size:14px}
+.draft b{color:var(--open)}
+
+/* svg */
+svg{display:block}
+svg text{font-family:var(--body);fill:var(--fg)}
+svg .m{font-family:var(--mono);fill:var(--muted);font-size:11px}
+svg .lbl{font-size:13px;font-weight:600}
+svg .box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+svg .hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg .wire{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .glue{stroke:var(--open);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+svg .arrow{fill:var(--muted)}
+svg .amber{fill:var(--open)}
+svg .bar-a{fill:var(--accent-soft);stroke:var(--accent)}
+svg .bar-o{fill:var(--open-soft);stroke:var(--open)}
+svg .now{stroke:var(--fg);stroke-width:2}
+svg .axis{stroke:var(--line);stroke-width:1.5}
+svg .tick{stroke:var(--muted);stroke-width:1}
+
+/* before / after */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.ba{display:flex;flex-direction:column;gap:8px}
+
+/* run strip */
+.run{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+@media (max-width:900px){.run{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.run{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.run li{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.run .n{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.run .t{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.2}
+.run .k{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+
+/* audience ladder + success */
+.ladder{display:flex;flex-direction:column;gap:6px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:4px;padding:8px 12px;font-size:14px;font-weight:500}
+.rung.unv{background:var(--open-soft);border-color:var(--open)}
+.rung span{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}
+.rung:nth-child(1){width:56%}.rung:nth-child(2){width:62%}.rung:nth-child(3){width:80%}.rung:nth-child(4){width:100%}
+@media (max-width:560px){.rung:nth-child(n){width:100%}}
+.big{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.05;color:var(--accent)}
+.score{display:flex;flex-direction:column;gap:12px}
+.chip.no{text-decoration:line-through;text-decoration-color:var(--later);color:var(--muted)}
+
+/* flagships */
+.flag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flag{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:10px;align-content:start}
+.flag.launch{border:2px solid var(--open)}
+@media (max-width:820px){.flag-grid{grid-template-columns:1fr}.flag{grid-row:auto;grid-template-rows:none}}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:3px;justify-self:start;border:1px dashed var(--later);color:var(--muted)}
+.badge.go{border:1px solid var(--open);background:var(--open-soft);color:var(--open)}
+.flag h3{font-size:21px}
+.q-big{font-size:15.5px;font-weight:500;line-height:1.3}
+.row-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.row-v{font-size:13.5px;line-height:1.35}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+
+/* report wireframe */
+.rep{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.rep{grid-template-columns:1fr}}
+.wf{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.wf>div{position:relative;border:1px dashed var(--later);border-radius:3px;padding:10px 10px 10px 34px;min-height:58px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.pin{position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:500;display:grid;place-items:center}
+.s6{grid-column:span 6}.s4{grid-column:span 4}.s2{grid-column:span 2}.s3{grid-column:span 3}
+@media (max-width:560px){.s4,.s2,.s3{grid-column:span 6}}
+.wf h4{margin:0;font-family:var(--display);font-size:15px;font-weight:600;line-height:1.2}
+.bars{display:flex;align-items:flex-end;gap:5px;height:62px}
+.bars i{flex:1;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0}
+.ln{height:7px;border-radius:2px;background:var(--line)}
+.key{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.key li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.key .pin{position:static}
+
+/* scope board */
+.board{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.lane.must{grid-column:span 2}}
+@media (max-width:560px){.board{grid-template-columns:1fr}.lane.must{grid-column:auto}}
+.lane{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lane h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding-bottom:6px;border-bottom:3px solid var(--later)}
+.lane.must h3{border-color:var(--accent)}
+.lane.alpha h3{border-color:var(--open)}
+.lane h3 span{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted)}
+.items{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.lane.must .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.lane.must .items{grid-template-columns:1fr}}
+.items li{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 9px;font-size:13.5px;line-height:1.25;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.lane.out .items li{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--later)}
+
+/* gate */
+.gate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;list-style:none;margin:0;padding:0}
+@media (max-width:640px){.gate{grid-template-columns:1fr}}
+#gate .gate{grid-template-columns:1fr}
+#gate h3{margin:0 0 10px;font-size:16px}
+#gate h3 span{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted)}
+.gate li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;line-height:1.3}
+.ck{width:18px;height:18px;border:2px solid var(--open);border-radius:3px}
+.own{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.own.you{background:var(--open-soft);border-color:var(--open);color:var(--open)}
+
+/* open calls */
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.calls{grid-template-columns:1fr}}
+
+.call{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:4px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.call .id{font-family:var(--mono);font-size:11px;color:var(--open)}
+.call .txt{font-size:15px;font-weight:500;line-height:1.25}
+.call .def{font-size:13px;color:var(--muted)}
+/* mods */
+.mods{display:flex;flex-direction:column;gap:10px}
+.sub{font-family:var(--display);font-size:17px;font-weight:600;margin:0}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.slots{grid-template-columns:1fr}}
+.slot{border:1px dashed var(--accent);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.slot h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:18px}
+.slot h3 span{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted)}
+.spine{background:var(--fg);color:var(--bg);border-radius:4px;padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.spine b{font-family:var(--display);font-size:17px;font-weight:600}
+.spine span{font-family:var(--mono);font-size:12px;border:1px solid var(--bg);border-radius:3px;padding:2px 7px;white-space:nowrap}
+.trust{display:flex;flex-direction:column;gap:8px}
+.tr{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:9px 11px;font-size:14px;line-height:1.3}
+.tr b{font-family:var(--mono);font-size:12px;font-weight:500}
+.tr small{display:block;color:var(--muted);font-size:12.5px}
+.tr.mid{border-color:var(--open);background:var(--open-soft)}
+.tr.top{border-color:var(--accent);background:var(--accent-soft)}
+.src{display:flex;flex-direction:column;gap:12px}
+.src>div{display:flex;flex-direction:column;gap:6px}
+footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="eyebrow">green-transition-anything · PRD draft · updated 2026-12-17</div>
+    <h1>gta-2050 visual PRD</h1>
+    <p>Agents run open-source transition tools. Every number keeps its audit trail. Users can mod everything else.</p>
+  </div>
+  <div class="stats" aria-label="Status">
+    <div class="stat"><b>2–3</b><span>cited demos / 12 mo</span></div>
+    <div class="stat"><b>3</b><span>flagships in v0.1</span></div>
+    <div class="stat"><b>26</b><span>decisions</span></div>
+    <div class="stat"><b>1,818</b><span>hub lines</span></div>
+  </div>
+</header>
+
+<div class="draft"><b>Draft.</b> PPA is the launch flagship (Q-011, decided 2026-11-14). The PRD is final once user calls confirm the report (GAP-16).</div>
+
+<section class="sec" id="gap">
+  <div class="sec-head"><h2>The gap</h2><span class="eyebrow">DEC-005 · 006 · 011 · 013</span></div>
+  <div class="two">
+    <div class="panel ba">
+      <span class="eyebrow">Today</span>
+      <svg viewBox="0 0 460 226" width="100%" role="img" aria-label="An analyst and agent connect to four tools through separate hand-built glue, with no shared audit trail.">
+        <rect x="16" y="83" width="104" height="60" rx="6" class="box"/>
+        <text x="68" y="109" text-anchor="middle" class="lbl">Analyst</text>
+        <text x="68" y="127" text-anchor="middle" class="m">+ agent</text>
+        <path d="M120 113 C190 113 230 34 300 34" class="glue"/>
+        <path d="M120 113 C190 113 230 88 300 88" class="glue"/>
+        <path d="M120 113 C190 113 230 140 300 140" class="glue"/>
+        <path d="M120 113 C190 113 230 194 300 194" class="glue"/>
+        <text x="206" y="18" text-anchor="middle" class="lbl amber">glue, per repo</text>
+        <rect x="300" y="12" width="144" height="44" rx="5" class="box"/>
+        <text x="372" y="31" text-anchor="middle" class="lbl">REopt</text><text x="372" y="47" text-anchor="middle" class="m">Julia or API</text>
+        <rect x="300" y="66" width="144" height="44" rx="5" class="box"/>
+        <text x="372" y="85" text-anchor="middle" class="lbl">PySAM</text><text x="372" y="101" text-anchor="middle" class="m">Python</text>
+        <rect x="300" y="118" width="144" height="44" rx="5" class="box"/>
+        <text x="372" y="137" text-anchor="middle" class="lbl">PACTA · TRISK</text><text x="372" y="153" text-anchor="middle" class="m">R</text>
+        <rect x="300" y="172" width="144" height="44" rx="5" class="box"/>
+        <text x="372" y="191" text-anchor="middle" class="lbl">OpenDSS</text><text x="372" y="207" text-anchor="middle" class="m">Python</text>
+      </svg>
+      <p class="cap">No agent interface for REopt, PySAM, PACTA or TRISK. No shared audit trail.</p>
+    </div>
+    <div class="panel ba">
+      <span class="eyebrow">With gta</span>
+      <svg viewBox="0 0 460 226" width="100%" role="img" aria-label="An analyst and agent connect to one gta hub, which runs four tools and produces Evidence and a report.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs>
+        <rect x="16" y="50" width="104" height="60" rx="6" class="box"/>
+        <text x="68" y="76" text-anchor="middle" class="lbl">Analyst</text>
+        <text x="68" y="94" text-anchor="middle" class="m">+ agent</text>
+        <path d="M120 80 H154" class="wire" marker-end="url(#ah)"/>
+        <rect x="156" y="12" width="114" height="136" rx="8" class="hub"/>
+        <text x="213" y="62" text-anchor="middle" font-size="17" font-weight="700">gta hub</text>
+        <text x="213" y="84" text-anchor="middle" class="m">one MCP server</text>
+        <text x="213" y="100" text-anchor="middle" class="m">CLI adapters</text>
+        <path d="M270 34 H314" class="wire" marker-end="url(#ah)"/>
+        <path d="M270 88 H314" class="wire" marker-end="url(#ah)"/>
+        <path d="M270 128 C292 128 294 140 314 140" class="wire" marker-end="url(#ah)"/>
+        <path d="M270 142 C294 142 290 194 314 194" class="wire" marker-end="url(#ah)"/>
+        <rect x="316" y="12" width="128" height="44" rx="5" class="box"/>
+        <text x="380" y="31" text-anchor="middle" class="lbl">REopt API</text><text x="380" y="47" text-anchor="middle" class="m">hosted, your key</text>
+        <rect x="316" y="66" width="128" height="44" rx="5" class="box"/>
+        <text x="380" y="85" text-anchor="middle" class="lbl">PySAM</text><text x="380" y="101" text-anchor="middle" class="m">native Python</text>
+        <rect x="316" y="118" width="128" height="44" rx="5" class="box"/>
+        <text x="380" y="137" text-anchor="middle" class="lbl">PACTA · TRISK</text><text x="380" y="153" text-anchor="middle" class="m">R in Docker</text>
+        <rect x="316" y="172" width="128" height="44" rx="5" class="box"/>
+        <text x="380" y="191" text-anchor="middle" class="lbl">OpenDSS</text><text x="380" y="207" text-anchor="middle" class="m">gta HC adapter</text>
+        <path d="M190 148 V170" class="wire" marker-end="url(#ah)"/>
+        <rect x="104" y="172" width="170" height="44" rx="5" class="hub"/>
+        <text x="189" y="191" text-anchor="middle" class="lbl">Evidence + report</text><text x="189" y="207" text-anchor="middle" class="m">offline, auditable</text>
+      </svg>
+      <p class="cap">One interface, any agent, full provenance on every result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="who">
+  <div class="sec-head"><h2>Who it serves, and what winning means</h2><span class="eyebrow">DEC-001 · 002 · 019 · 022</span></div>
+  <div class="two">
+    <div class="panel ladder" aria-label="Users, from first to widest audience">
+      <div class="rung">Tung, on real work <span>dogfood first</span></div>
+      <div class="rung">A colleague, clean machine <span>v0.1.0 release test</span></div>
+      <div class="rung unv">Practitioners and their agents <span>calls to do</span></div>
+      <div class="rung unv">CEBA · GEAPP · PCAF audiences <span>showcase</span></div>
+    </div>
+    <div class="panel score">
+      <div class="big">Cited flagship demos</div>
+      <div class="chips" aria-label="What counts">
+        <span class="chip eng">shown at events</span><span class="chip eng">cited in proposals</span><span class="chip eng">DOI citations</span><span class="chip eng">PyPI downloads</span>
+      </div>
+      <div class="chips" aria-label="What does not count">
+        <span class="chip no">GitHub stars</span><span class="chip no">maintainer adoption</span><span class="chip no">lead generation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="run">
+  <div class="sec-head"><h2>One run, end to end</h2><span class="eyebrow">DEC-005 · 011 · 012 · 013 · 014</span></div>
+  <ol class="run">
+    <li><span class="n">1</span><span class="t">Pick playbook</span><span class="k">agent chains the steps</span></li>
+    <li><span class="n">2</span><span class="t">Check setup</span><span class="k">gta doctor</span></li>
+    <li><span class="n">3</span><span class="t">Start run</span><span class="k">start_run → run id</span></li>
+    <li><span class="n">4</span><span class="t">Track it</span><span class="k">get_run_status · get_run_result</span></li>
+    <li><span class="n">5</span><span class="t">Record Evidence</span><span class="k">IDs link each step</span></li>
+    <li><span class="n">6</span><span class="t">Render report</span><span class="k">render_report · offline HTML</span></li>
+  </ol>
+</section>
+
+<section class="sec" id="flagships">
+  <div class="sec-head"><h2>Three flagships, one launch</h2><span class="eyebrow">DEC-004 · 006 · 021 · Q-011</span></div>
+  <div class="flag-grid">
+    <article class="panel flag launch">
+      <span class="badge go">Launch flagship</span>
+      <h3>Corporate PPA</h3>
+      <div class="q-big">What should this factory buy, and do the PPA economics work?</div>
+      <div class="flow"><span class="chip">factory</span><span class="to">→</span><span class="chip eng">REopt API</span><span class="to">→</span><span class="chip eng">PySAM</span><span class="to">→</span><span class="chip">PPA report</span></div>
+      <div><span class="row-l">User</span><span class="row-v">Corporate energy buyer</span></div>
+      <div><span class="row-l">Synthetic input</span><span class="row-v">Factory load profiles</span></div>
+      <div><span class="row-l">Main risk</span><span class="row-v">Hosted API just changed domain. Tariff and PPA inputs proven on-site (Q-003); the PPA price is a REopt output, so PySAM prices fixed offers.</span></div>
+    </article>
+    <article class="panel flag">
+      <span class="badge">Alpha · v0.2 label</span>
+      <h3>Bank alignment + stress</h3>
+      <div class="q-big">How aligned is this loan book, and what does transition stress do to it?</div>
+      <div class="flow"><span class="chip">bank book</span><span class="to">→</span><span class="chip eng">PACTA</span><span class="to">→</span><span class="chip eng">TRISK</span><span class="to">→</span><span class="chip">stress report</span></div>
+      <div><span class="row-l">User</span><span class="row-v">Bank risk analyst</span></div>
+      <div><span class="row-l">Synthetic input</span><span class="row-v">r2dii.data demo sets (CC0)</span></div>
+      <div><span class="row-l">Main risk</span><span class="row-v">R in Docker, GPL notices, TRISK has one active maintainer.</span></div>
+    </article>
+    <article class="panel flag">
+      <span class="badge">Alpha · v0.2 label</span>
+      <h3>Feeder hosting capacity</h3>
+      <div class="q-big">How much new generation can this feeder take?</div>
+      <div class="flow"><span class="chip">feeder</span><span class="to">→</span><span class="chip eng">OpenDSS HC</span><span class="to">→</span><span class="chip">capacity report</span></div>
+      <div><span class="row-l">User</span><span class="row-v">Utility planner</span></div>
+      <div><span class="row-l">Synthetic input</span><span class="row-v">gta-generated CC0 25-bus feeder</span></div>
+      <div><span class="row-l">Main risk</span><span class="row-v">New gta-owned adapter. PowerMCP has no hosting-capacity tool.</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="report">
+  <div class="sec-head"><h2>The report is the product</h2><span class="eyebrow">Wireframe · no real results</span></div>
+  <div class="panel rep">
+    <div class="wf" aria-label="Report wireframe">
+      <div class="s6"><span class="pin">1</span><h4>Answer to the playbook question</h4><div class="ln" style="width:70%"></div></div>
+      <div class="s4" style="padding-top:34px"><span class="pin">2</span><div class="bars" aria-hidden="true"><i style="height:35%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:92%"></i></div></div>
+      <div class="s2"><span class="pin">3</span><h4>Assumptions</h4><div class="ln"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:60%"></div></div>
+      <div class="s6" style="padding-top:34px"><span class="pin">4</span><div class="flow"><span class="chip">input hash</span><span class="to">→</span><span class="chip eng">Evidence A</span><span class="to">→</span><span class="chip eng">Evidence B</span><span class="to">→</span><span class="chip">report</span></div></div>
+      <div class="s3"><span class="pin">5</span><h4>Limitations</h4><div class="ln" style="width:80%"></div></div>
+      <div class="s3"><span class="pin">6</span><h4>Release + DOI</h4><div class="ln" style="width:55%"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <ul class="key">
+        <li><span class="pin">1</span>Headline answer<span class="tag">GAP-16</span></li>
+        <li><span class="pin">2</span>Charts<span class="tag">DEC-014</span></li>
+        <li><span class="pin">3</span>Assumptions + scenarios<span class="tag">DEC-013</span></li>
+        <li><span class="pin">4</span>Evidence lineage<span class="tag">DEC-013</span></li>
+        <li><span class="pin">5</span>Warnings, not advice<span class="tag">DEC-024</span></li>
+        <li><span class="pin">6</span>Tagged, citable version<span class="tag">DEC-017 · 022</span></li>
+      </ul>
+      <div class="chips" aria-label="Evidence fields">
+        <span class="chip">evidence_id</span><span class="chip">normalized_result</span><span class="chip">raw_result</span><span class="chip">engine + version</span><span class="chip">input hash</span><span class="chip">methodology</span><span class="chip">upstream IDs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="mods">
+  <div class="sec-head"><h2>Everything is a mod, except the audit trail</h2><span class="eyebrow">DEC-025 · decided 11-09</span></div>
+  <div class="panel mods">
+    <div class="slots">
+      <div class="slot"><h3>Adapter <span>v0.1</span></h3><div><span class="row-l">Ships</span><span class="row-v">PySAM, REopt API</span></div><div><span class="row-l">Yours</span><span class="row-v">Your in-house model</span></div></div>
+      <div class="slot"><h3>Playbook <span>v0.1</span></h3><div><span class="row-l">Ships</span><span class="row-v">Corporate PPA</span></div><div><span class="row-l">Yours</span><span class="row-v">Your firm's deal workflow</span></div></div>
+      <div class="slot"><h3>Report view <span>v0.2</span></h3><div><span class="row-l">Ships</span><span class="row-v">Flagship report</span></div><div><span class="row-l">Yours</span><span class="row-v">Your template and charts</span></div></div>
+      <div class="slot"><h3>Data pack <span>v0.2</span></h3><div><span class="row-l">Ships</span><span class="row-v">Synthetic fixtures</span></div><div><span class="row-l">Yours</span><span class="row-v">Your tariffs and scenarios, kept private</span></div></div>
+    </div>
+    <div class="spine"><b>Locked audit trail</b><span>Evidence record format</span><span>mod stamp</span><span>lineage</span><span>limitations note</span></div>
+    <p class="cap">Shipped parts load the same way yours do. Copy one and change it. Updates never overwrite your copy. Mods are trusted code with no sandbox, so install only what you trust.</p>
+  </div>
+  <h3 class="sub">Creator guide: describe it, your agent builds it</h3>
+  <ol class="run">
+    <li><span class="n">1</span><span class="t">Ask</span><span class="k">in your own agent</span></li>
+    <li><span class="n">2</span><span class="t">Agent reads guide</span><span class="k">gta --skill</span></li>
+    <li><span class="n">3</span><span class="t">Writes a folder</span><span class="k">mods/&lt;name&gt;/</span></li>
+    <li><span class="n">4</span><span class="t">Passes check</span><span class="k">gta check &lt;folder&gt;</span></li>
+    <li><span class="n">5</span><span class="t">You approve</span><span class="k">never installed over MCP</span></li>
+    <li><span class="n">6</span><span class="t">Run and verify</span><span class="k">delete the folder to undo</span></li>
+  </ol>
+  <div class="two">
+    <div class="panel trust">
+      <span class="eyebrow">What the report says</span>
+      <div class="tr"><b>stub</b><div>Fails check<small>Does not load</small></div></div>
+      <div class="tr mid"><b>wrapped</b><div>Passes check<small>Mods: report stamped with name + hash</small></div></div>
+      <div class="tr top"><b>certified</b><div>Golden-tested, used in a flagship<small>Ships with gta, no stamp</small></div></div>
+    </div>
+    <div class="panel src">
+      <div><span class="eyebrow">From Herdr</span><div class="chips"><span class="chip">defaults are mods</span><span class="chip">your copy stays yours</span><span class="chip">agent guide built in</span><span class="chip">check before done</span></div></div>
+      <div><span class="eyebrow">From DeepSeek Harness</span><div class="chips"><span class="chip">one install path</span><span class="chip">approval to install</span><span class="chip">saved vs active</span><span class="chip">undo removes it</span></div></div>
+      <div><span class="eyebrow">Different in gta</span><div class="chips"><span class="chip eng">numbers get cited</span><span class="chip eng">mods stamped on the report</span><span class="chip eng">no app of our own</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="scope">
+  <div class="sec-head"><h2>Scope</h2><span class="eyebrow">v0.1 and beyond</span></div>
+  <div class="board">
+    <div class="lane must">
+      <h3>Launch must-haves <span>v0.1</span></h3>
+      <ul class="items">
+        <li>Thin MCP hub <span class="tag">005</span></li>
+        <li>Start / status / result runs <span class="tag">005</span></li>
+        <li>Evidence on every result <span class="tag">013</span></li>
+        <li>Process Run Crate export <span class="tag">013</span></li>
+        <li>gta doctor <span class="tag">011</span></li>
+        <li>Offline HTML report <span class="tag">014</span></li>
+        <li>Recorded agent run <span class="tag">014</span></li>
+        <li>One loader, shipped = yours <span class="tag">025</span></li>
+        <li>Mod stamp on every report, computed from lineage <span class="tag">025</span></li>
+        <li>adapter.yaml + gta check <span class="tag">010</span></li>
+        <li>Creator guide: wrap-climate-tool <span class="tag">010</span></li>
+        <li>Golden tests on synthetic data <span class="tag">015</span></li>
+        <li>Security controls tested <span class="tag">023</span></li>
+        <li>Limitations note <span class="tag">024</span></li>
+        <li>Install: PyPI, .mcpb <span class="tag">022</span></li>
+        <li>Citation + DOI <span class="tag">022</span></li>
+      </ul>
+    </div>
+    <div class="lane alpha">
+      <h3>Alpha <span>v0.1 label</span></h3>
+      <ul class="items"><li>Bank flagship (deferred to v0.2) <span class="tag">Q-011</span></li><li>Grid flagship <span class="tag">Q-011</span></li></ul>
+    </div>
+    <div class="lane">
+      <h3>Later <span>v0.2+</span></h3>
+      <ul class="items"><li>Catalog funnel <span class="tag">016</span></li><li>City GHG <span class="tag">004</span></li><li>Corporate GHG <span class="tag">004</span></li><li>MCP Tasks, once SDK ready <span class="tag">005</span></li><li>Report-view mods <span class="tag">025</span></li><li>Data-pack mods <span class="tag">025</span></li><li>gta-mod GitHub topic <span class="tag">025</span></li></ul>
+    </div>
+    <div class="lane out">
+      <h3>Out <span>non-goals</span></h3>
+      <ul class="items"><li>Vietnam or client data</li><li>Hosted service, web UI</li><li>Auto gta wrap &lt;url&gt;</li><li>PyPSA / NDC pathways</li><li>Signed Evidence</li><li>Mod sandbox</li><li>IEA · NGFS · ABCD data</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gate">
+  <div class="sec-head"><h2>Two gates: go public, then release</h2><span class="eyebrow">DEC-019 · ADR 0026 · all open</span></div>
+  <div class="two">
+    <div class="panel">
+      <h3>Gate 1 · Go public <span>no date: when these pass</span></h3>
+      <ul class="gate">
+        <li><span class="ck"></span>Public repo starts from one clean commit (DEC-026)<span class="own">Agents</span></li>
+        <li><span class="ck"></span>You sign the initial public commit (DCO)<span class="own you">You</span></li>
+        <li><span class="ck"></span>History scan clean: gitleaks + denylist<span class="own">Agents</span></li>
+        <li><span class="ck"></span>Data-rights check clean<span class="own">Agents</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Gate 2 · v0.1.0 release <span>Feb to Mar 2027</span></h3>
+      <ul class="gate">
+        <li><span class="ck"></span>Launch flagship used on a real engagement<span class="own you">You</span></li>
+        <li><span class="ck"></span>Colleague runs it from the README, clean machine<span class="own you">You</span></li>
+        <li><span class="ck"></span>No open dogfood + critical issues<span class="own">Agents</span></li>
+        <li><span class="ck"></span>Demo recorded from a tagged release<span class="own">Agents</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">Building in public (ADR 0026): once Gate 1 clears, work continues in the open in TukuCorp/gta-2050. Gate 2 is the v0.1.0 release: PyPI, DOI and the demo.</p>
+</section>
+
+<section class="sec" id="time">
+  <div class="sec-head"><h2>The clock</h2><span class="eyebrow">DEC-019 · Q-005</span></div>
+  <div class="panel scroll">
+    <svg viewBox="0 0 900 182" width="100%" style="min-width:640px" role="img" aria-label="Timeline from November 1 2026 to April 1 2027. Today is November 19. The v0.1.0 release window runs from February 1 to March 31 (moved 2026-11-19 after the design review). With one month of dogfooding before March 31, design and build have about 100 days, to February 28.">
+      <rect x="539.6" y="16" width="315" height="30" rx="4" class="bar-o"/>
+      <text x="551" y="36" class="lbl">v0.1.0 release window: Feb to Mar 2027</text>
+      <rect x="137.7" y="56" width="548.6" height="30" rx="4" class="bar-a"/>
+      <text x="150" y="76" class="lbl">Step 8, then build: about 100 days</text>
+      <rect x="691.7" y="96" width="162.9" height="30" rx="4" class="bar-a"/>
+      <text x="700" y="116" class="lbl">Dogfood: 1 month</text>
+      <line x1="137.7" y1="14" x2="137.7" y2="146" class="now"/>
+      <text x="145" y="31" class="lbl">Today, Nov 19</text>
+      <line x1="40" y1="146" x2="860" y2="146" class="axis"/>
+      <line x1="40" y1="146" x2="40" y2="153" class="tick"/><text x="40" y="170" class="m">Nov 1</text>
+      <line x1="202.9" y1="146" x2="202.9" y2="153" class="tick"/><text x="202.9" y="170" text-anchor="middle" class="m">Dec 1</text>
+      <line x1="371.3" y1="146" x2="371.3" y2="153" class="tick"/><text x="371.3" y="170" text-anchor="middle" class="m">Jan 1</text>
+      <line x1="539.6" y1="146" x2="539.6" y2="153" class="tick"/><text x="539.6" y="170" text-anchor="middle" class="m">Feb 1</text>
+      <line x1="691.7" y1="146" x2="691.7" y2="153" class="tick"/><text x="691.7" y="170" text-anchor="middle" class="m">Mar 1</text>
+      <line x1="860" y1="146" x2="860" y2="153" class="tick"/><text x="860" y="170" text-anchor="end" class="m">Apr 1</text>
+    </svg>
+  </div>
+  <p class="cap">The design review (2026-11-19) found the full v0.1 scope did not fit a January launch. Tung kept the scope and moved the window to February–March 2027 (DEC-019, revised). The repo goes public earlier, at Gate 1 (ADR 0026). If the release gets tight again, cut scope before adding flagships.</p>
+</section>
+
+<section class="sec" id="open">
+  <div class="sec-head"><h2>Needed before this PRD is final</h2><span class="eyebrow">1 open · rest answered 11-14</span></div>
+  <div class="calls">
+    
+    
+    <div class="call"><span class="id">Q-011</span><span class="txt">Which flagship launches?</span><span class="def">Answered: PPA launches · grid ships as alpha · bank moves to v0.2 (needs Docker).</span></div>
+    <div class="call"><span class="id">Q-005</span><span class="txt">Which event, which date?</span><span class="def">Answered: no event yet. Launch on readiness, Feb to Mar 2027 (moved 11-19).</span></div>
+    <div class="call"><span class="id">GAP-16</span><span class="txt">Would users cite this report?</span><span class="def">2–3 calls with the launch flagship's user</span></div>
+    <div class="call"><span class="id">Q-003</span><span class="txt">Can the REopt API carry the PPA case?</span><span class="def">Answered 2026-11-14: yes, on-site. A synthetic run solved in ~3 min. Offsite and virtual PPAs need PySAM.</span></div>
+    <div class="call"><span class="id">Q-001</span><span class="txt">Does gta need an employer's sign-off?</span><span class="def">Answered 2026-11-14: no. Personal project, no employer named (DEC-026).</span></div>
+    <div class="call"><span class="id">Q-013</span><span class="txt">Who is the human reviewer?</span><span class="def">Answered: none in v0.1. AI_POLICY.md says so.</span></div>
+  </div>
+</section>
+
+<footer>Sources: research/2026-10-26_green-transition-anything-brainstorm.md (DEC-001 to DEC-026, Q-001 to Q-014) · reports/2026-10-27-design-phase-blind-spots-gap-analysis.md. Flagship questions and user mapping are draft wording, to confirm in user calls. Mod pattern: github.com/herdrdev/herdr-app (docs/mods.md, defaults/AGENTS.md, docs/security.md) · github.com/deepseek-ai/deepseek-harness (.agents/notes/implemented/architecture/2026-09-16-creator-persistent-plugin-management.md, packages/experimental/creation-recommendations).</footer>
+</div>
+</body>
+</html>

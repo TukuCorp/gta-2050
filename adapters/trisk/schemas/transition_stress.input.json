@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trisk transition_stress inputs",
+  "description": "A PACTA run's raw result (its matched loan book) plus TRISK's asset, scenario, financial and carbon price files, as CSV in the column layout trisk.model reads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pacta_result", "assets", "scenarios", "financial_features", "carbon_price", "baseline_scenario", "target_scenario"],
+  "properties": {
+    "pacta_result": {
+      "description": "A PACTA loanbook_alignment run's raw result, passed as <run id>/raw_result.json.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "assets": {
+      "description": "Asset capacity CSV per company, technology and year (company_id, company_name, asset_id, country_iso2, asset_name, production_year, emission_factor, technology, sector, capacity, capacity_factor, production_unit).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "scenarios": {
+      "description": "Scenario CSV with prices and pathways (scenario, scenario_type, scenario_geography, sector, technology, scenario_year, price_unit, scenario_price, pathway_unit, scenario_pathway, technology_type, scenario_capacity_factor, country_iso2_list, scenario_provider).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "financial_features": {
+      "description": "Company financials CSV (company_id, pd, net_profit_margin, debt_equity_ratio, volatility).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "carbon_price": {
+      "description": "Carbon price CSV (year, model, scenario, scenario_geography, variable, unit, carbon_tax).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "baseline_scenario": {
+      "description": "The scenario in the scenarios file with scenario_type baseline.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "target_scenario": {
+      "description": "The scenario in the scenarios file with scenario_type target that the shock moves to.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "carbon_price_model": {
+      "description": "The carbon price path (the carbon file's scenario column) charged on carbon-intensive technologies after the shock.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+      "default": "no_carbon_tax"
+    },
+    "scenario_geography": {
+      "description": "The scenario geography to use.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_ .-]{1,100}$",
+      "default": "Global"
+    },
+    "shock_year": {
+      "description": "The year the late, sudden policy shock hits.",
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100,
+      "default": 2030
+    },
+    "term": {
+      "description": "The probability-of-default horizon in years.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 1
+    },
+    "lgd": {
+      "description": "Loss given default applied to every loan (0.45 is the Basel foundation-IRB value for senior unsecured corporate loans).",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.45
+    }
+  }
+}

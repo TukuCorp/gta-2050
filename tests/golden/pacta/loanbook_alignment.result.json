@@ -1,0 +1,65 @@
+{
+  "target_scenario": "synthetic_transition",
+  "region": "global",
+  "start_year": 2025,
+  "target_year": 2030,
+  "total_loans": 20,
+  "matched_loans": 20,
+  "matched_loan_share": 1,
+  "technologies": [
+    {
+      "sector": "automotive",
+      "technology": "electric",
+      "projected_share": 0.441442936786476,
+      "target_share": 0.385638620047485,
+      "aligned": true
+    },
+    {
+      "sector": "automotive",
+      "technology": "hybrid",
+      "projected_share": 0.157552382329547,
+      "target_share": 0.211700121245464,
+      "aligned": false
+    },
+    {
+      "sector": "automotive",
+      "technology": "ice",
+      "projected_share": 0.401004680883977,
+      "target_share": 0.402661258707051,
+      "aligned": true
+    },
+    {
+      "sector": "power",
+      "technology": "coalcap",
+      "projected_share": 0.257503841560894,
+      "target_share": 0.232929262144194,
+      "aligned": false
+    },
+    {
+      "sector": "power",
+      "technology": "gascap",
+      "projected_share": 0.185645723142279,
+      "target_share": 0.187922811651841,
+      "aligned": true
+    },
+    {
+      "sector": "power",
+      "technology": "hydrocap",
+      "projected_share": 0.0939919752723644,
+      "target_share": 0.122139157728413,
+      "aligned": false
+    },
+    {
+      "sector": "power",
+      "technology": "renewablescap",
+      "projected_share": 0.462858460024463,
+      "target_share": 0.457008768475552,
+      "aligned": true
+    }
+  ],
+  "aligned_sectors": [],
+  "misaligned_sectors": [
+    "automotive",
+    "power"
+  ]
+}

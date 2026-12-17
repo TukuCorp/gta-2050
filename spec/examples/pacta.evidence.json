@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1",
+  "evidence_id": "run_5306678281f45c82edf371e4360ec2b7",
+  "entity": {
+    "normalized_result": {
+      "scenario": "scenario_demo_2020",
+      "region": "global",
+      "target_year": 2025,
+      "matched_loan_share": 0.71,
+      "power_renewables_share_portfolio": 0.29,
+      "power_renewables_share_target": 0.41,
+      "automotive_electric_share_portfolio": 0.06,
+      "automotive_electric_share_target": 0.11,
+      "aligned_sectors": [],
+      "misaligned_sectors": ["power", "automotive"]
+    },
+    "raw_result": {
+      "path": "raw_result.json",
+      "sha256": "fe9989b936270a537e5908f8e5f2fae9997eb9bf36beda728ac4d9692536e796",
+      "media_type": "application/json"
+    }
+  },
+  "activity": {
+    "run_id": "run_5306678281f45c82edf371e4360ec2b7",
+    "run_type": "loanbook_alignment",
+    "adapter": {
+      "name": "pacta",
+      "version": "0.1.0",
+      "origin": "built-in",
+      "content_hash": "c2800680fbb7cc9dadd4e376f329cb860a701d83bb95211c2bf345aa17b2d7a1"
+    },
+    "engine": {
+      "name": "r2dii.analysis (PACTA for Banks)",
+      "version": "0.5.3"
+    },
+    "started_at": "2026-11-19T08:02:10Z",
+    "ended_at": "2026-11-19T08:03:47Z",
+    "status": "succeeded"
+  },
+  "agent": {
+    "software": {
+      "name": "gta-2050",
+      "version": "0.1.0a1"
+    },
+    "client": {
+      "name": "example-mcp-client"
+    }
+  },
+  "used": [
+    {
+      "role": "loanbook",
+      "sha256": "162c4d8eb1ae675aaab0c0a8befdd1fef6437d69e9f0899c782bb77bae158498",
+      "media_type": "text/csv",
+      "path": "inputs/162c4d8eb1ae675aaab0c0a8befdd1fef6437d69e9f0899c782bb77bae158498/loanbook_demo.csv",
+      "licence": "CC0-1.0"
+    },
+    {
+      "role": "asset_level_production",
+      "sha256": "b22a56d62da45ffa15c91531fa8f25554af8bd59b1cc898317a3a1433421b96b",
+      "media_type": "text/csv",
+      "path": "inputs/b22a56d62da45ffa15c91531fa8f25554af8bd59b1cc898317a3a1433421b96b/abcd_demo.csv",
+      "licence": "CC0-1.0"
+    },
+    {
+      "role": "scenario",
+      "sha256": "9b08f62bcb72a67e9c913070d834c4bf04c4958461337539579f41cc883150f3",
+      "media_type": "text/csv",
+      "path": "inputs/9b08f62bcb72a67e9c913070d834c4bf04c4958461337539579f41cc883150f3/scenario_demo_2020.csv",
+      "licence": "CC0-1.0"
+    }
+  ],
+  "wasDerivedFrom": [],
+  "assumptions": [
+    "r2dii.data synthetic demo loan book, asset-level production and scenario (CC0)",
+    "Loans matched to companies by name with a match score of 1.0 only"
+  ],
+  "warnings": [
+    "Illustrative example values, not an engine run; golden outputs replace them when the adapter is built",
+    "29 % of loan value is unmatched and left out of the alignment figures"
+  ],
+  "methodology": [
+    {
+      "name": "PACTA for Banks",
+      "url": "https://rmi-pacta.github.io/r2dii.analysis/"
+    }
+  ],
+  "limitations_note": "These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. PACTA sectors only; unmatched loans are reported, not estimated; synthetic demo scenario only."
+}

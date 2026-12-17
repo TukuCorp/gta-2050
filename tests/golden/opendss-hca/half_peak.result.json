@@ -1,0 +1,23 @@
+{
+  "feeder": "synthetic_25bus",
+  "nodes_tested": 24,
+  "pv_hosting_capacity_kw": {
+    "min": 3150,
+    "median": 4800.0,
+    "max": 5000
+  },
+  "pv_binding_limit_counts": {
+    "max_kw_reached": 10,
+    "overvoltage": 10,
+    "thermal": 4
+  },
+  "storage_hosting_capacity_kw": {
+    "min": 3400,
+    "median": 4350.0,
+    "max": 5000
+  },
+  "storage_binding_limit_counts": {
+    "max_kw_reached": 12,
+    "thermal": 12
+  }
+}

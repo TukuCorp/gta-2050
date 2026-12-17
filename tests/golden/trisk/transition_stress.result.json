@@ -1,0 +1,41 @@
+{
+  "baseline_scenario": "synthetic_baseline",
+  "target_scenario": "synthetic_transition",
+  "carbon_price_model": "synthetic_carbon_tax",
+  "shock_year": 2030,
+  "term": 1,
+  "lgd": 0.45,
+  "currency": "USD",
+  "total_exposure": 49820000,
+  "covered_exposure": 49820000,
+  "portfolio": {
+    "expected_loss_baseline": 67851.7705227174,
+    "expected_loss_shock": 603099.6672111,
+    "expected_loss_change": 535247.896688382,
+    "pd_baseline": 0.00302652975256333,
+    "pd_shock": 0.0269012742410946,
+    "pd_change": 0.0238747444885313
+  },
+  "sectors": [
+    {
+      "sector": "automotive",
+      "expected_loss_baseline": 18008.2054997766,
+      "expected_loss_shock": 13327.3664211675,
+      "expected_loss_change": -4680.83907860911,
+      "pd_baseline": 0.00251370819371533,
+      "pd_shock": 0.00186032473773974,
+      "pd_change": -0.000653383455975588,
+      "exposure": 15920000
+    },
+    {
+      "sector": "power",
+      "expected_loss_baseline": 49843.5650229407,
+      "expected_loss_shock": 589772.300789932,
+      "expected_loss_change": 539928.735766992,
+      "pd_baseline": 0.00326735922798694,
+      "pd_shock": 0.038660917783673,
+      "pd_change": 0.0353935585556861,
+      "exposure": 33900000
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lcoe_per_kwh", "discounted_cost", "discounted_energy_kwh"],
+  "properties": {
+    "lcoe_per_kwh": { "type": "number", "description": "Currency units per kWh." },
+    "discounted_cost": { "type": "number" },
+    "discounted_energy_kwh": { "type": "number" }
+  }
+}

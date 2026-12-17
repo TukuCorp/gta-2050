@@ -1,0 +1,7 @@
+{
+  "loanbook": "loanbook.csv",
+  "asset_level_production": "assets.csv",
+  "scenario": "scenario.csv",
+  "region_isos": "region_isos.csv",
+  "target_scenario": "synthetic_transition"
+}

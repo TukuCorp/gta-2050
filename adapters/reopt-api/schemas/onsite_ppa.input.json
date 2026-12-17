@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reopt-api onsite_ppa inputs",
+  "description": "One site's hourly load and time-of-use tariff, PV and storage costs, and the two parties' finance terms for an on-site PPA. Money is USD; rates are fractions (0.07 is 7 %).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["latitude", "longitude", "load_profile", "tou_rates"],
+  "properties": {
+    "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+    "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+    "load_profile": {
+      "description": "CSV file with one load_kw column and 8760 hourly rows in kW.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "load_year": {
+      "description": "The calendar year the load profile describes; it sets which hours are weekdays.",
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100,
+      "default": 2025
+    },
+    "tou_rates": {
+      "description": "CSV file with one rate_per_kwh column and 8760 hourly energy rates.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "monthly_demand_rate_per_kw": {
+      "description": "Demand charge per kW of each month's peak load.",
+      "type": "number",
+      "minimum": 0,
+      "default": 12
+    },
+    "export_rate_per_kwh": {
+      "description": "Price paid for energy exported to the grid.",
+      "type": "number",
+      "minimum": 0,
+      "default": 0.03
+    },
+    "pv_installed_cost_per_kw": { "type": "number", "exclusiveMinimum": 0, "default": 1400 },
+    "pv_max_kw": {
+      "description": "Largest PV system REopt may choose.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 2000
+    },
+    "storage_installed_cost_per_kwh": { "type": "number", "exclusiveMinimum": 0, "default": 300 },
+    "storage_installed_cost_per_kw": { "type": "number", "exclusiveMinimum": 0, "default": 600 },
+    "owner_discount_rate": {
+      "description": "The system owner's (developer's) discount rate; the PPA payment is solved to meet it.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.5,
+      "default": 0.07
+    },
+    "offtaker_discount_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.5,
+      "default": 0.1
+    },
+    "analysis_years": { "type": "integer", "minimum": 5, "maximum": 40, "default": 20 }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "system_capacity_kw": 1000,
+  "generation_profile": "pv_generation_8760_kw.csv",
+  "installed_cost": 1400000,
+  "om_cost_per_kw_year": 20,
+  "ppa_price_per_kwh": 0.1,
+  "target_irr": 0.08
+}

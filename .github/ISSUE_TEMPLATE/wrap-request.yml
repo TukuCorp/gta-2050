@@ -1,0 +1,26 @@
+name: Wrap request
+description: Nominate an open-source transition tool for gta to wrap
+labels: [catalog]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Link to the tool's repository
+    validations:
+      required: true
+  - type: textarea
+    id: rubric
+    attributes:
+      label: Why does it fit?
+      description: "Is it alive (a commit in the last 12 months, more than 2 maintainers)? Its licence? How is it called (CLI, library or API)? Does it run on synthetic data? Which workflow does it fit? What does it cost to run?"
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Did you use AI to write this request?
+      options:
+        - "No"
+        - "Yes, and I checked it myself"
+    validations:
+      required: true

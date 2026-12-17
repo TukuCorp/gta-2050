@@ -1,0 +1,24 @@
+schema_version: "0.1"
+name: opendss-hca
+version: 0.1.0
+description: Finds how much rooftop PV and battery storage each node of a distribution feeder can take before voltage or thermal limits are hit, using OpenDSS.
+engine:
+  name: OpenDSS (DSS-Python)
+  version: ">=0.15,<0.16"
+  licence: BSD-3-Clause
+  source: https://github.com/dss-extensions/DSS-Python
+runtime:
+  kind: python
+command: [python, -m, gta_opendss_hca]
+run_types:
+  - name: node_hosting_capacity
+    description: Hosting capacity in kW per node for PV and storage charging, with the limit that binds first (overvoltage, undervoltage or thermal), or not_converged or max_kw_reached when none binds, on a feeder bundled with the adapter.
+    input_schema: schemas/node_hosting_capacity.input.json
+    result_schema: schemas/node_hosting_capacity.result.json
+    timeout_seconds: 1200
+methodology:
+  - name: Iterative (stepwise) hosting capacity analysis
+limitations:
+  - Snapshot power flows at the given load levels; time-series effects and protection coordination are not checked.
+  - One node is tested at a time; combined capacity across nodes is lower than the sum of the per-node results.
+  - Runs only on feeders bundled with the adapter; the synthetic feeder is balanced three-phase and is not a real network.

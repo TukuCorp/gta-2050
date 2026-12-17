@@ -1,0 +1,32 @@
+# Pinned R packages for ghcr.io/tukucorp/gta-r-engines.
+# CRAN packages come from the frozen Posit Package Manager snapshot 2026-04-23.
+# Format:
+#   cran <package> <version>
+#   github <owner>/<repo> <40-char-commit-sha> <version>
+
+# Bootstrap and JSON I/O
+cran remotes 2.5.0
+cran jsonlite 2.0.0
+
+# PACTA for Banks (RMI-PACTA)
+cran r2dii.data 0.6.1
+cran r2dii.match 0.4.1
+cran r2dii.analysis 0.5.3
+cran r2dii.plot 0.5.2
+cran pacta.loanbook 0.1.1
+
+# Direct CRAN imports of trisk.model (installed as prebuilt binaries first)
+cran dplyr 1.2.1
+cran fs 2.1.0
+cran glue 1.8.1
+cran magrittr 2.0.5
+cran purrr 1.2.2
+cran readr 2.2.0
+cran rlang 1.2.0
+cran tibble 3.3.1
+cran tidyr 1.3.2
+cran uuid 1.2-2
+cran zoo 1.8-15
+
+# TRISK (Theia Finance Labs, GitHub-only, pinned by full commit SHA)
+github Theia-Finance-Labs/trisk.model 748ef51fd2d25a8e184a128bb7de71a39657ea85 2.7.0

@@ -1,0 +1,30 @@
+name: Bug
+description: Something gta does wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Use synthetic data only. Never include client data, names or API keys.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gta version and operating system
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Did you use AI to write this report?
+      options:
+        - "No"
+        - "Yes, and I checked it myself"
+    validations:
+      required: true

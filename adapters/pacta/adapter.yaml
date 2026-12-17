@@ -1,0 +1,26 @@
+schema_version: "0.1"
+name: pacta
+version: 0.1.0
+description: Measures how far a bank's loan book is from a climate scenario's production pathway, by sector and technology, using PACTA for Banks.
+engine:
+  name: r2dii.analysis (PACTA for Banks)
+  version: "0.5.3"
+  licence: MIT
+  source: https://github.com/RMI-PACTA/r2dii.analysis
+runtime:
+  kind: docker
+  image: ghcr.io/tukucorp/gta-r-engines@sha256:8d36e57724ef935c070aade6486b1e8c9904949c8161218983490933be64cc62
+command: [Rscript, /adapter/run.R]
+run_types:
+  - name: loanbook_alignment
+    description: Matches a loan book to asset-level production by company name, then compares each sector's technology mix in the target year with a scenario's target mix (PACTA market-share method). Only exact name matches count; unmatched loans are reported, not estimated.
+    input_schema: schemas/loanbook_alignment.input.json
+    result_schema: schemas/loanbook_alignment.result.json
+    timeout_seconds: 900
+methodology:
+  - name: PACTA for Banks
+    url: https://rmi-pacta.github.io/r2dii.analysis/
+limitations:
+  - Covers only the PACTA sectors (power, automotive, oil and gas, coal, steel, cement, aviation); other loans are left out.
+  - Alignment depends on the loan-to-company match; only exact name matches count, and unmatched loans are reported, not estimated.
+  - The scenario, asset-level production and region files are the user's; gta ships only synthetic CC0 examples, and licensed scenarios such as IEA or NGFS must be supplied by the user (DEC-021).

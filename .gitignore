@@ -1,0 +1,13 @@
+.lavish/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.handoff.json
+.claude/settings.local.json
+.tmp/
+# Local agent run notes; never published.
+.coop/
+# Only a built wheel has it; in a checkout it would hide spec/ and adapters/ (ADR 0019).
+hub/_bundled/
