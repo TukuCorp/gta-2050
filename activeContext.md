@@ -673,9 +673,14 @@ Tung, 2026-12-17: make gta a build-in-public project and update the design, plan
 - [x] AGENTS.md: public-writing rule for issues, PRs, commits and tracked notes; stale design-phase line; Q-014 starts at Gate 1. `.coop/` in `.gitignore`
 - [x] `docs/launch-checklist.md`, `docs/prd.html` gate, `docs/game-plan.html` rollout, build plan, README status
 - [x] `scripts/launch_public_repo.py prepare` no longer switches the release workflows on; both stay dispatch-only until Gate 2
-- [ ] Branch, PR and merge (left for Tung: changes are uncommitted on `main`)
+- [x] Branch, PR and merge (PR #159 on the private repo)
 
 ## 2026-12-17 · Rename to gta-2050 and go public (#42)
 Tung, 2026-12-17: rename the repo and package to `gta-2050`, then go public. Export without a denylist (Tung's call: the denylist is empty).
 - [x] ADR 0027: distribution, public repo, schema `$id` URLs and the Evidence `agent.software.name` constant become `gta-2050`; examples and goldens updated, example crate hashes recomputed
-- [ ] PR, CI, merge; export one commit; Tung signs it; create public `TukuCorp/gta-2050`; push; `configure-github`
+- [x] PR, CI, merge; export one commit; Tung signs it; create public `TukuCorp/gta-2050`; push; `configure-github`
+
+### Results (2026-12-17)
+- Public since 2026-12-17: one commit signed off by Tung; CI green (lint, test, scan, docker-adapters, r-engines-image).
+- `configure-github`: `Protect main` ruleset, secret scanning and push protection, `pypi` environment, Software Heritage save request. The `gta-r-engines` image was made public and given write access for this repo.
+- Open: the organisation does not let Actions open PRs, which Release Please needs at the v0.1.0 release (Gate 2); collaborator-only PRs is a manual setting.
