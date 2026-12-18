@@ -4,7 +4,7 @@ Date: 2026-11-14
 
 ## Status
 
-Accepted
+Accepted. Amended by 0028: a playbook may also run as a fixed chain through one MCP tool.
 
 ## Context
 

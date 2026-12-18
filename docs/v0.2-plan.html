@@ -119,9 +119,19 @@ code{font-family:var(--mono);font-size:.92em}
   <div class="sec-head"><h2>Decisions</h2><span class="eyebrow">answered by Tung 2026-12-17 · recommendations taken</span></div>
   <div class="q"><span class="id">V2-1</span><span>Is federation in v0.2 at all?</span><span class="rec">No, unless a named user asks for it. M10 gets no milestone until then.</span></div>
   <div class="q"><span class="id">V2-2</span><span>What is the target window for v0.2?</span><span class="rec">Plan back from the first real engagement after v0.1.0, not from a fixed date.</span></div>
-  <div class="q"><span class="id">V2-3</span><span>Should a human technical reviewer join (Q-013 revisit)?</span><span class="rec">Yes, for M8 and M10. Both change the Evidence schema.</span></div>
-  <div class="q"><span class="id">V2-4</span><span>What is the new hub budget?</span><span class="rec">First a cut pass, then about 2,000 lines, recorded in an ADR (#7).</span></div>
+  <div class="q"><span class="id">V2-3</span><span>Should a human technical reviewer join (Q-013 revisit)?</span><span class="rec">Yes, for M8 and M10. Both change the Evidence schema, and the merge waits for the sign-off (ADR 0028).</span></div>
+  <div class="q"><span class="id">V2-4</span><span>What is the new hub budget?</span><span class="rec">First a cut pass, then about 2,000 lines, recorded in an ADR (#7). CI then enforces it (ADR 0028).</span></div>
   <div class="q"><span class="id">V2-5</span><span>When do city and corporate GHG come in?</span><span class="rec">v0.3, picked through the M9 catalog funnel.</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Beyond v0.2</h2><span class="eyebrow">starts on signals, not dates</span></div>
+  <div class="ms">
+    <div class="card later"><span class="id">v0.3 · V2-5 · DEC-004</span><h3>New domains</h3><p>City and corporate GHG, through the M9 catalog funnel.</p><div class="done"><b>Starts when</b> M9 has run two monthly cycles, one open GHG engine scores as a wrap candidate, and a practitioner wants to cite the report.</div></div>
+    <div class="card later"><span class="id">Provenance · ADR 0028</span><h3>Signing and fixed chains</h3><p>Signed Evidence, and one MCP tool that runs a playbook as a fixed chain.</p><div class="done"><b>Starts when</b> an outside reviewer rejects unsigned Evidence, or repeated agent runs of one flagship differ enough to block citation.</div></div>
+    <div class="card later"><span class="id">Ecosystem · V2-1 · ADR 0028</span><h3>Federation and opt-in sandbox</h3><p>Calls to a pinned external MCP server, and container runs for mods.</p><div class="done"><b>Starts when</b> a named user needs an engine that only exists as an MCP server, or asks to isolate a mod.</div></div>
+    <div class="card later"><span class="id">Resilience · DEC-005 · ADR 0028</span><h3>Upstream shifts</h3><p>Demote a flagship whose engine stalls. Replace run polling with MCP Tasks.</p><div class="done"><b>Starts when</b> an engine goes 12 months without a release or breaks on a supported runtime, or the Python SDK ships stable Tasks.</div></div>
+  </div>
 </section>
 
 <footer>Sources: <code>research/2026-10-26_green-transition-anything-brainstorm.md</code> (DEC-004, DEC-006, DEC-016, DEC-025), <code>docs/adr/</code> 0009, 0020–0022, 0026, <code>docs/security/threat-model.md</code> (T6), <code>docs/reviews/2026-11-19-design-review.md</code> (A5), <code>plans/2026-11-19-v0.1-build-plan.md</code>. Hub lines counted with <code>cat hub/*.py | wc -l</code> on 2026-12-17.</footer>

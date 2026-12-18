@@ -638,12 +638,12 @@ Coop run (`agy` driver, `coop-claude` peer on Opus 5.5, `--review` mode under 3%
 - `#152` (README rewrite) also landed on `main` before #151.
 - The hub is now 1,818 lines (`cat hub/*.py | wc -l`) against ADR 0020's "about 1,800". Any further hub growth needs a cut or a new ADR.
 
-## 2026-12-05 · Project vision (/vision), paused at round 2
+## 2026-12-05 · Project vision (/vision), finished 2026-12-19
 Tung, 2026-12-05: ran `/vision`; paused round 2 to merge #151 and update the docs.
 - [x] Evidence: no VISION.md or STRATEGY.md on `main`, so the target is a new `STRATEGY.md` with a Vision section; built from the 100 merged PRs, 14 PR bodies, DEC-001-026, ADRs 0002 and 0006, CONTEXT.md, GOVERNANCE.md and AI_POLICY.md
 - [x] Round 1: 12 hypotheticals answered (the board failed to show the draft; template-fill bug, fixed)
-- [ ] Round 2: confirm 4 reversals of recorded decisions (DEC-006 federation, DEC-008 country packs, DEC-012 workflow engine, DEC-013 signing) and answer H-3b, H-7b, H-8b, H-12b
-- [ ] Author approval, then write `STRATEGY.md` on its own branch; any reversal Tung confirms also needs an ADR or a DEC revision
+- [x] Round 2 (settled in round 3, see 2026-12-19): confirm 4 reversals of recorded decisions (DEC-006 federation, DEC-008 country packs, DEC-012 workflow engine, DEC-013 signing) and answer H-3b, H-7b, H-8b, H-12b
+- [x] Author approval, then write `STRATEGY.md` on its own branch; any reversal Tung confirms also needs an ADR or a DEC revision
 
 ## 2026-12-06 · Defer the Docker bank flagship to v0.2 and run launch readiness (#42)
 Tung, 2026-12-06: "Leaving docker for future version"; coop run (`claude` driver, `coop-agy` builder on Gemini 4 Neon Medium, `--review` mode, caps Claude 5% / agy 7% weekly) in `.coop/v01-defer-docker/`, branch `docs/42-defer-docker-scope`.
@@ -684,3 +684,10 @@ Tung, 2026-12-17: rename the repo and package to `gta-2050`, then go public. Exp
 - Public since 2026-12-17: one commit signed off by Tung; CI green (lint, test, scan, docker-adapters, r-engines-image).
 - `configure-github`: `Protect main` ruleset, secret scanning and push protection, `pypi` environment, Software Heritage save request. The `gta-r-engines` image was made public and given write access for this repo.
 - Open: the organisation does not let Actions open PRs, which Release Please needs at the v0.1.0 release (Gate 2); collaborator-only PRs is a manual setting.
+
+## 2026-12-19 · Project vision for v0.2 and beyond (#2)
+Coop run (`claude` driver and checker, `coop-agy` builder). Resumed the vision run paused on 2026-12-05.
+- [x] Round 3 draft and 12 cards. Tung took the recommended answer on every card
+- [x] `STRATEGY.md` (Vision section) and ADR 0028 for the decisions it revises
+- [x] v0.2 plan (new "Beyond v0.2" section), PRD and game plan brought in line
+- [ ] Follow-ups: CI check for the hub budget (#7); find an outside reviewer for the Evidence schema (#8); a source for catalog health metrics without CC-BY-SA data (#9)

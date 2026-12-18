@@ -188,7 +188,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
 
 <header class="top">
   <div>
-    <div class="eyebrow">green-transition-anything · PRD draft · updated 2026-12-17</div>
+    <div class="eyebrow">gta-2050 · PRD draft · public alpha · updated 2026-12-19</div>
     <h1>gta-2050 visual PRD</h1>
     <p>Agents run open-source transition tools. Every number keeps its audit trail. Users can mod everything else.</p>
   </div>
@@ -423,13 +423,13 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
     </div>
     <div class="lane out">
       <h3>Out <span>non-goals</span></h3>
-      <ul class="items"><li>Vietnam or client data</li><li>Hosted service, web UI</li><li>Auto gta wrap &lt;url&gt;</li><li>PyPSA / NDC pathways</li><li>Signed Evidence</li><li>Mod sandbox</li><li>IEA · NGFS · ABCD data</li></ul>
+      <ul class="items"><li>Client or single-country data</li><li>Hosted service, web UI</li><li>Auto gta wrap &lt;url&gt;</li><li>PyPSA / NDC pathways</li><li>Mod sandbox by default</li><li>IEA · NGFS · ABCD data</li></ul>
     </div>
   </div>
 </section>
 
 <section class="sec" id="gate">
-  <div class="sec-head"><h2>Two gates: go public, then release</h2><span class="eyebrow">DEC-019 · ADR 0026 · all open</span></div>
+  <div class="sec-head"><h2>Two gates: go public, then release</h2><span class="eyebrow">DEC-019 · ADR 0026 · Gate 1 done 2026-12-17</span></div>
   <div class="two">
     <div class="panel">
       <h3>Gate 1 · Go public <span>no date: when these pass</span></h3>
@@ -450,13 +450,13 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
       </ul>
     </div>
   </div>
-  <p class="cap">Building in public (ADR 0026): once Gate 1 clears, work continues in the open in TukuCorp/gta-2050. Gate 2 is the v0.1.0 release: PyPI, DOI and the demo.</p>
+  <p class="cap">Building in public (ADR 0026): Gate 1 cleared on 2026-12-17, and work now runs in the open in TukuCorp/gta-2050. Gate 2 is the v0.1.0 release: PyPI, DOI and the demo.</p>
 </section>
 
 <section class="sec" id="time">
   <div class="sec-head"><h2>The clock</h2><span class="eyebrow">DEC-019 · Q-005</span></div>
   <div class="panel scroll">
-    <svg viewBox="0 0 900 182" width="100%" style="min-width:640px" role="img" aria-label="Timeline from November 1 2026 to April 1 2027. Today is November 19. The v0.1.0 release window runs from February 1 to March 31 (moved 2026-11-19 after the design review). With one month of dogfooding before March 31, design and build have about 100 days, to February 28.">
+    <svg viewBox="0 0 900 182" width="100%" style="min-width:640px" role="img" aria-label="Timeline from November 1 2026 to April 1 2027. The plan was drawn on November 19. The v0.1.0 release window runs from February 1 to March 31 (moved 2026-11-19 after the design review). With one month of dogfooding before March 31, design and build have about 100 days, to February 28.">
       <rect x="539.6" y="16" width="315" height="30" rx="4" class="bar-o"/>
       <text x="551" y="36" class="lbl">v0.1.0 release window: Feb to Mar 2027</text>
       <rect x="137.7" y="56" width="548.6" height="30" rx="4" class="bar-a"/>
@@ -464,7 +464,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
       <rect x="691.7" y="96" width="162.9" height="30" rx="4" class="bar-a"/>
       <text x="700" y="116" class="lbl">Dogfood: 1 month</text>
       <line x1="137.7" y1="14" x2="137.7" y2="146" class="now"/>
-      <text x="145" y="31" class="lbl">Today, Nov 19</text>
+      <text x="145" y="31" class="lbl">Drawn Nov 19</text>
       <line x1="40" y1="146" x2="860" y2="146" class="axis"/>
       <line x1="40" y1="146" x2="40" y2="153" class="tick"/><text x="40" y="170" class="m">Nov 1</text>
       <line x1="202.9" y1="146" x2="202.9" y2="153" class="tick"/><text x="202.9" y="170" text-anchor="middle" class="m">Dec 1</text>
@@ -487,7 +487,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
     <div class="call"><span class="id">GAP-16</span><span class="txt">Would users cite this report?</span><span class="def">2–3 calls with the launch flagship's user</span></div>
     <div class="call"><span class="id">Q-003</span><span class="txt">Can the REopt API carry the PPA case?</span><span class="def">Answered 2026-11-14: yes, on-site. A synthetic run solved in ~3 min. Offsite and virtual PPAs need PySAM.</span></div>
     <div class="call"><span class="id">Q-001</span><span class="txt">Does gta need an employer's sign-off?</span><span class="def">Answered 2026-11-14: no. Personal project, no employer named (DEC-026).</span></div>
-    <div class="call"><span class="id">Q-013</span><span class="txt">Who is the human reviewer?</span><span class="def">Answered: none in v0.1. AI_POLICY.md says so.</span></div>
+    <div class="call"><span class="id">Q-013</span><span class="txt">Who is the human reviewer?</span><span class="def">Answered: none in v0.1. From v0.2, Evidence schema changes wait for an outside human reviewer (V2-3, ADR 0028).</span></div>
   </div>
 </section>
 

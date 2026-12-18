@@ -169,7 +169,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
 
 <header class="top">
   <div>
-    <div class="eyebrow">green-transition-anything · build phase · M5 done · building in public (ADR 0026) · updated 2026-12-17</div>
+    <div class="eyebrow">gta-2050 · public alpha · M5 done · building in public (ADR 0026) · updated 2026-12-19</div>
     <h1>gta-2050 design game plan</h1>
     <p>One MCP hub that lets agents run open-source transition tools, with an audit trail behind every number.</p>
   </div>
@@ -208,7 +208,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
 <section class="sec" id="architecture">
   <div class="sec-head"><h2>Architecture</h2><span class="eyebrow">DEC-005 · 006 · 011 · 013</span></div>
   <div class="panel scroll">
-    <svg viewBox="0 0 980 400" width="100%" style="min-width:760px" role="img" aria-label="Agents call flagship playbooks, which call the gta MCP hub. The hub runs PACTA and TRISK in Docker, PySAM natively, REopt through NLR's hosted API, and OpenDSS hosting capacity through its own adapter. PowerMCP federation is deferred to v0.2.">
+    <svg viewBox="0 0 980 400" width="100%" style="min-width:760px" role="img" aria-label="Agents call flagship playbooks, which call the gta MCP hub. The hub runs PACTA and TRISK in Docker, PySAM natively, REopt through NLR's hosted API, and OpenDSS hosting capacity through its own adapter. PowerMCP federation is on hold until a named user needs it.">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs>
       <!-- agents -->
       <rect x="20" y="20" width="200" height="60" rx="6" class="box"/>
@@ -241,7 +241,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
         <rect x="575" y="270" width="170" height="70" rx="6" class="box"/>
         <text x="591" y="296" class="lbl">REopt</text><text x="591" y="318" class="m">NLR (ex-NREL) API · key</text>
         <rect x="770" y="270" width="190" height="70" rx="6" class="fed"/>
-        <text x="786" y="296" class="lbl">OpenDSS</text><text x="786" y="314" class="m">own HCA adapter</text><text x="786" y="330" class="m">federation in v0.2</text>
+        <text x="786" y="296" class="lbl">OpenDSS</text><text x="786" y="314" class="m">own HCA adapter</text><text x="786" y="330" class="m">federation on hold</text>
       </g>
       <path d="M105 214 V264" class="wire" marker-end="url(#ah)"/>
       <path d="M290 214 V264" class="wire" marker-end="url(#ah)"/>
@@ -299,14 +299,14 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
       <li><code>DEC-003</code>A repeatable method plus a curated set</li>
       <li><code>DEC-004</code>3 flagships in v0.1, GHG later</li>
       <li><code>DEC-010</code>Skill + spec + conformance tests</li>
-      <li><code>DEC-012</code>Playbook skills chain the tools, no workflow engine</li></ul></div>
+      <li><code>DEC-012</code>Playbooks chain the tools, by agent or as a fixed chain; no general workflow engine (revised 12-19)</li></ul></div>
     <div class="panel dec"><h3>Architecture <span>how</span></h3><ul>
       <li><code>DEC-005</code>CLI-first adapters, thin MCP hub; slow runs via job-handle tools, not MCP Tasks (revised 10-27)</li>
-      <li><code>DEC-006</code>Own OpenDSS hosting-capacity adapter; PowerMCP federation deferred to v0.2 (revised 11-19)</li>
+      <li><code>DEC-006</code>Own OpenDSS hosting-capacity adapter; PowerMCP federation on hold until a named user needs it (revised 12-19)</li>
       <li><code>DEC-011</code>REopt via NLR (ex-NREL) API · R in Docker (revised 10-27)</li></ul></div>
     <div class="panel dec"><h3>Data <span>what goes in</span></h3><ul>
       <li><code>DEC-007</code>Synthetic data only, generic</li>
-      <li><code>DEC-008</code>No country packs; Vietnam stays in your repos</li></ul></div>
+      <li><code>DEC-008</code>Open multi-country packs only; single-country work stays in private repos (revised 12-19)</li></ul></div>
     <div class="panel dec"><h3>Trust <span>quality</span></h3><ul>
       <li><code>DEC-013</code>Full provenance on every result · W3C PROV names · versioned schemas</li>
       <li><code>DEC-014</code>Offline HTML report + recorded run</li>
@@ -322,7 +322,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
       <li><code>DEC-021</code>Only redistributable data in fixtures; GPL notices for the TRISK image</li>
       <li><code>DEC-022</code>Built to be cited and installed: DOI, CITATION.cff, PyPI, MCP Registry, one-click bundle</li>
       <li><code>DEC-023</code>Threat model at step 5; each control is a conformance test</li>
-      <li><code>DEC-024</code>Say openly that AI writes the code; a human signs off and merges the core; no human reviewer in v0.1</li></ul></div>
+      <li><code>DEC-024</code>Say openly that AI writes the code; a human signs off and merges the core; no human reviewer in v0.1; one is required for Evidence schema changes from v0.2</li></ul></div>
     <div class="panel dec new"><h3>Malleability <span>new · 11-09</span></h3><ul>
       <li><code>DEC-025</code>Everything is a mod except the audit trail: shipped parts load like yours, agents build mods, no sandbox</li></ul></div>
     <div class="panel dec new"><h3>Independence <span>new · 11-14</span></h3><ul>
@@ -342,7 +342,7 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
   </ol>
   <div class="rules">
     <div class="panel"><h3>Rules on main</h3><ul>
-      <li>Until go-public: enforced via CLAUDE.md; GitHub protection from Gate 1 (Q-009, ADR 0026)</li>
+      <li>GitHub branch protection, active since Gate 1 on 2026-12-17 (Q-009, ADR 0026)</li>
       <li>No direct pushes, agents included</li>
       <li>Checks must pass before merge</li>
       <li>Opus merges after review and checks; workers never merge</li>
@@ -358,10 +358,10 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
       <li>AGENTS.md / CLAUDE.md encode these rules</li></ul></div>
     <div class="panel"><h3>Hygiene</h3><ul>
       <li>Conventional Commits · DCO sign-off by you only, never by agents (Q-014)</li>
-      <li>Pre-commit gitleaks + client-name scan: the first PR, and the only real guard until go-public</li>
+      <li>Pre-commit gitleaks + client-name scan: the first PR; GitHub secret scanning runs beside it since Gate 1</li>
       <li>Dependabot · Actions pinned to commit SHAs</li>
       <li>From Gate 1: secret scanning + push protection, Scorecard (paid or unavailable on a private repo)</li>
-      <li>Linux-only CI until go-public (2,000 min/month)</li></ul></div>
+      <li>Linux-only CI</li></ul></div>
   </div>
 </section>
 
@@ -538,12 +538,12 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
       <div class="q done"><div class="id">Q-001 <em>answered 11-14</em></div><div class="txt">Does publishing gta need an employer's sign-off?</div><div class="def">no: contract doesn't cover personal tools · personal identity, no employer named (DEC-026)</div></div>
       <div class="q done"><div class="id">Q-011 <em>answered 11-14 · updated 12-06</em></div><div class="txt">Which flagship launches?</div><div class="def">PPA (PySAM + REopt API) launches · grid ships as alpha · bank moves to v0.2 (needs Docker)</div></div>
       <div class="q done"><div class="id">Q-012 <em>answered 11-14</em></div><div class="txt">What is the distribution name?</div><div class="def">gta-2050 on PyPI and as the public repo · CLI stays gta · small "GTA" mark risk accepted</div></div>
-      <div class="q done"><div class="id">Q-013 <em>answered 11-14</em></div><div class="txt">Who is the human technical reviewer?</div><div class="def">none for v0.1: agent review only, said in AI_POLICY.md · revisit at v0.2</div></div>
+      <div class="q done"><div class="id">Q-013 <em>answered 11-14</em></div><div class="txt">Who is the human technical reviewer?</div><div class="def">none for v0.1: agent review only, said in AI_POLICY.md · from v0.2, required for Evidence schema changes (V2-3, ADR 0028)</div></div>
       <div class="q done"><div class="id">Q-014 <em>answered 11-14</em></div><div class="txt">With agents merging, who certifies the DCO and who is accountable once public?</div><div class="def">you sign the squashed public commit · from Gate 1 you merge hub, spec and Evidence; agents merge the rest (ADR 0026)</div></div>
       <div class="q done"><div class="id">Q-005 <em>answered 11-14</em></div><div class="txt">Which event comes first?</div><div class="def">no event yet · launch on readiness, now Feb to Mar 2027 (moved 11-19 after the design review)</div></div>
       <div class="q done"><div class="id">Q-007 <em>answered 11-14</em></div><div class="txt">GitHub won't let you approve your own PR. What counts as approval?</div><div class="def">default: passing checks are the gate; bot account later</div></div>
       <div class="q done"><div class="id">Q-008 <em>answered 11-14</em></div><div class="txt">Start git history fresh?</div><div class="def">yes · DEC-026: public repo starts from one squashed commit</div></div>
-      <div class="q done"><div class="id">Q-009 <em>answered 11-14</em></div><div class="txt">Pay for GitHub Team while private?</div><div class="def">no · Free while private; hooks + CI guard until go-public (Gate 1)</div></div>
+      <div class="q done"><div class="id">Q-009 <em>answered 11-14</em></div><div class="txt">Pay for GitHub Team while private?</div><div class="def">no · Free while private; hooks + CI guard until Gate 1, cleared 2026-12-17</div></div>
     </div>
     <div class="lane">
       <div class="lane-h">Test runs <span>step 1</span></div>
@@ -603,10 +603,9 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1p
 <section class="sec" id="out">
   <div class="sec-head"><h2>Out of scope</h2><span class="eyebrow">non-goals</span></div>
   <div class="oos">
-    <span class="chip">Vietnam or client data</span><span class="chip">country packs</span><span class="chip">prototype ports</span>
+    <span class="chip">client or single-country data</span><span class="chip">prototype ports</span>
     <span class="chip">hosted service / web UI</span><span class="chip">auto <span class="mono">gta wrap &lt;url&gt;</span></span>
-    <span class="chip">PyPSA / NDC pathways</span><span class="chip">signed Evidence</span>
-    <span class="chip">MCP Tasks dependency (for now)</span><span class="chip">mod sandbox</span><span class="chip">IEA · NGFS · ABCD data</span>
+    <span class="chip">PyPSA / NDC pathways</span>    <span class="chip">MCP Tasks dependency (for now)</span><span class="chip">mod sandbox by default</span><span class="chip">IEA · NGFS · ABCD data</span>
   </div>
 </section>
 
