@@ -136,6 +136,7 @@ The decisions below were added 2026-10-27 from the design-phase gap analysis (`r
   - **Revised 2026-12-17 (Tung, V2-3 in `docs/v0.2-plan.html`):** a human technical reviewer joins for v0.2 changes to the Evidence schema (M8 data packs, M10 federation). Federation stays out of v0.2 unless a named user needs it (V2-1); city and corporate GHG move to v0.3 through the catalog funnel (V2-5).
   - **Limitations and intended use:** the README and docs carry a short note. Outputs are model estimates, not investment, financial or engineering advice. They depend on upstream engines and inputs and must be validated before any decision. No standard wording exists in climate or energy OSS, so gta writes its own.
   - **Verification:** milestone "done" claims are checked with `/verify`, not taken from summaries.
+  - **Revised 2026-12-19 (ADR 0028):** an Evidence schema change waits until an outside human reviewer signs off.
 
 The decision below was added 2026-11-09, after reading how Herdr's mods and DeepSeek Harness's creator mode work (sources at the end of Approaches Considered).
 
@@ -150,6 +151,7 @@ The decision below was added 2026-11-09, after reading how Herdr's mods and Deep
   - **Vocabulary (2026-11-14, step 3):** shipped parts are called built-ins and only user-added parts are called mods; both load through the same path, and only mods get the mod stamp. `CONTEXT.md` holds the glossary.
   - **Stays lean (DEC-018):** v0.1 adds one loader, `gta check`, the guide and the stamp, inside the hub budget. No plugin framework, hot reload, registry or sandbox. Sharing in v0.2 is a public repo with the `gta-mod` GitHub topic, so community mods add no PR review load (DEC-017). The one-shot `gta wrap <url>` generator stays out of scope.
   - **Revised 2026-11-19 (step-6 design review, Tung):** the Evidence record no longer carries a `mods` array. The hub cannot observe which playbook an agent followed, a report view runs after the record is written, and an adapter stamp only repeated `activity.adapter.origin` and `content_hash`. `render_report` computes the mod stamp from the lineage (every run whose adapter `origin` is `mod`, with its content hash) plus the report view it used. Playbooks are not stamped; the lineage shows what actually ran. The audit-trail lock still covers the Evidence format, the lineage, the stamp shown on every report and the limitations note (ADR 0009).
+  - **Revised 2026-12-19 (ADR 0028):** a user may opt in to running a mod in the hardened container; the default stays unsandboxed.
 - **DEC-026:** gta needs no one's consent, by design. Decided 2026-11-14: Tung confirmed that the employment contract does not cover personal tool creation, so gta is a personal project and stays independent of any employer.
   - **Identity:** all commits use Tung's personal GitHub account (`tukumalu`) and its noreply email. A pre-commit hook (`scripts/check_author.py`) blocks any other author email. Work accounts, work machines and work AI seats are never used for gta.
   - **No employer name:** no employer is credited, thanked or named in the README, licence or docs. Copyright is "The gta Authors".
@@ -166,6 +168,7 @@ The decision below was added 2026-11-09, after reading how Herdr's mods and Deep
 - **CON-002:** Code is written fresh in `gta` from public upstream documentation. No code, configs, data or prompts are copied from any other repo (revised 2026-11-14, DEC-026).
 - **ASM-005:** OpenSustain.tech keeps publishing monthly releases; its size was more than 1,000 projects and organisations in 2023 (the current count is unverified).
 - **CON-004:** The curated OpenSustain.tech list is CC-BY-4.0 and the ecosyste.ms API data is CC-BY-SA-4.0 (Q-006), so `catalog/` must attribute both and follow the terms of whichever it is built from.
+  - **Revised 2026-12-19 (ADR 0028):** CC-BY-SA data is out, so `catalog/` builds from the CC-BY list, not the API data.
 - **CON-003:** MCP client timeouts are not standardized (~30-60 s typical), so REopt/TRISK calls must return job handles. These are plain start/status/result tools, not MCP Tasks (DEC-005, revised 2026-10-27).
 - **CON-005:** No third-party data enters `gta` unless its licence allows public redistribution (DEC-021). This is a separate rule from CON-001: a fixture can be client-free and still be unlicensed.
 - **CON-006:** ~~Employer consent is required before the repo goes public.~~ Withdrawn 2026-11-14: gta is a personal project outside Tung's employment (DEC-026), so no consent is needed.

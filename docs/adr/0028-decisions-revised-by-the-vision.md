@@ -4,7 +4,7 @@ Date: 2026-12-19
 
 ## Status
 
-Accepted. Amends 0005 and 0006, and revises DEC-006, DEC-008, DEC-012, DEC-013 and DEC-016.
+Accepted. Amends 0005 and 0006, and revises DEC-006, DEC-008, DEC-012, DEC-013, DEC-016, DEC-024 and DEC-025.
 
 ## Context
 
@@ -16,10 +16,10 @@ Accepted. Amends 0005 and 0006, and revises DEC-006, DEC-008, DEC-012, DEC-013 a
 - **Data packs (DEC-008):** openly licensed packs that cover many countries the same way are welcome. Material aimed at one client or one country is not.
 - **Playbooks (DEC-012, ADR 0005):** a playbook may run as a fixed chain through one MCP tool. There is still no general DAG engine or scheduler.
 - **Signing (DEC-013, ADR 0006):** signing Evidence and reports is allowed. It adds to provenance and never replaces it.
-- **Sandbox (ADR 0006):** a user may opt in to running a mod in the hardened container. Mods stay trusted and unsandboxed by default.
+- **Sandbox (DEC-025, ADR 0006):** a user may opt in to running a mod in the hardened container. Mods stay trusted and unsandboxed by default.
 - **Restricted data and closed engines:** an adapter that needs either may exist as a mod, never as a built-in or a flagship.
 - **Catalog licences (DEC-016):** `catalog/` uses only CC0, CC-BY or public-domain sources, so the CC-BY-SA ecosyste.ms data is out.
-- **Human review (V2-3):** an Evidence schema change waits until an outside human reviewer signs off.
+- **Human review (DEC-024, V2-3):** an Evidence schema change waits until an outside human reviewer signs off.
 - **Hub budget (ADR 0018, 0020):** becomes a failing CI check once the v0.2 budget ADR lands (#7).
 - **Stalled engines:** a flagship whose engine is no longer maintained goes back to experimental.
 
