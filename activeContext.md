@@ -699,4 +699,4 @@ Tung, 2026-12-21: the #7 cut only (no report-view mods); the hub draws the locke
 - [x] `hub/report.py` runs it with the hub's `python -I`, an allowlisted env and a timeout; the page stays byte-identical
 - [x] Wheel bundles `views/` (ADR 0019); ruff, pyright, vulture and CI paths gain `views`
 - [x] ADR 0029: the built-in report view, and the v0.2 hub budget of about 2,000 lines
-- [ ] All checks, /simplify, /code-review (medium), PR (Tung merges: touches hub/, Q-014)
+- [x] All checks, /simplify, /code-review (medium), PR #12 (Tung merges: touches hub/, Q-014)

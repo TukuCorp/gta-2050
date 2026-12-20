@@ -8,7 +8,6 @@ The mod stamp is computed here from the lineage, never stored (ADR 0009).
 import hashlib
 import html
 import json
-import os
 import secrets
 import subprocess
 import sys
@@ -19,7 +18,7 @@ from typing import Any, cast
 from hub import crate, evidence, runs
 from hub.evidence import visible
 from hub.loader import VIEWS, write_whole
-from hub.runner import BASICS, RunError
+from hub.runner import RunError, basic_env, launch
 from hub.runs import InputError
 
 TITLE_LIMIT = 200
@@ -83,27 +82,19 @@ def _stamp(records: list[dict[str, Any]]) -> str:
 
 
 def _view(records: list[dict[str, Any]]) -> dict[str, str]:
-    """The built-in view's style and sections, from its own `python -I` (ADR 0029, T1). Its
-    HTML is trusted as the hub's own; a mod view (#8) must be checked before it is used."""
-    env = {key: os.environ[key] for key in BASICS if key in os.environ}
+    """The built-in view's style and sections, from its own `python -I` (ADR 0029). The hub
+    trusts its HTML as its own; a mod view (#8) must be checked before it is used."""
     argv = [sys.executable, "-I", "-X", "utf8", str(VIEW)]
     try:
-        done = subprocess.run(
-            argv,
-            input=json.dumps(records),
-            capture_output=True,
-            encoding="utf-8",
-            env=env,
-            timeout=VIEW_TIMEOUT,
-        )
+        done = launch(argv, basic_env(), VIEW.parent, VIEW_TIMEOUT, json.dumps(records))
         body: Any = json.loads(done.stdout) if done.returncode == 0 else None
-        problem = done.stderr
-    except (OSError, subprocess.SubprocessError, ValueError) as exc:
-        body, problem = None, str(exc)
-    shown = cast(dict[str, Any], body) if isinstance(body, dict) else {}
-    if not all(isinstance(shown.get(key), str) for key in VIEW_KEYS):
-        raise RunError(f"the report view failed: {evidence.without_home(problem[-500:])}")
-    return {key: shown[key] for key in VIEW_KEYS}
+    except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+        raise RunError(f"the report view failed: {evidence.without_home(str(exc))}") from exc
+    if not isinstance(body, dict) or not all(
+        isinstance(cast(dict[str, Any], body).get(key), str) for key in VIEW_KEYS
+    ):
+        raise RunError(f"the report view failed: {evidence.without_home(done.stderr[-500:])}")
+    return {key: cast(dict[str, str], body)[key] for key in VIEW_KEYS}
 
 
 def page(records: list[dict[str, Any]], title: str, answer: str) -> str:
