@@ -93,4 +93,4 @@ def _run(record: dict[str, Any]) -> str:
 
 if __name__ == "__main__":
     records: list[dict[str, Any]] = json.loads(sys.stdin.read())
-    json.dump({"style": STYLE, "runs": "".join(_run(r) for r in records)}, sys.stdout)
+    json.dump({"style": STYLE, "sections": "".join(_run(r) for r in records)}, sys.stdout)

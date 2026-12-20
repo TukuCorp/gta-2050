@@ -13,8 +13,8 @@ import yaml
 from jsonschema import Draft202012Validator, SchemaError, ValidationError
 from jsonschema.exceptions import best_match  # pyright: ignore[reportUnknownVariableType]
 
-# A wheel carries spec/, adapters/, playbooks/ and views/ in hub/_bundled/; a checkout has them beside
-# hub/ (ADR 0019). Resolved, so the built-in origin check compares real paths.
+# A wheel carries spec/, adapters/, playbooks/ and views/ in hub/_bundled/; a checkout has them
+# beside hub/ (ADR 0019). Resolved, so the built-in origin check compares real paths.
 _BUNDLED = Path(__file__).resolve().parent / "_bundled"
 _HOME = _BUNDLED if _BUNDLED.is_dir() else _BUNDLED.parent.parent
 SPEC = _HOME / "spec"

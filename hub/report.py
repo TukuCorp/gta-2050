@@ -82,7 +82,7 @@ def _stamp(records: list[dict[str, Any]]) -> str:
 
 
 def _view(records: list[dict[str, Any]]) -> dict[str, str]:
-    """The built-in view's style and run sections, from its own `python -I` (ADR 0029, T1)."""
+    """The built-in view's style and sections, from its own `python -I` (ADR 0029, T1)."""
     env = {key: os.environ[key] for key in BASICS if key in os.environ}
     argv = [sys.executable, "-I", "-X", "utf8", str(VIEW)]
     try:
@@ -114,7 +114,7 @@ def page(records: list[dict[str, Any]], title: str, answer: str) -> str:
         f"<pre>{text(answer)}</pre></section>"
         f'<section id="mods"><h2>Mods</h2>{_stamp(records)}</section>'
         f'<p class="limits">{text(evidence.LIMITATIONS)}</p>'
-        f"{body['runs']}</main>"
+        f"{body['sections']}</main>"
         f"<footer><small>Built offline by gta-2050 {text(evidence.version())} from the "
         "Evidence records named above.</small></footer></body></html>\n"
     )

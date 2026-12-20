@@ -193,8 +193,8 @@ def test_the_fixture_rule_catches_hidden_sources_and_files(tmp_path: Path) -> No
     ]
 
 
-# The hub's line budget (ADR 0020); only an ADR raises it (STRATEGY.md, ADR 0028).
-HUB_BUDGET = 1800
+# The v0.2 hub budget (ADR 0029); only an ADR raises it (STRATEGY.md, ADR 0028).
+HUB_BUDGET = 2000
 
 
 def test_the_hub_stays_within_its_line_budget() -> None:
