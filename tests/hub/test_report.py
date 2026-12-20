@@ -1,14 +1,16 @@
 """The offline report built from the spec's example records: golden output and the mod stamp."""
 
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 from typing import Any, cast
 
 import pytest
 
-from hub import evidence, runs
+from hub import evidence, report, runs
 from hub.report import render_report
+from hub.runner import RunError
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "spec" / "examples"
@@ -210,3 +212,42 @@ def test_a_mod_run_says_so_in_the_crate(data_root: Path) -> None:
     action = graph(render_report([MOD], TITLE, ANSWER, data_root))[f"#{MOD}"]
 
     assert "mod" in action["description"] and mod["content_hash"] in action["description"]
+
+
+VIEW = ROOT / "views" / "report" / "view.py"
+
+
+@pytest.mark.parametrize(
+    ("script", "shown"),
+    [
+        ("print('[]')", "the report view failed"),
+        ("import sys; sys.exit('the view broke')", "the view broke"),
+        ('print(\'{"style": ""}\')', "the report view failed"),
+    ],
+)
+def test_a_broken_view_fails_the_report_without_writing_it(
+    data_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, script: str, shown: str
+) -> None:
+    broken = tmp_path / "view.py"
+    broken.write_text(script, encoding="utf-8")
+    monkeypatch.setattr(report, "VIEW", broken)
+
+    with pytest.raises(RunError, match=shown):
+        render_report([PYSAM], TITLE, ANSWER, data_root)
+
+    assert not (data_root / "reports").exists()
+
+
+def test_the_view_strips_and_escapes_text_as_the_hub_does() -> None:
+    spec = importlib.util.spec_from_file_location("report_view", VIEW)
+    assert spec is not None and spec.loader is not None
+    view = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(view)
+    corpus = [
+        "<b>&",
+        "a\u202eb\u200bc\u2066d\u200de\u00ad",
+        "x\ufe0fy\u034fz\U000e0041",
+        "t\tn\nr\r",
+    ]
+
+    assert [view.text(s) for s in corpus] == [report.text(s) for s in corpus]

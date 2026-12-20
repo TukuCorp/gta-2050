@@ -695,7 +695,7 @@ Coop run (`claude` driver and checker, `coop-agy` builder). Resumed the vision r
 ## 2026-12-21 · #7 Cut pass: the report body moves to a built-in report view
 Tung, 2026-12-21: the #7 cut only (no report-view mods); the hub draws the locked block (answer, mod stamp, limitations note, CSP, crate); the view runs as a child process from `views/report/`.
 - [x] Failing test first: `test_the_hub_stays_within_its_line_budget` (1,800, ADR 0020) fails at 1,818
-- [x] `views/report/view.py`: stdlib only, Evidence records as JSON on stdin, `{"style", "runs"}` on stdout; its own hidden-character stripping and escaping
+- [x] `views/report/view.py`: stdlib only, Evidence records as JSON on stdin, `{"style", "sections"}` on stdout; its own hidden-character stripping and escaping
 - [x] `hub/report.py` runs it with the hub's `python -I`, an allowlisted env and a timeout; the page stays byte-identical
 - [x] Wheel bundles `views/` (ADR 0019); ruff, pyright, vulture and CI paths gain `views`
 - [x] ADR 0029: the built-in report view, and the v0.2 hub budget of about 2,000 lines
