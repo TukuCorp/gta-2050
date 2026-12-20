@@ -13,13 +13,14 @@ import yaml
 from jsonschema import Draft202012Validator, SchemaError, ValidationError
 from jsonschema.exceptions import best_match  # pyright: ignore[reportUnknownVariableType]
 
-# A wheel carries spec/, adapters/ and playbooks/ in hub/_bundled/; a checkout has them beside
+# A wheel carries spec/, adapters/, playbooks/ and views/ in hub/_bundled/; a checkout has them beside
 # hub/ (ADR 0019). Resolved, so the built-in origin check compares real paths.
 _BUNDLED = Path(__file__).resolve().parent / "_bundled"
 _HOME = _BUNDLED if _BUNDLED.is_dir() else _BUNDLED.parent.parent
 SPEC = _HOME / "spec"
 BUILT_IN = _HOME / "adapters"
 PLAYBOOKS = _HOME / "playbooks"
+VIEWS = _HOME / "views"
 SKIPPED = {"__pycache__", ".git"}
 # O_NOFOLLOW closes the gap between the link check and the open; O_NONBLOCK stops a FIFO
 # from hanging the open. Neither exists on Windows, where the reparse-point check covers links.

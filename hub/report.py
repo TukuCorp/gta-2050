@@ -8,29 +8,26 @@ The mod stamp is computed here from the lineage, never stored (ADR 0009).
 import hashlib
 import html
 import json
+import os
 import secrets
+import subprocess
+import sys
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
 from hub import crate, evidence, runs
 from hub.evidence import visible
-from hub.loader import write_whole
+from hub.loader import VIEWS, write_whole
+from hub.runner import BASICS, RunError
 from hub.runs import InputError
 
 TITLE_LIMIT = 200
+VIEW = VIEWS / "report" / "view.py"
+VIEW_TIMEOUT = 60
 ANSWER_LIMIT = 4000
 # Blocks scripts and every remote load, should anything ever get past the escaping (T7).
 CSP = "default-src 'none'; style-src 'unsafe-inline'"
-STYLE = """
-body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#1b1b1b}
-h1{font-size:1.5rem}h2{margin-top:2rem;border-bottom:1px solid #ccc}
-table{border-collapse:collapse;width:100%;margin:.5rem 0;table-layout:fixed}
-th,td{border:1px solid #ddd;padding:.25rem .5rem;text-align:left;vertical-align:top}
-th,td,code,pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0}
-#answer{border-left:4px solid #b26b00;padding-left:1rem}
-#mods,.limits{background:#f6f6f6;padding:.5rem 1rem}
-"""
 
 
 def text(value: Any) -> str:
@@ -70,11 +67,6 @@ def _table(head: Sequence[str], rows: Iterable[Iterable[Any]]) -> str:
     return f"<table>{header}<tbody>{body}</tbody></table>"
 
 
-def _list(items: Iterable[Any]) -> str:
-    shown = "".join(f"<li>{text(item)}</li>" for item in items)
-    return f"<ul>{shown}</ul>" if shown else "<p>None.</p>"
-
-
 def _stamp(records: list[dict[str, Any]]) -> str:
     mods = [r["activity"] for r in records if r["activity"]["adapter"]["origin"] == "mod"]
     if not mods:
@@ -89,50 +81,32 @@ def _stamp(records: list[dict[str, Any]]) -> str:
     return note + _table(("Mod adapter", "Version", "Content hash", "Run"), rows)
 
 
-def _run(record: dict[str, Any]) -> str:
-    activity = record["activity"]
-    adapter, engine = activity["adapter"], activity["engine"]
-    facts = [
-        ("Status", activity["status"]),
-        ("Run type", activity["run_type"]),
-        ("Adapter", f"{adapter['name']} {adapter['version']} ({adapter['origin']})"),
-        ("Adapter content hash", adapter["content_hash"]),
-        ("Engine", f"{engine['name']} {engine['version']}"),
-        ("Started", activity["started_at"]),
-        ("Ended", activity["ended_at"]),
-        ("Derived from", ", ".join(record["wasDerivedFrom"]) or "nothing"),
-    ]
-    if "error" in activity:
-        facts.append(("Error", activity["error"]))
-    parts = [f"<h2>Run <code>{text(activity['run_id'])}</code></h2>", _table((), facts)]
-    entity = record["entity"]
-    if "normalized_result" in entity:
-        parts += [
-            "<h3>Result</h3>",
-            _table(("Field", "Value"), entity["normalized_result"].items()),
-        ]
-        raw = entity["raw_result"]
-        parts.append(
-            f"<p>Raw result: <code>{text(raw['path'])}</code>, sha256 {text(raw['sha256'])}</p>"
+def _view(records: list[dict[str, Any]]) -> dict[str, str]:
+    """The built-in view's style and run sections, from its own `python -I` (ADR 0029, T1)."""
+    env = {key: os.environ[key] for key in BASICS if key in os.environ}
+    argv = [sys.executable, "-I", "-X", "utf8", str(VIEW)]
+    try:
+        done = subprocess.run(
+            argv,
+            input=json.dumps(records),
+            capture_output=True,
+            encoding="utf-8",
+            env=env,
+            timeout=VIEW_TIMEOUT,
+            check=True,
         )
-    used = [(u["role"], u["path"], u["sha256"], u.get("licence", "")) for u in record["used"]]
-    parts += ["<h3>Inputs used</h3>", _table(("Role", "Path", "sha256", "Licence"), used)]
-    parts += ["<h3>Assumptions</h3>", _list(record["assumptions"])]
-    parts += ["<h3>Warnings</h3>", _list(record["warnings"])]
-    methods = [
-        f"{m['name']} ({m['url']})" if "url" in m else m["name"] for m in record["methodology"]
-    ]
-    parts += ["<h3>Methodology</h3>", _list(methods)]
-    parts.append(f'<p class="limits">{text(record["limitations_note"])}</p>')
-    return f"<section>{''.join(parts)}</section>"
+        return json.loads(done.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        raise RunError(f"the report view failed: {exc}") from exc
 
 
 def page(records: list[dict[str, Any]], title: str, answer: str) -> str:
+    body = _view(records)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{text(title)}</title><style>{STYLE}</style></head><body>"
+        f"<title>{text(title)}</title><style>{body['style']}</style></head><body>"
         f"<header><h1>{text(title)}</h1></header><main>"
         '<section id="answer"><h2>Answer</h2>'
         "<p><small>Written by the AI agent that asked for this report. It is not a result of "
@@ -140,7 +114,7 @@ def page(records: list[dict[str, Any]], title: str, answer: str) -> str:
         f"<pre>{text(answer)}</pre></section>"
         f'<section id="mods"><h2>Mods</h2>{_stamp(records)}</section>'
         f'<p class="limits">{text(evidence.LIMITATIONS)}</p>'
-        f"{''.join(_run(r) for r in records)}</main>"
+        f"{body['runs']}</main>"
         f"<footer><small>Built offline by gta-2050 {text(evidence.version())} from the "
         "Evidence records named above.</small></footer></body></html>\n"
     )

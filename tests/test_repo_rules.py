@@ -191,3 +191,15 @@ def test_the_fixture_rule_catches_hidden_sources_and_files(tmp_path: Path) -> No
         "case: `c.csv` is not CC0, CC-BY or public domain",
         "case: `d.csv` names ABCD, NGFS or IEA (DEC-021)",
     ]
+
+
+# The hub's line budget (ADR 0020); only an ADR raises it (STRATEGY.md, ADR 0028).
+HUB_BUDGET = 1800
+
+
+def test_the_hub_stays_within_its_line_budget() -> None:
+    lines = sum(
+        len(f.read_text(encoding="utf-8").splitlines()) for f in (ROOT / "hub").glob("*.py")
+    )
+
+    assert lines <= HUB_BUDGET
