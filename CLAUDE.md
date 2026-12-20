@@ -10,9 +10,9 @@ Install once: `uv venv .venv` then `uv pip install --python .venv --require-hash
 | Check | Command | Catches |
 |---|---|---|
 | tests | `.venv/Scripts/python -m pytest tests -q` | contracts, scripts, repo rules (incl. the 1,000-line file cap) |
-| ruff | `.venv/Scripts/ruff check hub adapters scripts tests` and `.venv/Scripts/ruff format --check hub adapters scripts tests` | lint, import order, formatting |
+| ruff | `.venv/Scripts/ruff check hub adapters scripts tests views` and `.venv/Scripts/ruff format --check hub adapters scripts tests views` | lint, import order, formatting |
 | pyright strict | `.venv/Scripts/pyright --pythonpath .venv/Scripts/python.exe` | type errors; silence a third-party typing gap only on its line, by rule name |
-| vulture | `.venv/Scripts/vulture hub adapters scripts tests --min-confidence 80` | dead code |
+| vulture | `.venv/Scripts/vulture hub adapters scripts tests views --min-confidence 80` | dead code |
 | import-linter | `PYTHONPATH="adapters/pysam;adapters/reopt-api;adapters/opendss-hca" .venv/Scripts/lint-imports` (`:` on Linux) | the hub importing an adapter, adapters importing each other |
 | deptry | `.venv/Scripts/deptry .`, then in `adapters/pysam`: `../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM` | imports missing from the pins, pins nothing uses; each adapter against its own `requirements.in` |
 | PR size | CI only | warns above ~400 changed lines (lock files excluded) |
@@ -22,7 +22,7 @@ Install once: `uv venv .venv` then `uv pip install --python .venv --require-hash
 - Tool versions are hash-pinned in `requirements-dev.txt` (ADR 0008). A new tool, runtime dependency or test dependency needs an ADR.
 
 ## Budgets (revised only by ADR)
-- v0.1 hub: about 1,800 lines of `hub/*.py`, tests excluded (ADR 0020, was 1,700 in ADR 0018).
+- v0.2 hub: about 2,000 lines of `hub/*.py`, tests excluded, enforced by `tests/test_repo_rules.py` (ADR 0029; was 1,800 in ADR 0020).
 - A PR: about 400 changed lines. Over that, the summary says why, or the PR is split.
 - A code file: 1,000 lines at most (enforced by `tests/test_repo_rules.py`).
 

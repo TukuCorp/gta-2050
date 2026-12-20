@@ -1,4 +1,4 @@
-"""The built wheel finds its contracts, built-in adapters and playbooks outside a checkout (#93)."""
+"""The built wheel finds its contracts, built-ins, playbooks and views outside a checkout (#93)."""
 
 import importlib.util
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 import hub
 from hub import evidence
 from hub.loader import PLAYBOOKS, discover_parts, spec_schema
+from hub.report import VIEW
 adapters, stubs = discover_parts(Path(sys.argv[1]))
 print(json.dumps({
     "hub": hub.__file__,
@@ -25,6 +26,7 @@ print(json.dumps({
     "schema": "properties" in spec_schema("run-output"),
     "playbooks": sorted(p.name for p in PLAYBOOKS.glob("*.md")),
     "version": evidence.version(),
+    "view": str(VIEW) if VIEW.is_file() else None,
 }))
 """
 
@@ -65,3 +67,4 @@ def test_an_installed_wheel_loads_the_built_ins(tmp_path: Path) -> None:
     assert found["schema"] is True
     assert found["playbooks"] == sorted(p.name for p in (ROOT / "playbooks").glob("*.md"))
     assert found["version"] == "0.1.0a1"
+    assert found["view"] is not None and Path(found["view"]).is_relative_to(site)

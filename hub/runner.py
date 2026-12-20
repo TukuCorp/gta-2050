@@ -120,7 +120,7 @@ def engine_version(adapter: Adapter, data_root: Path) -> str:
         if (refused := refusal(adapter, data_root)) is not None:
             raise RunError(refused)
         argv = _python_argv(adapter, python, ["version"])
-        proc = _launch(argv, _child_env(secrets, python), python.parent, VERSION_TIMEOUT)
+        proc = launch(argv, _child_env(secrets, python), python.parent, VERSION_TIMEOUT)
     except subprocess.TimeoutExpired as exc:
         raise RunError(f"{name}: `version` passed its {VERSION_TIMEOUT} s timeout") from exc
     # An unwritable data root or a broken interpreter is a failed check, not a crash; pip output
@@ -180,16 +180,16 @@ def container_path(file: dict[str, str]) -> str:
     return f"/inputs/{file['sha256']}/{PurePosixPath(file['path']).name}"
 
 
-def _launch(
-    argv: list[str], env: dict[str, str], cwd: Path, timeout: int
+def launch(
+    argv: list[str], env: dict[str, str], cwd: Path, timeout: int, stdin: str | None = None
 ) -> subprocess.CompletedProcess[str]:
-    """`argv` with an allowlisted environment and no shell (T1). On timeout the whole process
-    tree is killed and TimeoutExpired raised."""
+    """`argv` with an allowlisted environment and no shell (T1), fed `stdin` if given. On
+    timeout the whole process tree is killed and TimeoutExpired raised."""
     with subprocess.Popen(
         argv,
         cwd=cwd,
         env=env,
-        stdin=subprocess.DEVNULL,
+        stdin=subprocess.DEVNULL if stdin is None else subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         encoding="utf-8",
@@ -197,7 +197,7 @@ def _launch(
         start_new_session=True,  # POSIX: its own process group, so _kill_tree reaches it all
     ) as proc:
         try:
-            stdout, stderr = proc.communicate(timeout=timeout)
+            stdout, stderr = proc.communicate(stdin, timeout=timeout)
         except subprocess.TimeoutExpired:
             _kill_tree(proc)
             proc.communicate()
@@ -210,9 +210,14 @@ def _secrets(adapter: Adapter) -> dict[str, str]:
     return {name: os.environ[name] for name in names if name in os.environ}
 
 
+def basic_env() -> dict[str, str]:
+    """The OS basics a child Python needs; never the hub's whole environment."""
+    return {key: os.environ[key] for key in BASICS if key in os.environ}
+
+
 def _child_env(secrets: dict[str, str], program: Path) -> dict[str, str]:
-    """An allowlist, never the hub's environment: OS basics plus the declared secrets."""
-    env = {key: os.environ[key] for key in BASICS if key in os.environ}
+    """An allowlist: OS basics plus the declared secrets."""
+    env = basic_env()
     env["PATH"] = str(program.parent)
     return env | secrets
 
@@ -324,7 +329,7 @@ def _complete(pending: Pending) -> Run:
         return ended(None, refused)  # again next to launch: a build can take minutes
     timeout = spec["timeout_seconds"]
     try:
-        proc = _launch(argv, env, folder, timeout)
+        proc = launch(argv, env, folder, timeout)
     except subprocess.TimeoutExpired:
         if adapter.manifest["runtime"]["kind"] == "docker":  # the container outlives its CLI
             subprocess.run([argv[0], "kill", f"gta-{folder.name}"], env=env, capture_output=True)

@@ -54,11 +54,11 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes -r requirements-test.txt -r requirements-dev.txt
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: ruff
-        run: ruff check hub adapters scripts tests && ruff format --check hub adapters scripts tests
+        run: ruff check hub adapters scripts tests views && ruff format --check hub adapters scripts tests views
       - name: pyright strict
         run: pyright
       - name: vulture (dead code)
-        run: vulture hub adapters scripts tests --min-confidence 80
+        run: vulture hub adapters scripts tests views --min-confidence 80
       - name: import-linter (module boundaries)
         run: lint-imports
         env:
