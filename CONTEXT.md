@@ -128,6 +128,10 @@ _Avoid_: demo, use case, scenario
 A flagship that ships but is labelled unfinished; bank and grid in v0.1.
 _Avoid_: preview, experimental
 
+**Beta flagship**:
+A flagship whose whole chain is golden-tested in CI and has a recorded run, but that nobody has used on real work yet; bank in v0.2.
+_Avoid_: preview, experimental
+
 **PPA (power purchase agreement)**:
 A long-term contract to buy electricity from a generator at an agreed price. On-site means the generator sits at the buyer's site; offsite and virtual mean it does not.
 _Avoid_: power contract, offtake deal

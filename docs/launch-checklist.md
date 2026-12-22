@@ -2,7 +2,7 @@
 
 gta is built in public (ADR 0026). Going public and releasing v0.1.0 are two gates: Gate 1 opens the repo as soon as its checks pass; Gate 2 releases v0.1.0 (milestone M6, #2) in the February–March 2027 window.
 
-The bank flagship (`pacta`, `trisk`, `bank-transition-risk`) and its Docker image move to v0.2 (Tung, 2026-12-06).
+The bank flagship (`pacta`, `trisk`, `bank-transition-risk`) and its Docker image move to v0.2 (Tung, 2026-12-06), where it is in beta (#4).
 
 Each row names who runs it and how to verify it. The PRD rows come from the gate in `docs/prd.html` (DEC-019).
 
