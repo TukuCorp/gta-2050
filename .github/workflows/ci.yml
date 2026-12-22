@@ -111,6 +111,14 @@ jobs:
         env:
           GTA_REQUIRE_DOCKER: "1"
         run: '"$RUNNER_TEMP/venv/bin/python" -m pytest tests/adapters -m docker -q -rs'
+      - name: Run the bank playbook over MCP
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" scripts/record_playbook_run.py bank-transition-risk \
+            --inputs tests/golden/pacta --out "$RUNNER_TEMP/bank-transition-risk"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bank-transition-risk
+          path: ${{ runner.temp }}/bank-transition-risk
 
   r-engines-image:
     runs-on: ubuntu-latest

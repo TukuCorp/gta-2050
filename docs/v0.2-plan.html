@@ -87,8 +87,8 @@ code{font-family:var(--mono);font-size:.92em}
   <div class="sec-head"><h2>Milestones</h2><span class="eyebrow">sized in agent units, not dates</span></div>
   <div class="ms">
     <div class="card"><span class="id">M7 · #3, #4 · DEC-004, ADR 0021–0022</span><h3>Bank flagship to beta</h3>
-      <p>The PACTA and TRISK adapters, the pinned <code>gta-r-engines</code> image and the <code>bank-transition-risk</code> playbook already exist as experimental. Finish TRISK chained from PACTA, then record a real agent run.</p>
-      <span class="chip">~3 PRs</span><span class="chip">1 recorded run</span><span class="chip k">needs Docker</span>
+      <p>The PACTA and TRISK adapters, the pinned <code>gta-r-engines</code> image and the <code>bank-transition-risk</code> playbook chain TRISK from PACTA, tested against golden results in CI. A scripted MCP client also runs the playbook on every PR; Tung chose that over an agent run on 2026-12-22. The recorded run is in <code>docs/examples/bank-transition-risk/</code>.</p>
+      <span class="chip">done 2026-12-22</span><span class="chip k">needs Docker</span>
       <div class="done"><b>Done when</b> a golden PACTA → TRISK chain runs in CI with lineage in the Evidence, and the experimental label comes off.</div></div>
     <div class="card"><span class="id">M8 · #8 · ADR 0009</span><h3>Data pack and report view mods</h3>
       <p>The two mod kinds held back from v0.1. A data pack lets a user bring their own tariffs or scenarios while keeping them private. A report view restyles the flagship report. Sharing works through a public repo tagged with the <code>gta-mod</code> topic.</p>

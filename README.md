@@ -1,6 +1,6 @@
 # gta-2050: green-transition-anything
 
-One MCP server that lets AI agents run open-source energy-transition and climate-finance engines, with a locked audit trail behind every run. The v0.1 launch ships `pysam`, `reopt-api` and `opendss-hca` (PySAM, the hosted REopt API and an OpenDSS hosting-capacity engine), none of which need Docker. The `pacta` and `trisk` adapters (PACTA and TRISK) are experimental, need Docker and move to v0.2.
+One MCP server that lets AI agents run open-source energy-transition and climate-finance engines, with a locked audit trail behind every run. The v0.1 launch ships `pysam`, `reopt-api` and `opendss-hca` (PySAM, the hosted REopt API and an OpenDSS hosting-capacity engine), none of which need Docker. The `pacta` and `trisk` adapters (PACTA and TRISK) are in beta for v0.2 and need Docker.
 
 **Status:** alpha, built in public. Version 0.1.0a1 is installed from a tag, not from PyPI. Follow progress in GitHub Issues, Milestones, Releases, and [docs/game-plan.html](docs/game-plan.html).
 
@@ -54,7 +54,7 @@ Copy the synthetic CC0 inputs for a playbook flat into `--inputs`, then ask the 
 | Playbook | Question | Inputs |
 |---|---|---|
 | `onsite-ppa` | Size PV and storage against a synthetic time-of-use tariff | `load_8760_kw.csv`, `tou_rates_8760.csv` from `tests/golden/reopt-api/` |
-| `bank-transition-risk` *(experimental, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` |
+| `bank-transition-risk` *(beta, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` |
 | `grid-hosting-capacity` | How much PV can a feeder host before a limit binds | None; uses the bundled feeder |
 
 Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent does the chaining; the hub has no workflow engine.
@@ -75,7 +75,7 @@ A mod is a folder with an `adapter.yaml` manifest describing the engine, its inp
 | Path | Contents |
 |---|---|
 | `hub/` | MCP server, CLI, run store, evidence writer, doctor |
-| `adapters/` | Built-in adapters: `pysam`, `reopt-api`, `opendss-hca`; experimental (v0.2, needs Docker): `pacta`, `trisk` |
+| `adapters/` | Built-in adapters: `pysam`, `reopt-api`, `opendss-hca`; beta (v0.2, needs Docker): `pacta`, `trisk` |
 | `playbooks/` | Practitioner question guides and run order |
 | `spec/` | Adapter, evidence and run-output schemas |
 | `tests/` | Contract, adapter, repo-rule and golden tests |

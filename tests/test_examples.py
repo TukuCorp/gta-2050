@@ -1,5 +1,5 @@
-"""Recorded agent runs under docs/examples/ stay true: valid Evidence, and the report's lineage is
-the runs the transcript started (#66)."""
+"""Recorded playbook runs under docs/examples/ stay true: valid Evidence, and the report's lineage
+is the runs the transcript started (#66)."""
 
 import json
 import re
@@ -7,13 +7,19 @@ from pathlib import Path
 
 import pytest
 
-from hub.loader import SPEC, schema_error, spec_schema
+from hub.loader import PLAYBOOKS, SPEC, schema_error, spec_schema
 
-# Recorded agent runs; docs/examples/mods/ holds example mods instead (#87).
+# Recorded runs, by an agent or a script; docs/examples/mods/ holds example mods instead (#87).
 EXAMPLES = sorted(
     p for p in (SPEC.parent / "docs" / "examples").glob("*") if p.is_dir() and p.name != "mods"
 )
 RUN_ID = re.compile(r"run_[0-9a-f]{32}")
+# Claude Code prefixes the server's name; the scripted client does not (#4).
+START_RUN = re.compile(r"### Call `(?:mcp__gta__)?start_run`")
+
+
+def test_every_playbook_has_a_recorded_run() -> None:
+    assert {p.name for p in EXAMPLES} == {p.stem for p in PLAYBOOKS.glob("*.md")}
 
 
 @pytest.mark.parametrize("example", EXAMPLES, ids=lambda p: p.name)
@@ -31,7 +37,7 @@ def test_the_examples_evidence_validates(example: Path) -> None:
 def test_the_reports_lineage_is_the_runs_the_transcript_started(example: Path) -> None:
     transcript = (example / "transcript.md").read_text(encoding="utf-8")
     run_ids: set[str] = set()
-    for call in transcript.split("### Call `mcp__gta__start_run`")[1:]:
+    for call in START_RUN.split(transcript)[1:]:
         started = RUN_ID.search(call.split("### Result", 1)[1])
         assert started, call
         run_ids.add(started[0])
