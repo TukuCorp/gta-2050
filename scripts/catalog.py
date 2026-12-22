@@ -127,7 +127,7 @@ def licence(texts: Iterable[str]) -> str:
         flat = " ".join(re.sub(r"[,#*=_]", " ", text).lower().split())
         titles = [spdx for title, spdx in TITLES.items() if title in flat[:400]]
         whole = " ".join(text.lower().split())
-        found |= set(titles[:1]) or {spdx for phrase, spdx in PHRASES.items() if phrase in whole}
+        found |= {*titles[:1], *(spdx for phrase, spdx in PHRASES.items() if phrase in whole)}
         if "redistribution and use in source and binary forms" in whole:
             found.add("BSD-3-Clause" if "endorse or promote" in whole else "BSD-2-Clause")
     if any(spdx.startswith("LGPL") for spdx in found):  # the LGPL ships beside the GPL's text
@@ -154,7 +154,8 @@ def facts(url: str, today: datetime.date) -> Facts:
     since = year_before(today)
     clone = ("clone", "--quiet", "--bare", "--single-branch", "--no-tags", "--filter=tree:0")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as scratch:
-        for number, depth in enumerate((f"--shallow-since={since}", "--depth=1")):
+        recent = f"--shallow-since={since}"
+        for number, depth in enumerate((recent, "--depth=1", recent)):
             repo = str(Path(scratch, str(number)))
             try:
                 _git(*clone, depth, "--", url, repo)
@@ -165,6 +166,8 @@ def facts(url: str, today: datetime.date) -> Facts:
                 texts = [_git("-C", repo, "show", f"HEAD:{name}") for name in names]
             except (subprocess.SubprocessError, OSError):
                 continue  # a repository with no commit in 12 months refuses --shallow-since
+            if depth != recent and last > since:
+                continue  # not dormant, so the first clone failed some other way: try it again
             people = {email for email in emails.splitlines() if "[bot]" not in email}
             return Facts(licence(texts), last, len(people))
     return Facts()
@@ -206,7 +209,7 @@ def rows(
     table: list[dict[str, Any]] = []
     for repo, tool in merged.items():
         entry = by_key.get(repo, {})
-        seen = found.get(tool.url, Facts())
+        seen = found.get(repo, Facts())
         if "licence" in entry:  # the script cannot name it; scores.yaml says why
             seen = replace(seen, licence=entry["licence"])
         adapter, status = parts.get(repo, ("", "listed"))
@@ -231,9 +234,10 @@ def main() -> None:
         tools = listed(response.read().decode("utf-8"))
     judged: list[dict[str, Any]] = yaml.safe_load(SCORES.read_text(encoding="utf-8"))
     today = datetime.datetime.now(datetime.UTC).date()
-    urls = sorted({tool.url for tool in tools} | {str(entry["url"]) for entry in judged})
+    urls = {key(url): url for url in [*(e["url"] for e in judged), *(t.url for t in tools)]}
     with ThreadPoolExecutor(max_workers=24) as pool:
-        found = dict(zip(urls, pool.map(facts, urls, [today] * len(urls)), strict=True))
+        read = pool.map(facts, urls.values(), [today] * len(urls))
+        found = dict(zip(urls, read, strict=True))
     table = rows(tools, judged, found, today)
     with CATALOG.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, table[0].keys(), lineterminator="\n")

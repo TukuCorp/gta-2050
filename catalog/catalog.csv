@@ -298,7 +298,7 @@ Emiproc,https://github.com/C2SM-RCM/emiproc,Emissions / Emission Observation and
 EmissV,https://github.com/atmoschem/EmissV,Emissions / Emission Observation and Modeling,listed,,,review,2026-04-08,1
 Emissions Modeling Framework,https://github.com/USEPA/emf,Emissions / Emission Observation and Modeling,listed,,,MIT,2026-05-22,1
 FIRECAM,https://github.com/tianjialiu/FIRECAM,Emissions / Emission Observation and Modeling,listed,,,MIT,2026-03-12,1
-FLINT,https://github.com/moja-global/FLINT,Emissions / Emission Observation and Modeling,listed,,,MPL-2.0,2026-01-21,1
+FLINT,https://github.com/moja-global/FLINT,Emissions / Emission Observation and Modeling,listed,,,review,2026-01-21,1
 FlyingClimate,https://github.com/milankl/FlyingClimate,Emissions / Emission Observation and Modeling,listed,,,GPL-3.0,2021-11-12,0
 Fossil Shipment Tracker,https://github.com/energyandcleanair/fossil_shipment_tracker_r,Emissions / Emission Observation and Modeling,listed,,,MIT,2026-07-13,1
 GEPA,https://github.com/USEPA/GEPA,Emissions / Emission Observation and Modeling,listed,,,MIT,2026-12-08,1
@@ -558,7 +558,7 @@ REMix,https://gitlab.com/dlr-ve/esy/remix/framework,Energy Systems / Energy Syst
 REopt_API,https://github.com/NREL/REopt_API,Energy Systems / Energy System Modeling Frameworks,listed,,,BSD-3-Clause,2026-12-02,11
 Roseau Load Flow,https://github.com/RoseauTechnologies/Roseau_Load_Flow,Energy Systems / Energy System Modeling Frameworks,listed,,,BSD-3-Clause,2026-12-03,5
 Rumi,https://github.com/prayas-energy/Rumi,Energy Systems / Energy System Modeling Frameworks,listed,,,Apache-2.0,2025-12-19,0
-STEPS,https://gitee.com/lichgang/steps/,Energy Systems / Energy System Modeling Frameworks,listed,,,MIT,2026-09-23,1
+STEPS,https://gitee.com/lichgang/steps/,Energy Systems / Energy System Modeling Frameworks,listed,,,MIT,2026-09-23,2
 STRE³AM,https://github.com/ANL-CEEESA/STREAM,Energy Systems / Energy System Modeling Frameworks,listed,,,BSD-3-Clause,2025-07-15,0
 Spine-Toolbox,https://github.com/spine-tools/Spine-Toolbox,Energy Systems / Energy System Modeling Frameworks,listed,,,LGPL-3.0,2026-12-15,6
 SpineOpt.jl,https://github.com/spine-tools/SpineOpt.jl,Energy Systems / Energy System Modeling Frameworks,listed,,,LGPL-3.0,2026-12-10,20
@@ -638,7 +638,7 @@ OSMoGrid,https://github.com/ie3-institute/OSMoGrid,Energy Systems / Grid Analysi
 Open Infrastructure Map,https://github.com/openinframap/openinframap,Energy Systems / Grid Analysis and Planning,listed,,,BSD-3-Clause,2026-12-17,31
 Open Modeling Framework,https://github.com/nreca-bts/omf,Energy Systems / Grid Analysis and Planning,listed,,,GPL-2.0,2026-12-21,7
 OpenDSS,https://sourceforge.net/projects/electricdss/,Energy Systems / Grid Analysis and Planning,listed,,,,,
-Power Grid Lib,https://github.com/power-grid-lib/pglib-opf,Energy Systems / Grid Analysis and Planning,listed,,,CC-BY-4.0,2023-07-24,0
+Power Grid Lib,https://github.com/power-grid-lib/pglib-opf,Energy Systems / Grid Analysis and Planning,listed,,,review,2023-07-24,0
 Power Grid Model,https://github.com/PowerGridModel/power-grid-model,Energy Systems / Grid Analysis and Planning,listed,,,MPL-2.0,2026-12-17,49
 PowerDynamics.jl,https://github.com/JuliaEnergy/PowerDynamics.jl,Energy Systems / Grid Analysis and Planning,listed,,,MIT,2026-12-03,5
 PowerModelsAnnex.jl,https://github.com/lanl-ansi/PowerModelsAnnex.jl,Energy Systems / Grid Analysis and Planning,listed,,,BSD-3-Clause,2025-12-02,0
@@ -791,11 +791,11 @@ timex_lca,https://github.com/TimoDiepers/timex,Industrial Ecology / Life Cycle A
 uslci-content,https://github.com/uslci-admin/uslci-content,Industrial Ecology / Life Cycle Assessment,listed,,,MIT,2026-09-30,4
 BETYdb,https://github.com/PecanProject/bety,Renewable Energy / Bioenergy,listed,,,BSD-3-Clause,2026-12-21,2
 BiRD,https://github.com/NREL/BioReactorDesign,Renewable Energy / Bioenergy,listed,,,BSD-3-Clause,2026-10-07,3
-Low Carbon Fuel Standard,https://github.com/bcgov/lcfs,Renewable Energy / Bioenergy,listed,,,Apache-2.0,2026-12-19,12
+Low Carbon Fuel Standard,https://github.com/bcgov/lcfs,Renewable Energy / Bioenergy,listed,,,Apache-2.0,2026-12-21,12
 bioenergy.org,https://github.com/bioenergy-research-centers/bioenergy.org,Renewable Energy / Bioenergy,listed,,,BSD-3-Clause,2026-12-21,9
 biogas,https://github.com/sashahafner/biogas,Renewable Energy / Bioenergy,listed,,,review,2026-03-17,1
 biosteam,https://github.com/BioSTEAMDevelopmentGroup/biosteam,Renewable Energy / Bioenergy,listed,,,MIT,2026-12-21,10
-FALCON,https://github.com/idaholab/falcon,Renewable Energy / Geothermal Energy,listed,,,LGPL-2.1,2026-12-19,11
+FALCON,https://github.com/idaholab/falcon,Renewable Energy / Geothermal Energy,listed,,,LGPL-2.1,2026-12-21,11
 FEHM,https://github.com/lanl/FEHM,Renewable Energy / Geothermal Energy,listed,,,BSD-3-Clause,2026-12-17,1
 Fimbul.jl,https://github.com/sintefmath/Fimbul.jl,Renewable Energy / Geothermal Energy,listed,,,MIT,2026-11-19,2
 GEOPHIRES-X,https://github.com/NREL/GEOPHIRES-X,Renewable Energy / Geothermal Energy,listed,,,MIT,2026-12-19,6

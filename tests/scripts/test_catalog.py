@@ -77,6 +77,25 @@ def test_a_dormant_repository_still_gives_its_last_commit_and_licence(repo: Path
     assert facts(repo.as_uri(), TODAY) == Facts("MIT", "2020-01-01", 0)
 
 
+@pytest.mark.parametrize(("failures", "authors"), [(1, 2), (9, None)])
+def test_a_clone_that_fails_never_undercounts_a_live_repository(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, failures: int, authors: int | None
+) -> None:
+    """A dropped connection is not dormancy: the one-commit clone would show one author."""
+    commit(repo, "2026-06-01", "one@example.org", {"a": "2"})
+    commit(repo, "2026-07-01", "two@example.org", {"a": "3"})
+    left, git = [failures], catalog._git  # pyright: ignore[reportPrivateUsage]
+
+    def flaky(*args: str) -> str:
+        if any(arg.startswith("--shallow-since") for arg in args) and left[0]:
+            left[0] -= 1
+            raise subprocess.TimeoutExpired("git", 1)
+        return git(*args)
+
+    monkeypatch.setattr(catalog, "_git", flaky)
+    assert facts(repo.as_uri(), TODAY).authors == authors
+
+
 def test_a_repository_that_cannot_be_cloned_gives_nothing(tmp_path: Path) -> None:
     assert facts((tmp_path / "missing").as_uri(), TODAY) == Facts()
 
@@ -104,6 +123,8 @@ def test_a_repository_that_cannot_be_cloned_gives_nothing(tmp_path: Path) -> Non
         (["GNU General Public License\n=====\n\n_Version 3, 29 June 2007_"], "GPL-3.0"),
         (["Attribution 4.0 International\n====="], "CC-BY-4.0"),
         (["Attribution-NonCommercial 4.0 International"], "review"),
+        (["Apache License\nVersion 2.0", MIT], "review"),
+        (["Apache License\nVersion 2.0\n\nParts are under the MIT License:\n" + MIT], "review"),
         (["All rights reserved."], "review"),
         ([], "review"),
     ],
@@ -133,13 +154,16 @@ def test_a_scored_tool_gets_one_row_whether_or_not_the_list_has_it() -> None:
         {"name": "Listed", "url": "https://github.com/a/listed"},
         {"name": "Seed", "url": "https://github.com/c/seed"},
     ]
-    table = rows(tools, [e | {"category": "Emissions"} | FULL for e in judged], {}, TODAY)
+    found = {"https://github.com/a/listed": Facts("MIT", "2026-09-01", 3)}  # by repository
+
+    table = rows(tools, [e | {"category": "Emissions"} | FULL for e in judged], found, TODAY)
 
     assert sorted(row["url"] for row in table) == [
         "https://github.com/a/listed",
         "https://github.com/c/seed",
     ]
     assert {row["status"] for row in table} == {"listed"}
+    assert {row["name"]: row["score"] for row in table} == {"Listed": 10, "Seed": None}
 
 
 def test_the_committed_catalog_agrees_with_the_built_in_adapters() -> None:
