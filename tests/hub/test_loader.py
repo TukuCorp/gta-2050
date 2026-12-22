@@ -11,7 +11,7 @@ import yaml
 from typer.testing import CliRunner
 
 from hub.cli import app
-from hub.loader import LoadError, content_hash, discover, load_adapter
+from hub.loader import LoadError, content_hash, discover, discover_views, load_adapter
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "spec" / "examples"
 ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca"]
@@ -239,3 +239,21 @@ def test_a_second_adapter_with_a_taken_name_is_a_stub_not_a_replacement(tmp_path
     assert adapters["pysam"].folder == tmp_path / "pysam"
     assert [stub["name"] for stub in stubs] == ["zz-copy"]
     assert "pysam" in stubs[0]["reason"]
+
+
+@pytest.mark.skipif(
+    sys.platform == "win32" or os.geteuid() == 0, reason="needs permission bits that bind this user"
+)
+def test_a_folder_the_hub_cannot_search_is_one_stub(tmp_path: Path) -> None:
+    mods = tmp_path / "mods"
+    mods.mkdir()
+    folder = make_adapter(mods)
+    folder.chmod(0o600)
+    try:
+        adapters, stubs = discover(mods)
+        views, unloaded = discover_views(tmp_path)
+    finally:
+        folder.chmod(0o700)
+
+    assert (adapters, views, unloaded) == ({}, {}, [])
+    assert [stub["name"] for stub in stubs] == ["pysam"]

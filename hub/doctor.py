@@ -110,9 +110,9 @@ def doctor(
         else:
             checks.append(_engine(adapter, data_root))
         checks += [_secret(name, secret) for secret in adapter.manifest.get("secrets", [])]
-    fix = "fix the adapter folder, then run `gta check` on it"
+    fix = "fix the folder, then run `gta check` on it"
     checks += [
-        _check(f"{s['name']} adapter", False, evidence.without_home(s["reason"]), fix)
+        _check(f"{s['name']} {s['kind']}", False, evidence.without_home(s["reason"]), fix)
         for s in stubs
     ]
     warnings = [c["check"] for c in checks if c.get("warning")]

@@ -49,7 +49,7 @@ A part that tells an agent how to chain runs to answer one practitioner question
 _Avoid_: workflow, pipeline, recipe
 
 **Report view**:
-A part that turns a playbook's Evidence chain into a report.
+A part that turns a playbook's Evidence chain into a report. A report view mod draws in a frame inside the report; gta still draws the audit trail around it.
 _Avoid_: template, theme
 
 **Data pack**:
@@ -69,7 +69,7 @@ The instructions a user's own agent reads to build a mod and pass the conformanc
 _Avoid_: creator mode, wizard
 
 **Mod stamp**:
-The mark on a report that names each mod, with its content hash, whose runs appear in the result's lineage. The report computes it; Evidence records do not store it (ADR 0009).
+The mark on a report that names each mod, with its content hash, whose runs appear in the result's lineage, and the report view mod that drew part of the page. The report computes it; Evidence records do not store it (ADR 0009).
 _Avoid_: watermark, badge
 
 ### Status

@@ -14,7 +14,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from hub import crate, evidence
 from hub.doctor import doctor as run_doctor
-from hub.loader import PLAYBOOKS, Adapter, discover_parts
+from hub.loader import PLAYBOOKS, Adapter, Part, View, discover_parts, discover_views
 from hub.report import render_report as build_report
 from hub.runner import RunError, Runner, run_type_spec
 from hub.runs import InputError
@@ -32,13 +32,26 @@ def _tool_errors() -> Generator[None]:
 class Hub:
     def __init__(self, adapters_folder: Path, data_root: Path, inputs_folder: Path) -> None:
         self.adapters, stubs = discover_parts(data_root, adapters_folder)
-        self.stubs = [stub | {"reason": evidence.without_home(stub["reason"])} for stub in stubs]
+        self.views, unloaded = discover_views(data_root)
+        self.stubs = [
+            stub | {"reason": evidence.without_home(stub["reason"])} for stub in stubs + unloaded
+        ]
         self.runner = Runner(data_root, inputs_folder)
 
     def adapter(self, name: str) -> Adapter:
         if name not in self.adapters:
             raise InputError(f"there is no adapter {name}; list_parts shows the ones found")
         return self.adapters[name]
+
+    def view(self, name: str) -> View:
+        if name not in self.views:
+            raise InputError(f"there is no report view {name}; list_parts shows the ones found")
+        return self.views[name]
+
+
+def _wrapped(kind: str, part: Part) -> dict[str, Any]:
+    about = {key: part.manifest[key] for key in ("name", "description")}
+    return about | {"kind": kind, "origin": part.origin, "status": "wrapped"}
 
 
 def _playbook(text: str) -> Callable[[], str]:
@@ -63,18 +76,13 @@ def build_server(adapters_folder: Path, data_root: Path, inputs_folder: Path) ->
     def list_parts() -> dict[str, Any]:
         """Every part found: its name, kind, built-in or mod, wrap status and run types.
         Stubs are parts that did not load, with the reason."""
-        parts: list[dict[str, Any]] = [
-            {
-                "name": name,
-                "kind": "adapter",
-                "origin": adapter.origin,
-                "status": "wrapped",
-                "description": adapter.manifest["description"],
-                "run_types": [rt["name"] for rt in adapter.manifest["run_types"]],
-            }
-            for name, adapter in hub.adapters.items()
+        parts = [
+            _wrapped("adapter", adapter)
+            | {"run_types": [rt["name"] for rt in adapter.manifest["run_types"]]}
+            for adapter in hub.adapters.values()
         ]
-        parts += [stub | {"kind": "adapter", "status": "stub"} for stub in hub.stubs]
+        parts += [_wrapped("report-view", view) for view in hub.views.values()]
+        parts += [stub | {"status": "stub"} for stub in hub.stubs]
         return {"parts": parts}
 
     @server.tool()
@@ -132,13 +140,17 @@ def build_server(adapters_folder: Path, data_root: Path, inputs_folder: Path) ->
         return run_doctor(hub.adapters, hub.stubs, hub.runner.data_root)
 
     @server.tool()
-    def render_report(run_ids: list[str], title: str, answer: str) -> dict[str, str]:
+    def render_report(
+        run_ids: list[str], title: str, answer: str, view: str | None = None
+    ) -> dict[str, str]:
         """Write one offline HTML report from finished runs and everything in their lineage, and
         return its path and that of the Process Run Crate beside it. `title` is the question (up
         to 200 characters) and `answer` your conclusion (up to 4,000), both plain text; the
-        report shows the answer as yours."""
+        report shows the answer as yours. `view` names an installed report-view mod to add its own
+        drawing of the runs; leave it out unless the user asks for one."""
         with _tool_errors():
-            path = build_report(run_ids, title, answer, hub.runner.data_root)
+            drawn_by = hub.view(view) if view else None
+            path = build_report(run_ids, title, answer, hub.runner.data_root, drawn_by)
         return {"path": str(path), "crate": str(crate.folder(path))}
 
     return server

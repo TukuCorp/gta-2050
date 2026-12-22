@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TukuCorp/gta-2050/main/spec/view.schema.json",
+  "title": "gta-2050 report view manifest (view.yaml)",
+  "description": "A report view mod: this file and view.py. Its origin and wrap status come from where it is installed and from `gta check`, so neither is declared here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "version",
+    "description"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "name": {
+      "description": "The name render_report takes as `view`. `report` is the built-in view.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}(?![\\s\\S])",
+      "not": {
+        "const": "report"
+      }
+    },
+    "version": {
+      "description": "The view's own SemVer version.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?(?![\\s\\S])"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    }
+  }
+}

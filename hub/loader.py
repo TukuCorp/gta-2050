@@ -1,13 +1,14 @@
-"""Load an adapter folder: a static gate that runs before any adapter code does (A9)."""
+"""Load a part's folder: a static gate that runs before any of its code does (A9)."""
 
 import functools
 import hashlib
 import json
 import os
 import stat
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, TypeVar, cast
 
 import yaml
 from jsonschema import Draft202012Validator, SchemaError, ValidationError
@@ -33,19 +34,31 @@ OPEN_FLAGS = (
 
 
 class LoadError(Exception):
-    """The folder is not a loadable adapter; the message says why."""
+    """The folder is not a loadable part; the message says why."""
 
 
 @dataclass(frozen=True)
-class Adapter:
+class Part:
     folder: Path
     manifest: dict[str, Any]
     content_hash: str
-    # Run-type schemas by manifest path, parsed from the hashed bytes, never re-read from disk.
-    schemas: dict[str, dict[str, Any]]
     # `built-in` only from the hub's own adapters/ folder, so any other folder gets the mod
     # stamp (ADR 0009, ADR 0013).
     origin: str
+
+
+@dataclass(frozen=True)
+class Adapter(Part):
+    # Run-type schemas by manifest path, parsed from the hashed bytes, never re-read from disk.
+    schemas: dict[str, dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class View(Part):
+    """A report view mod (ADR 0031). The built-in view is part of the hub's own report."""
+
+
+PartT = TypeVar("PartT", bound=Part)
 
 
 class _NoAliasLoader(yaml.SafeLoader):
@@ -74,7 +87,7 @@ def read_regular(path: Path, rel: str) -> bytes:
 def read_folder(folder: Path) -> dict[str, bytes]:
     """Every hashed file's bytes by relative POSIX path, read once; links fail the load."""
     if is_link(folder):  # origin and hash must describe the installed folder itself
-        raise LoadError("the adapter folder is a link; symlinks are not allowed")
+        raise LoadError("the folder is a link; symlinks are not allowed")
     files: dict[str, bytes] = {}
 
     def fail(exc: OSError) -> None:
@@ -106,16 +119,19 @@ def content_hash(folder: Path) -> str:
     return hash_files(read_folder(folder))
 
 
-def _parse_manifest(files: dict[str, bytes]) -> dict[str, Any]:
-    if "adapter.yaml" not in files:
-        raise LoadError("adapter.yaml: not found")
+def _parse_manifest(files: dict[str, bytes], kind: str) -> dict[str, Any]:
+    name = f"{kind}.yaml"
+    if name not in files:
+        raise LoadError(f"{name}: not found")
+    if {"adapter.yaml", "view.yaml"} <= files.keys():  # a pass is for a hash, not a kind (T10)
+        raise LoadError("a folder holds one part: adapter.yaml or view.yaml, not both")
     try:
-        manifest = yaml.load(files["adapter.yaml"].decode("utf-8"), Loader=_NoAliasLoader)
+        manifest = yaml.load(files[name].decode("utf-8"), Loader=_NoAliasLoader)
     except (yaml.YAMLError, ValueError, RecursionError) as exc:
-        raise LoadError(f"adapter.yaml: {exc}") from exc
-    error = schema_error(spec_schema("adapter"), manifest)
+        raise LoadError(f"{name}: {exc}") from exc
+    error = schema_error(spec_schema(kind), manifest)
     if error is not None:
-        raise LoadError(f"adapter.yaml: {error}")
+        raise LoadError(f"{name}: {error}")
     return cast(dict[str, Any], manifest)
 
 
@@ -168,8 +184,8 @@ def _check_schema(files: dict[str, bytes], rel: str) -> dict[str, Any]:
     return schema
 
 
-def load_adapter(folder: Path) -> Adapter:
-    """Validate the manifest and its schemas and hash the folder, without running adapter code.
+def _read_part(folder: Path, kind: str) -> tuple[dict[str, bytes], str, dict[str, Any]]:
+    """The files, content hash and manifest, without running the part's code.
 
     The hash and the checks use the same bytes, so the hash describes exactly what was checked.
     """
@@ -177,14 +193,29 @@ def load_adapter(folder: Path) -> Adapter:
         files = read_folder(folder)
         digest = hash_files(files)
     except (OSError, ValueError) as exc:
-        raise LoadError(f"cannot read the adapter folder: {exc}") from exc
-    manifest = _parse_manifest(files)
+        raise LoadError(f"cannot read the folder: {exc}") from exc
+    return files, digest, _parse_manifest(files, kind)
+
+
+def load_adapter(folder: Path) -> Adapter:
+    files, digest, manifest = _read_part(folder, "adapter")
     schemas = {
         run_type[key]: _check_schema(files, run_type[key])
         for run_type in manifest["run_types"]
         for key in ("input_schema", "result_schema")
     }
-    return Adapter(folder, manifest, digest, schemas, _origin(folder))
+    return Adapter(folder, manifest, digest, _origin(folder), schemas)
+
+
+def load_view(folder: Path) -> View:
+    files, digest, manifest = _read_part(folder, "view")
+    if "view.py" not in files:
+        raise LoadError("view.py: not found")
+    return View(folder, manifest, digest, "mod")
+
+
+def is_view(folder: Path) -> bool:
+    return os.path.isfile(folder / "view.yaml")  # false, not an error, if it cannot be searched
 
 
 def _origin(folder: Path) -> str:
@@ -203,33 +234,33 @@ def _pass(data_root: Path, digest: str) -> Path:
     return data_root / "checks" / f"{digest}.json"
 
 
-def record_pass(adapter: Adapter, data_root: Path, record: dict[str, str]) -> Path:
+def record_pass(part: Part, data_root: Path, record: dict[str, str]) -> Path:
     """Record that `gta check` passed this content hash, and return where (ADR 0017)."""
-    path = _pass(data_root, adapter.content_hash)
+    path = _pass(data_root, part.content_hash)
     write_whole(path, json.dumps(record, indent=2) + "\n")
     return path
 
 
-def unchanged(adapter: Adapter) -> bool:
+def unchanged(part: Part) -> bool:
     """Whether the folder still holds the bytes it was loaded and hashed from."""
     try:
-        return content_hash(adapter.folder) == adapter.content_hash
+        return content_hash(part.folder) == part.content_hash
     except (OSError, ValueError, LoadError):
         return False
 
 
-def refusal(adapter: Adapter, checks: Path | None) -> str | None:
-    """Why the hub must not run this adapter now, or None: the one admission rule (ADR 0017).
+def refusal(part: Part, checks: Path | None) -> str | None:
+    """Why the hub must not run this part now, or None: the one admission rule (ADR 0017).
 
     A built-in always runs. A mod needs the bytes it was loaded from and a pass recorded in
     `checks` for their hash; `checks` is None only while `gta check` runs the mod under test.
     """
-    if adapter.origin == "built-in":
+    if part.origin == "built-in":
         return None
-    if not unchanged(adapter):
+    if not unchanged(part):
         return "the mod changed since it was loaded; run `gta check` on it"
-    if checks is not None and not _pass(checks, adapter.content_hash).is_file():
-        return f'no conformance pass for this content; run `gta check "{adapter.folder}"`'
+    if checks is not None and not _pass(checks, part.content_hash).is_file():
+        return f'no conformance pass for this content; run `gta check "{part.folder}"`'
     return None
 
 
@@ -240,32 +271,48 @@ def discover_parts(
     return discover(built_in, data_root / "mods", checks=data_root)
 
 
+def discover_views(data_root: Path) -> tuple[dict[str, View], list[dict[str, str]]]:
+    """The report view mods in `<data root>/mods/` (ADR 0031)."""
+    return _discover((data_root / "mods",), data_root, load_view, "report-view")
+
+
 def discover(
     *folders: Path, checks: Path | None = None
 ) -> tuple[dict[str, Adapter], list[dict[str, str]]]:
     """Every adapter folder under each of `folders` that exists, in order: the ones that load,
     and stubs saying why not. The first folder found keeps a name. With `checks`, a mod needs
     a pass recorded there for its current content hash, so an unchecked one takes no name."""
-    adapters: dict[str, Adapter] = {}
+    return _discover(folders, checks, load_adapter, "adapter")
+
+
+def _stub(folder: Path, kind: str, reason: str) -> dict[str, str]:
+    return {"name": folder.name, "kind": kind, "origin": _origin(folder), "reason": reason}
+
+
+def _discover(
+    folders: tuple[Path, ...], checks: Path | None, load: Callable[[Path], PartT], kind: str
+) -> tuple[dict[str, PartT], list[dict[str, str]]]:
+    parts: dict[str, PartT] = {}
     stubs: list[dict[str, str]] = []
     subs: list[Path] = []
     for folder in (f for f in folders if f.is_dir()):
         try:
             subs += sorted(p for p in folder.iterdir() if p.name not in SKIPPED)
         except OSError as exc:
-            stubs.append({"name": folder.name, "origin": _origin(folder), "reason": str(exc)})
-    for sub in (p for p in subs if p.is_dir()):
+            if kind == "adapter":  # both kinds list mods/, so one of them reports it
+                stubs.append(_stub(folder, kind, str(exc)))
+    for sub in (p for p in subs if p.is_dir() and is_view(p) == (kind == "report-view")):
         try:
-            adapter = load_adapter(sub)
+            part = load(sub)
         except LoadError as exc:
-            stubs.append({"name": sub.name, "origin": _origin(sub), "reason": str(exc)})
+            stubs.append(_stub(sub, kind, str(exc)))
             continue
-        name = adapter.manifest["name"]
-        reason = refusal(adapter, checks) if checks is not None else None
-        if reason is None and name in adapters:  # a later folder never replaces a found part
-            reason = f"{adapters[name].folder.name} already provides the adapter {name}"
+        name = part.manifest["name"]
+        reason = refusal(part, checks) if checks is not None else None
+        if reason is None and name in parts:  # a later folder never replaces a found part
+            reason = f"{parts[name].folder.name} already provides the {kind} {name}"
         if reason is None:
-            adapters[name] = adapter
+            parts[name] = part
             continue
-        stubs.append({"name": sub.name, "origin": adapter.origin, "reason": reason})
-    return adapters, stubs
+        stubs.append(_stub(sub, kind, reason))
+    return parts, stubs

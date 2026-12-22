@@ -11,20 +11,48 @@ from pathlib import Path
 from typing import Any, cast
 
 from hub import evidence
-from hub.loader import Adapter, record_pass, unchanged
+from hub.loader import SPEC, Adapter, View, record_pass, unchanged
+from hub.report import draw
 from hub.runner import RunError, Runner
-from hub.runs import InputError
+from hub.runs import RECORD, InputError
 
 EXAMPLES = "examples"
 
 
 class CheckError(Exception):
-    """The adapter failed the check; the message names the run type and why."""
+    """The part failed the check; the message says where and why."""
 
 
-def check(adapter: Adapter, data_root: Path) -> Path:
-    """Run each run type's example in a scratch data root, then record the pass in `data_root`
-    and return where. Nothing is recorded unless every example succeeds."""
+def check(part: Adapter | View, data_root: Path) -> Path:
+    """Run the part's examples, then record the pass in `data_root` and return where. Nothing is
+    recorded unless every example succeeds."""
+    if isinstance(part, View):
+        _draw_examples(part)
+    else:
+        _run_examples(part)
+    if not unchanged(part):
+        raise CheckError("the folder changed during the check; run `gta check` again")
+    manifest = part.manifest
+    passed = {"name": manifest["name"], "version": manifest["version"], "passed": evidence.now()}
+    try:
+        return record_pass(part, data_root, passed)
+    except OSError as exc:
+        raise CheckError(
+            f"every example passed, but the pass could not be recorded: {exc}"
+        ) from exc
+
+
+def _draw_examples(view: View) -> None:
+    """A view gets the spec's example Evidence, one record of each flagship engine and a mod."""
+    paths = sorted((SPEC / EXAMPLES).glob(f"*.{RECORD}"))
+    try:
+        draw(view.folder / "view.py", [json.loads(p.read_text(encoding="utf-8")) for p in paths])
+    except RunError as exc:
+        raise CheckError(str(exc)) from exc
+
+
+def _run_examples(adapter: Adapter) -> None:
+    """Each run type's example, in a scratch data root."""
     scratch = Path(tempfile.mkdtemp(prefix="gta-check-"))
     try:
         runner = Runner(scratch, adapter.folder / EXAMPLES, checking=True)
@@ -35,16 +63,6 @@ def check(adapter: Adapter, data_root: Path) -> Path:
             if path.is_file() and not path.is_symlink():
                 path.chmod(stat.S_IREAD | stat.S_IWRITE)
         shutil.rmtree(scratch, ignore_errors=True)
-    if not unchanged(adapter):
-        raise CheckError("the folder changed during the check; run `gta check` again")
-    manifest = adapter.manifest
-    passed = {"name": manifest["name"], "version": manifest["version"], "passed": evidence.now()}
-    try:
-        return record_pass(adapter, data_root, passed)
-    except OSError as exc:
-        raise CheckError(
-            f"every example passed, but the pass could not be recorded: {exc}"
-        ) from exc
 
 
 def _run_example(runner: Runner, adapter: Adapter, run_type: str) -> None:
