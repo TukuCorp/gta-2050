@@ -1,0 +1,144 @@
+# The part of the wrappability score a person judges, 0 to 2 each (catalog/README.md says how).
+# First 20 judged in research/2026-11-14_q006-funnel-calibration.md. `was` lists a repository's
+# older links; `licence` is set only where a person read a licence the script could not name.
+- name: PySAM
+  url: https://github.com/NatLabRockies/pysam
+  category: Renewable Energy / Photovoltaics and Solar Energy
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 2
+- name: DSS-Python (OpenDSS)
+  url: https://github.com/dss-extensions/DSS-Python
+  category: Energy Systems / Grid Analysis and Planning
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 2
+- name: pandapower
+  url: https://github.com/e2nIEE/pandapower
+  category: Energy Systems / Grid Analysis and Planning
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 2
+- name: REopt
+  url: https://github.com/NatLabRockies/REopt.jl
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 1
+- name: pvlib-python
+  url: https://github.com/pvlib/pvlib-python
+  category: Renewable Energy / Photovoltaics and Solar Energy
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 2
+- name: r2dii.analysis (PACTA)
+  url: https://github.com/RMI-PACTA/r2dii.analysis
+  category: Sustainable Development / Sustainable Investment
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 1
+- name: PyPSA
+  url: https://github.com/PyPSA/PyPSA
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 1
+- name: Calliope
+  url: https://github.com/calliope-project/calliope
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 1
+- name: oemof-solph
+  url: https://github.com/oemof/oemof-solph
+  licence: MIT  # LICENSES/ also holds CC0 and CC-BY texts for its docs and data
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 1
+- name: HOPP
+  url: https://github.com/NREL/HOPP
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 1
+- name: trisk.model (TRISK)
+  url: https://github.com/Theia-Finance-Labs/trisk.model
+  category: Sustainable Development / Sustainable Investment
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 2
+  runtime_cost: 1
+- name: PowerModels.jl
+  url: https://github.com/lanl-ansi/PowerModels.jl
+  category: Energy Systems / Grid Analysis and Planning
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 1
+- name: Temoa
+  url: https://github.com/TemoaProject/temoa
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 1
+  flagship_fit: 1
+  runtime_cost: 1
+- name: brightway2
+  url: https://github.com/brightway-lca/brightway2
+  category: Industrial Ecology / Life Cycle Assessment
+  interface: 2
+  synthetic_data: 1
+  flagship_fit: 0
+  runtime_cost: 2
+- name: EnergyPlus
+  url: https://github.com/NREL/EnergyPlus
+  category: Consumption / Buildings and Heating
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 1
+- name: windpowerlib
+  url: https://github.com/wind-python/windpowerlib
+  category: Renewable Energy / Wind Energy
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 2
+- name: GenX
+  url: https://github.com/GenXProject/GenX.jl
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 0
+- name: PUDL
+  url: https://github.com/catalyst-cooperative/pudl
+  category: Energy Systems / Energy Data Accessibility and Integration
+  interface: 1
+  synthetic_data: 1
+  flagship_fit: 1
+  runtime_cost: 1
+- name: MESSAGEix
+  url: https://github.com/iiasa/message_ix
+  category: Climate Change / Integrated Assessment and Climate Policy
+  interface: 2
+  synthetic_data: 1
+  flagship_fit: 0
+  runtime_cost: 0
+- name: OSeMOSYS
+  url: https://github.com/OSeMOSYS/OSeMOSYS
+  category: Energy Systems / Energy System Modeling Frameworks
+  interface: 1
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 1

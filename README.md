@@ -80,6 +80,7 @@ A mod is a folder with an `adapter.yaml` manifest describing the engine, its inp
 | `spec/` | Adapter, evidence and run-output schemas |
 | `tests/` | Contract, adapter, repo-rule and golden tests |
 | `scripts/` | Maintenance scripts, synthetic inputs, golden recording |
+| `catalog/` | Scored list of transition engines, wrapped or not |
 | `docs/` | Architecture decisions, launch checklist, game plan |
 | `research/` | Design briefs and spikes |
 
