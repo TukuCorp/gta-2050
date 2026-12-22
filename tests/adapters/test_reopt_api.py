@@ -53,9 +53,11 @@ def test_the_recorded_response_gives_the_golden_result() -> None:
     assert result.normalized == golden("onsite_ppa.result.json")
     schema = json.loads((ADAPTER / "schemas" / "onsite_ppa.result.json").read_text("utf-8"))
     assert schema_error(schema, result.normalized) is None
-    assert result.engine_version == "API v3, REopt.jl 1.0.1"
+    assert result.engine_version == "API v3, REopt.jl 1.1.0"
     assert any("not a contract price" in w for w in result.warnings)
     assert any("7.0%" in a and "10.0%" in a and "20 years" in a for a in result.assumptions)
+    # REopt's own default, which moved the savings by 25 % between versions (#13).
+    assert any("electricity cost escalation 2.53%" in a for a in result.assumptions)
 
 
 def test_echoed_key_and_user_id_are_scrubbed_at_any_depth() -> None:

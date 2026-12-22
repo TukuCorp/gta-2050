@@ -94,6 +94,8 @@ def result(response: dict[str, Any]) -> Result:
             "Hourly load and time-of-use energy rates from the staged files; flat demand charge",
             f"Two-party ownership: owner discount rate {owner:.1%}, offtaker {offtaker:.1%},"
             f" {terms['analysis_years']} years",
+            "REopt's default electricity cost escalation"
+            f" {terms['elec_cost_escalation_rate_fraction']:.2%} a year",
             "Incentives, tax, degradation and O&M are REopt's defaults for the site",
         ],
         warnings=[
