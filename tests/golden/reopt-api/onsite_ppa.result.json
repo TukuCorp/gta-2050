@@ -1,10 +1,10 @@
 {
-  "pv_kw": 941.2412,
-  "storage_kw": 203.76,
-  "storage_kwh": 992.82,
-  "year_one_pv_kwh": 1501287.0,
-  "annual_payment_to_owner": 155570.90785118943,
-  "implied_ppa_price_per_kwh": 0.1036,
-  "offtaker_npv": 400226.67,
+  "pv_kw": 992.4167,
+  "storage_kw": 233.42,
+  "storage_kwh": 1074.17,
+  "year_one_pv_kwh": 1582913.0,
+  "annual_payment_to_owner": 166256.09761347997,
+  "implied_ppa_price_per_kwh": 0.105,
+  "offtaker_npv": 500285.28,
   "currency": "USD"
 }
