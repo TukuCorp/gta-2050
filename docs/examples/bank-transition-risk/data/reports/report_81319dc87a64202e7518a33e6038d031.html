@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bank transition risk: align with PACTA, stress with TRISK</title><style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#1b1b1b}
+h1{font-size:1.5rem}h2{margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse;width:100%;margin:.5rem 0;table-layout:fixed}
+th,td{border:1px solid #ddd;padding:.25rem .5rem;text-align:left;vertical-align:top}
+th,td,code,pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0}
+#answer{border-left:4px solid #b26b00;padding-left:1rem}
+#mods,.limits{background:#f6f6f6;padding:.5rem 1rem}
+</style></head><body><header><h1>Bank transition risk: align with PACTA, stress with TRISK</h1></header><main><section id="answer"><h2>Answer</h2><p><small>Written by the AI agent that asked for this report. It is not a result of gta or of any engine; check it against the runs below.</small></p><pre>A script, not an AI agent, ran the bank-transition-risk playbook on its example inputs.
+pacta loanbook_alignment: target_scenario = synthetic_transition, region = global, start_year = 2025, target_year = 2030, total_loans = 20, matched_loans = 20, matched_loan_share = 1
+trisk transition_stress: baseline_scenario = synthetic_baseline, target_scenario = synthetic_transition, carbon_price_model = synthetic_carbon_tax, shock_year = 2030, term = 1, lgd = 0.45, currency = USD, total_exposure = 49820000, covered_exposure = 49820000, portfolio.expected_loss_baseline = 67851.7705227174, portfolio.expected_loss_shock = 603099.6672111, portfolio.expected_loss_change = 535247.896688382, portfolio.pd_baseline = 0.00302652975256333, portfolio.pd_shock = 0.0269012742410946, portfolio.pd_change = 0.0238747444885313</pre></section><section id="mods"><h2>Mods</h2><p>No mods: every run here used a built-in adapter.</p></section><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision.</p><section><h2>Run <code>run_8a72ca5f447731c469e6e470e9649298</code></h2><table><tbody><tr><td>Status</td><td>succeeded</td></tr><tr><td>Run type</td><td>loanbook_alignment</td></tr><tr><td>Adapter</td><td>pacta 0.1.0 (built-in)</td></tr><tr><td>Adapter content hash</td><td>c09a7d22a11801a261c5988acb0dc0ce2d4ea1da34d184d6794d26f4c944ae0f</td></tr><tr><td>Engine</td><td>r2dii.analysis (PACTA for Banks) 0.5.3</td></tr><tr><td>Started</td><td>2026-12-22T03:35:31.429Z</td></tr><tr><td>Ended</td><td>2026-12-22T03:35:33.013Z</td></tr><tr><td>Derived from</td><td>nothing</td></tr></tbody></table><h3>Result</h3><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>target_scenario</td><td>synthetic_transition</td></tr><tr><td>region</td><td>global</td></tr><tr><td>start_year</td><td>2025</td></tr><tr><td>target_year</td><td>2030</td></tr><tr><td>total_loans</td><td>20</td></tr><tr><td>matched_loans</td><td>20</td></tr><tr><td>matched_loan_share</td><td>1</td></tr><tr><td>technologies</td><td><pre>[
+ {
+  &quot;sector&quot;: &quot;automotive&quot;,
+  &quot;technology&quot;: &quot;electric&quot;,
+  &quot;projected_share&quot;: 0.441442936786476,
+  &quot;target_share&quot;: 0.385638620047485,
+  &quot;aligned&quot;: true
+ },
+ {
+  &quot;sector&quot;: &quot;automotive&quot;,
+  &quot;technology&quot;: &quot;hybrid&quot;,
+  &quot;projected_share&quot;: 0.157552382329547,
+  &quot;target_share&quot;: 0.211700121245464,
+  &quot;aligned&quot;: false
+ },
+ {
+  &quot;sector&quot;: &quot;automotive&quot;,
+  &quot;technology&quot;: &quot;ice&quot;,
+  &quot;projected_share&quot;: 0.401004680883977,
+  &quot;target_share&quot;: 0.402661258707051,
+  &quot;aligned&quot;: true
+ },
+ {
+  &quot;sector&quot;: &quot;power&quot;,
+  &quot;technology&quot;: &quot;coalcap&quot;,
+  &quot;projected_share&quot;: 0.257503841560894,
+  &quot;target_share&quot;: 0.232929262144194,
+  &quot;aligned&quot;: false
+ },
+ {
+  &quot;sector&quot;: &quot;power&quot;,
+  &quot;technology&quot;: &quot;gascap&quot;,
+  &quot;projected_share&quot;: 0.185645723142279,
+  &quot;target_share&quot;: 0.187922811651841,
+  &quot;aligned&quot;: true
+ },
+ {
+  &quot;sector&quot;: &quot;power&quot;,
+  &quot;technology&quot;: &quot;hydrocap&quot;,
+  &quot;projected_share&quot;: 0.0939919752723644,
+  &quot;target_share&quot;: 0.122139157728413,
+  &quot;aligned&quot;: false
+ },
+ {
+  &quot;sector&quot;: &quot;power&quot;,
+  &quot;technology&quot;: &quot;renewablescap&quot;,
+  &quot;projected_share&quot;: 0.462858460024463,
+  &quot;target_share&quot;: 0.457008768475552,
+  &quot;aligned&quot;: true
+ }
+]</pre></td></tr><tr><td>aligned_sectors</td><td>[]</td></tr><tr><td>misaligned_sectors</td><td><pre>[
+ &quot;automotive&quot;,
+ &quot;power&quot;
+]</pre></td></tr></tbody></table><p>Raw result: <code>raw_result.json</code>, sha256 17c1ab1f38ba0acd4a2355edb3b8aadc442e88a3508974cb4f0a674450e5037b</p><h3>Inputs used</h3><table><thead><tr><th>Role</th><th>Path</th><th>sha256</th><th>Licence</th></tr></thead><tbody><tr><td>inputs</td><td>runs/run_8a72ca5f447731c469e6e470e9649298/input.json</td><td>41273dbf5cc15204dfc2a6c7e71bdbea36679c285e7bb66380760e88aa3bffef</td><td></td></tr><tr><td>loanbook</td><td>inputs/1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1/loanbook.csv</td><td>1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1</td><td></td></tr><tr><td>asset_level_production</td><td>inputs/5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe/assets.csv</td><td>5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe</td><td></td></tr><tr><td>scenario</td><td>inputs/b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4/scenario.csv</td><td>b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4</td><td></td></tr><tr><td>region_isos</td><td>inputs/513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437/region_isos.csv</td><td>513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437</td><td></td></tr></tbody></table><h3>Assumptions</h3><ul><li>Loans matched to companies by name with a match score of 1 only (r2dii.match)</li><li>Production weighted by each matched loan&#x27;s outstanding amount (r2dii.analysis default)</li></ul><h3>Warnings</h3><p>None.</p><h3>Methodology</h3><ul><li>PACTA for Banks (https://rmi-pacta.github.io/r2dii.analysis/)</li></ul><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. Covers only the PACTA sectors (power, automotive, oil and gas, coal, steel, cement, aviation); other loans are left out. Alignment depends on the loan-to-company match; only exact name matches count, and unmatched loans are reported, not estimated. The scenario, asset-level production and region files are the user&#x27;s; gta ships only synthetic CC0 examples, and licensed scenarios such as IEA or NGFS must be supplied by the user (DEC-021).</p></section><section><h2>Run <code>run_c4dc0ee743ff130250413ebd5e7bfdd3</code></h2><table><tbody><tr><td>Status</td><td>succeeded</td></tr><tr><td>Run type</td><td>transition_stress</td></tr><tr><td>Adapter</td><td>trisk 0.1.0 (built-in)</td></tr><tr><td>Adapter content hash</td><td>e4775fe9a16023665c042df416018fe02abe4866929f94962209f81339162a42</td></tr><tr><td>Engine</td><td>trisk.model (TRISK) 2.7.0</td></tr><tr><td>Started</td><td>2026-12-22T03:35:33.480Z</td></tr><tr><td>Ended</td><td>2026-12-22T03:35:34.958Z</td></tr><tr><td>Derived from</td><td>run_8a72ca5f447731c469e6e470e9649298</td></tr></tbody></table><h3>Result</h3><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>baseline_scenario</td><td>synthetic_baseline</td></tr><tr><td>target_scenario</td><td>synthetic_transition</td></tr><tr><td>carbon_price_model</td><td>synthetic_carbon_tax</td></tr><tr><td>shock_year</td><td>2030</td></tr><tr><td>term</td><td>1</td></tr><tr><td>lgd</td><td>0.45</td></tr><tr><td>currency</td><td>USD</td></tr><tr><td>total_exposure</td><td>49820000</td></tr><tr><td>covered_exposure</td><td>49820000</td></tr><tr><td>portfolio</td><td><pre>{
+ &quot;expected_loss_baseline&quot;: 67851.7705227174,
+ &quot;expected_loss_shock&quot;: 603099.6672111,
+ &quot;expected_loss_change&quot;: 535247.896688382,
+ &quot;pd_baseline&quot;: 0.00302652975256333,
+ &quot;pd_shock&quot;: 0.0269012742410946,
+ &quot;pd_change&quot;: 0.0238747444885313
+}</pre></td></tr><tr><td>sectors</td><td><pre>[
+ {
+  &quot;sector&quot;: &quot;automotive&quot;,
+  &quot;expected_loss_baseline&quot;: 18008.2054997766,
+  &quot;expected_loss_shock&quot;: 13327.3664211675,
+  &quot;expected_loss_change&quot;: -4680.83907860911,
+  &quot;pd_baseline&quot;: 0.00251370819371533,
+  &quot;pd_shock&quot;: 0.00186032473773974,
+  &quot;pd_change&quot;: -0.000653383455975588,
+  &quot;exposure&quot;: 15920000
+ },
+ {
+  &quot;sector&quot;: &quot;power&quot;,
+  &quot;expected_loss_baseline&quot;: 49843.5650229407,
+  &quot;expected_loss_shock&quot;: 589772.300789932,
+  &quot;expected_loss_change&quot;: 539928.735766992,
+  &quot;pd_baseline&quot;: 0.00326735922798694,
+  &quot;pd_shock&quot;: 0.038660917783673,
+  &quot;pd_change&quot;: 0.0353935585556861,
+  &quot;exposure&quot;: 33900000
+ }
+]</pre></td></tr></tbody></table><p>Raw result: <code>raw_result.json</code>, sha256 3a20a33dd1278cc45b8a4b5f278e3e92da6399ced9df0684c8b8f54003039559</p><h3>Inputs used</h3><table><thead><tr><th>Role</th><th>Path</th><th>sha256</th><th>Licence</th></tr></thead><tbody><tr><td>inputs</td><td>runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/input.json</td><td>7f9e236f4cec1c4253a1558fb8aabddf7c27e5a33edda791c58470e40f27a954</td><td></td></tr><tr><td>pacta_result</td><td>runs/run_8a72ca5f447731c469e6e470e9649298/raw_result.json</td><td>17c1ab1f38ba0acd4a2355edb3b8aadc442e88a3508974cb4f0a674450e5037b</td><td></td></tr><tr><td>assets</td><td>inputs/d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f/trisk_assets.csv</td><td>d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f</td><td></td></tr><tr><td>scenarios</td><td>inputs/9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb/trisk_scenarios.csv</td><td>9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb</td><td></td></tr><tr><td>financial_features</td><td>inputs/6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e/financial_features.csv</td><td>6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e</td><td></td></tr><tr><td>carbon_price</td><td>inputs/1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb/carbon_price.csv</td><td>1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb</td><td></td></tr></tbody></table><h3>Assumptions</h3><ul><li>Probability of default from TRISK&#x27;s Merton model under a late, sudden shift from the baseline to the target scenario in the shock year</li><li>TRISK&#x27;s other parameters at their trisk.model defaults (risk-free rate 4.5 %, discount rate 9 %, terminal growth 3 %, carbon tax pass-through 60 % power and 90 % other sectors)</li><li>Loans weighted by outstanding amount; expected loss = exposure x LGD x PD with one LGD for every loan</li></ul><h3>Warnings</h3><p>None.</p><h3>Methodology</h3><ul><li>TRISK transition risk stress test (https://github.com/Theia-Finance-Labs/trisk.model)</li></ul><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. Models transition risk only; physical climate risk is out of scope. Covers only the loans a PACTA run matched to a company; loans whose company TRISK cannot price (no asset, scenario or financial data, or a Merton-incompatible balance sheet) are left out and reported. Results depend heavily on the shock year and the scenario pair; TRISK&#x27;s own scenario file is not redistributed, so the user supplies scenarios, financial features and carbon prices. Probability-of-default shifts come from a Merton-style model on company financials, not from the bank&#x27;s internal rating models; expected loss uses one loss-given-default for every loan.</p></section></main><footer><small>Built offline by gta-2050 0.1.0a1 from the Evidence records named above.</small></footer></body></html>

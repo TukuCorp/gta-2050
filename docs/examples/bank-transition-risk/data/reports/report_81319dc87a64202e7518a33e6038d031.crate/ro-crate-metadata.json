@@ -1,0 +1,306 @@
+{
+ "@context": [
+  "https://w3id.org/ro/crate/1.3/context",
+  "https://w3id.org/ro/terms/workflow-run/context"
+ ],
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   },
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.3"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Bank transition risk: align with PACTA, stress with TRISK",
+   "description": "How gta-2050 0.1.0a1 made report_81319dc87a64202e7518a33e6038d031.html: each run in its lineage, its engine, and the files it used and made. A file's localPath is its path from the gta data root; the files are not copied into this crate.",
+   "datePublished": "2026-12-22T03:35:35.515Z",
+   "license": "gta grants no licence for these results; an input's licence, if known, is on its file.",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/wfrun/process/0.6"
+   },
+   "mainEntity": {
+    "@id": "#reports/report_81319dc87a64202e7518a33e6038d031.html"
+   },
+   "mentions": [
+    {
+     "@id": "#run_8a72ca5f447731c469e6e470e9649298"
+    },
+    {
+     "@id": "#run_c4dc0ee743ff130250413ebd5e7bfdd3"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "#reports/report_81319dc87a64202e7518a33e6038d031.html"
+    },
+    {
+     "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/input.json"
+    },
+    {
+     "@id": "#inputs/1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1/loanbook.csv"
+    },
+    {
+     "@id": "#inputs/5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe/assets.csv"
+    },
+    {
+     "@id": "#inputs/b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4/scenario.csv"
+    },
+    {
+     "@id": "#inputs/513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437/region_isos.csv"
+    },
+    {
+     "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/evidence.json"
+    },
+    {
+     "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/input.json"
+    },
+    {
+     "@id": "#inputs/d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f/trisk_assets.csv"
+    },
+    {
+     "@id": "#inputs/9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb/trisk_scenarios.csv"
+    },
+    {
+     "@id": "#inputs/6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e/financial_features.csv"
+    },
+    {
+     "@id": "#inputs/1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb/carbon_price.csv"
+    },
+    {
+     "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/evidence.json"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.6",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.6"
+  },
+  {
+   "@id": "#reports/report_81319dc87a64202e7518a33e6038d031.html",
+   "@type": "File",
+   "name": "report_81319dc87a64202e7518a33e6038d031.html",
+   "sha256": "6ab72478fb809dd708120721852f20c82c594a1fce1afb1fedc073b1556619c7",
+   "encodingFormat": "text/html",
+   "localPath": "reports/report_81319dc87a64202e7518a33e6038d031.html"
+  },
+  {
+   "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "41273dbf5cc15204dfc2a6c7e71bdbea36679c285e7bb66380760e88aa3bffef",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_8a72ca5f447731c469e6e470e9649298/input.json"
+  },
+  {
+   "@id": "#inputs/1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1/loanbook.csv",
+   "@type": "File",
+   "name": "loanbook.csv",
+   "sha256": "1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1/loanbook.csv"
+  },
+  {
+   "@id": "#inputs/5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe/assets.csv",
+   "@type": "File",
+   "name": "assets.csv",
+   "sha256": "5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe/assets.csv"
+  },
+  {
+   "@id": "#inputs/b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4/scenario.csv",
+   "@type": "File",
+   "name": "scenario.csv",
+   "sha256": "b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4/scenario.csv"
+  },
+  {
+   "@id": "#inputs/513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437/region_isos.csv",
+   "@type": "File",
+   "name": "region_isos.csv",
+   "sha256": "513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437/region_isos.csv"
+  },
+  {
+   "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "17c1ab1f38ba0acd4a2355edb3b8aadc442e88a3508974cb4f0a674450e5037b",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_8a72ca5f447731c469e6e470e9649298/raw_result.json"
+  },
+  {
+   "@id": "#engine-r2dii.analysis%20%28PACTA%20for%20Banks%29%200.5.3",
+   "@type": "SoftwareApplication",
+   "name": "r2dii.analysis (PACTA for Banks)",
+   "softwareVersion": "0.5.3"
+  },
+  {
+   "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "e0fa8cba2176a4a867bf8ce85e542162c1dbe89eb526a82f5247e2a9cc44131f",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_8a72ca5f447731c469e6e470e9649298/evidence.json"
+  },
+  {
+   "@id": "#run_8a72ca5f447731c469e6e470e9649298",
+   "@type": "CreateAction",
+   "name": "pacta loanbook_alignment (run_8a72ca5f447731c469e6e470e9649298)",
+   "description": "Run by the pacta 0.1.0 adapter (built in), content hash c09a7d22a11801a261c5988acb0dc0ce2d4ea1da34d184d6794d26f4c944ae0f. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-r2dii.analysis%20%28PACTA%20for%20Banks%29%200.5.3"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/input.json"
+    },
+    {
+     "@id": "#inputs/1598cd0d41eb2b3d4e2eea8d27c6e95312e1a5f317423036db62416145cbc9c1/loanbook.csv"
+    },
+    {
+     "@id": "#inputs/5a36179bd5ab56a67199117bd8ee704f68db1a655fce7882ebe49df8c857d9fe/assets.csv"
+    },
+    {
+     "@id": "#inputs/b2ef698a096c3cd140e77fff0f67e46f514044841f194423d35074954388ffb4/scenario.csv"
+    },
+    {
+     "@id": "#inputs/513b323c376fd59a689b4e7a18c4e8702e14fffdb4a118c44ab5ffbdd2ee3437/region_isos.csv"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/raw_result.json"
+    }
+   ],
+   "startTime": "2026-12-22T03:35:31.429Z",
+   "endTime": "2026-12-22T03:35:33.013Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/evidence.json"
+   }
+  },
+  {
+   "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "7f9e236f4cec1c4253a1558fb8aabddf7c27e5a33edda791c58470e40f27a954",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/input.json"
+  },
+  {
+   "@id": "#inputs/d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f/trisk_assets.csv",
+   "@type": "File",
+   "name": "trisk_assets.csv",
+   "sha256": "d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f/trisk_assets.csv"
+  },
+  {
+   "@id": "#inputs/9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb/trisk_scenarios.csv",
+   "@type": "File",
+   "name": "trisk_scenarios.csv",
+   "sha256": "9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb/trisk_scenarios.csv"
+  },
+  {
+   "@id": "#inputs/6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e/financial_features.csv",
+   "@type": "File",
+   "name": "financial_features.csv",
+   "sha256": "6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e/financial_features.csv"
+  },
+  {
+   "@id": "#inputs/1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb/carbon_price.csv",
+   "@type": "File",
+   "name": "carbon_price.csv",
+   "sha256": "1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb/carbon_price.csv"
+  },
+  {
+   "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "3a20a33dd1278cc45b8a4b5f278e3e92da6399ced9df0684c8b8f54003039559",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/raw_result.json"
+  },
+  {
+   "@id": "#engine-trisk.model%20%28TRISK%29%202.7.0",
+   "@type": "SoftwareApplication",
+   "name": "trisk.model (TRISK)",
+   "softwareVersion": "2.7.0"
+  },
+  {
+   "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "724301dd4cd4c13788537d6dc1e66ffc2d30e428853a54566680966d927df3db",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/evidence.json"
+  },
+  {
+   "@id": "#run_c4dc0ee743ff130250413ebd5e7bfdd3",
+   "@type": "CreateAction",
+   "name": "trisk transition_stress (run_c4dc0ee743ff130250413ebd5e7bfdd3)",
+   "description": "Run by the trisk 0.1.0 adapter (built in), content hash e4775fe9a16023665c042df416018fe02abe4866929f94962209f81339162a42. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-trisk.model%20%28TRISK%29%202.7.0"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/input.json"
+    },
+    {
+     "@id": "#runs/run_8a72ca5f447731c469e6e470e9649298/raw_result.json"
+    },
+    {
+     "@id": "#inputs/d8af3e8d0e2af35fbe19bb1062e4a77353359b026f1e7fa03398e093d84bba0f/trisk_assets.csv"
+    },
+    {
+     "@id": "#inputs/9d1cb84dd2b7873b4d18aea95227e2a70b1eaf1b80b74d5ccd30a288b1a64dbb/trisk_scenarios.csv"
+    },
+    {
+     "@id": "#inputs/6b913d844501f8a87832da358919407ee607c2bdb0536e87e47e6258f3d59c3e/financial_features.csv"
+    },
+    {
+     "@id": "#inputs/1d37aac439177e16c0cbca716135731f92e3d4576fac29f96a004a92d4a476cb/carbon_price.csv"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/raw_result.json"
+    }
+   ],
+   "startTime": "2026-12-22T03:35:33.480Z",
+   "endTime": "2026-12-22T03:35:34.958Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_c4dc0ee743ff130250413ebd5e7bfdd3/evidence.json"
+   }
+  }
+ ]
+}
