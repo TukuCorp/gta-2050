@@ -112,12 +112,13 @@ def main() -> None:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as scratch:
         data_root = Path(scratch).resolve()
         transcript = asyncio.run(record(args.playbook, args.inputs.resolve(), data_root))
+        shutil.rmtree(args.out / "data", ignore_errors=True)  # an earlier recording
         # Raw results and staged inputs stay out: their hashes are in the Evidence.
         for path in data_root.glob("runs/*/evidence.json"):
             kept = args.out / "data" / path.relative_to(data_root)
             kept.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, kept)
-        shutil.copytree(data_root / "reports", args.out / "data" / "reports", dirs_exist_ok=True)
+        shutil.copytree(data_root / "reports", args.out / "data" / "reports")
     (args.out / "transcript.md").write_text(transcript, encoding="utf-8", newline="\n")
     print(f"recorded in {args.out}")
 
