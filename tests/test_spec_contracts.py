@@ -10,7 +10,7 @@ SPEC = Path(__file__).resolve().parents[1] / "spec"
 EXAMPLES = SPEC / "examples"
 ADAPTERS = SPEC.parent / "adapters"
 REAL_MANIFESTS = sorted(ADAPTERS.glob("*/adapter.yaml"))
-SCHEMAS = ("adapter", "run-output", "evidence")
+SCHEMAS = ("adapter", "run-output", "evidence", "view")
 EXAMPLE_SCHEMAS = {
     "reopt-api.run-output.json": "run-output",
     "reopt-api.evidence.json": "evidence",

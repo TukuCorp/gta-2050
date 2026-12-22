@@ -17,7 +17,7 @@ from typing import Any, cast
 
 from hub import crate, evidence, runs
 from hub.evidence import visible
-from hub.loader import VIEWS, write_whole
+from hub.loader import VIEWS, View, refusal, write_whole
 from hub.runner import RunError, basic_env, launch
 from hub.runs import InputError
 
@@ -67,10 +67,19 @@ def _table(head: Sequence[str], rows: Iterable[Iterable[Any]]) -> str:
     return f"<table>{header}<tbody>{body}</tbody></table>"
 
 
-def _stamp(records: list[dict[str, Any]]) -> str:
+def _stamp(records: list[dict[str, Any]], view: View | None) -> str:
+    if view is None:
+        return _run_stamp(records, "No mods: every")
+    drawn = (view.manifest["name"], view.manifest["version"], view.content_hash)
+    note = "<p>A mod drew the framed view below. It made no numbers and is not reviewed by gta.</p>"
+    head = ("Mod report view", "Version", "Content hash")
+    return _run_stamp(records, "Every") + note + _table(head, [drawn])
+
+
+def _run_stamp(records: list[dict[str, Any]], every: str) -> str:
     mods = [r["activity"] for r in records if r["activity"]["adapter"]["origin"] == "mod"]
     if not mods:
-        return "<p>No mods: every run here used a built-in adapter.</p>"
+        return f"<p>{every} run here used a built-in adapter.</p>"
     rows = [
         (a["adapter"]["name"], a["adapter"]["version"], a["adapter"]["content_hash"], a["run_id"])
         for a in mods
@@ -81,12 +90,12 @@ def _stamp(records: list[dict[str, Any]]) -> str:
     return note + _table(("Mod adapter", "Version", "Content hash", "Run"), rows)
 
 
-def _view(records: list[dict[str, Any]]) -> dict[str, str]:
-    """The built-in view's style and sections, from its own `python -I` (ADR 0029). The hub
-    trusts its HTML as its own; a mod view (#8) must be checked before it is used."""
-    argv = [sys.executable, "-I", "-X", "utf8", str(VIEW)]
+def draw(script: Path, records: list[dict[str, Any]]) -> dict[str, str]:
+    """A view's style and sections, from its own `python -I` (ADR 0029). The hub trusts only the
+    built-in view's HTML as its own; a mod's goes into a frame."""
+    argv = [sys.executable, "-I", "-X", "utf8", str(script)]
     try:
-        done = launch(argv, basic_env(), VIEW.parent, VIEW_TIMEOUT, json.dumps(records))
+        done = launch(argv, basic_env(), script.parent, VIEW_TIMEOUT, json.dumps(records))
         body: Any = json.loads(done.stdout) if done.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
         raise RunError(f"the report view failed: {evidence.without_home(str(exc))}") from exc
@@ -97,8 +106,27 @@ def _view(records: list[dict[str, Any]]) -> dict[str, str]:
     return {key: cast(dict[str, str], body)[key] for key in VIEW_KEYS}
 
 
-def page(records: list[dict[str, Any]], title: str, answer: str) -> str:
-    body = _view(records)
+def _frame(view: View, records: list[dict[str, Any]]) -> str:
+    """A mod view's page in a frame with every permission off: no script, form, link or remote
+    load works, and its style and markup cannot reach the hub's own page (ADR 0031)."""
+    body = draw(view.folder / "view.py", records)
+    inner = (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+        f"<style>{body['style']}</style></head><body>{body['sections']}</body></html>"
+    )
+    return (
+        '<section id="view"><h2>Report view</h2>'
+        f"<p><small>Drawn by the mod {text(view.manifest['name'])}, not by gta. The answer above "
+        "and the runs below are gta's own record.</small></p>"
+        '<iframe sandbox title="Report view drawn by a mod" '
+        'style="box-sizing:border-box;width:100%;height:80vh;border:1px solid #ccc" '
+        f'srcdoc="{text(inner)}"></iframe></section>'
+    )
+
+
+def page(records: list[dict[str, Any]], title: str, answer: str, view: View | None) -> str:
+    body = draw(VIEW, records)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
@@ -109,28 +137,33 @@ def page(records: list[dict[str, Any]], title: str, answer: str) -> str:
         "<p><small>Written by the AI agent that asked for this report. It is not a result of "
         "gta or of any engine; check it against the runs below.</small></p>"
         f"<pre>{text(answer)}</pre></section>"
-        f'<section id="mods"><h2>Mods</h2>{_stamp(records)}</section>'
+        f'<section id="mods"><h2>Mods</h2>{_stamp(records, view)}</section>'
         f'<p class="limits">{text(evidence.LIMITATIONS)}</p>'
-        f"{body['sections']}</main>"
+        f"{_frame(view, records) if view else ''}{body['sections']}</main>"
         f"<footer><small>Built offline by gta-2050 {text(evidence.version())} from the "
         "Evidence records named above.</small></footer></body></html>\n"
     )
 
 
-def render_report(run_ids: Sequence[str], title: str, answer: str, data_root: Path) -> Path:
+def render_report(
+    run_ids: Sequence[str], title: str, answer: str, data_root: Path, view: View | None = None
+) -> Path:
     """Write the report and return its path, which the hub alone chooses (ADR 0015).
 
-    Raises InputError for bad text or a run without a valid record; no file is written then.
+    Raises InputError for bad text, a run without a valid record or a view the hub must not run;
+    no file is written then.
     """
     _check("title", title, TITLE_LIMIT)
     _check("answer", answer, ANSWER_LIMIT)
     if not run_ids:
         raise InputError("a report needs at least one run")
+    if view and (refused := refusal(view, data_root)) is not None:
+        raise InputError(f"the report view {view.manifest['name']}: {refused}")
     records = lineage(run_ids, data_root)
-    content = page(records, title, answer)
+    content = page(records, title, answer, view)
     path = data_root / "reports" / f"report_{secrets.token_hex(16)}.html"
     sha256 = hashlib.sha256(content.encode()).hexdigest()
-    metadata = crate.metadata(records, title, path.name, sha256, data_root)
+    metadata = crate.metadata(records, title, path.name, sha256, data_root, view)
     # The crate first and the page last: a page always has its crate (a failed page write can
     # leave a crate alone, which names a page that does not exist).
     write_whole(crate.folder(path) / crate.METADATA, metadata)

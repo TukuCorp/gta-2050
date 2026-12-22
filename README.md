@@ -70,6 +70,8 @@ gta check ~/gta/mods/my-tool
 
 A mod is a folder with an `adapter.yaml` manifest describing the engine, its inputs, its outputs and the command that runs it. `spec/` holds the JSON schemas for adapters, runs and evidence.
 
+A mod can also be a report view, which adds its own drawing of the runs to a report. Copy `docs/examples/mods/result-cards` to start one.
+
 ## Repository layout
 
 | Path | Contents |

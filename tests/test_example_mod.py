@@ -1,5 +1,5 @@
-"""The example mod in docs/examples/mods/lcoe/ installs, passes `gta check`, runs through the
-MCP tools and is named on its report's mod stamp (#87, ADR 0009, ADR 0017)."""
+"""The example mods in docs/examples/mods/ install, pass `gta check`, work through the MCP tools
+and are named on the report's mod stamp (#87, #8, ADR 0009, ADR 0017, ADR 0031)."""
 
 import asyncio
 import json
@@ -10,11 +10,13 @@ from mcp import Client
 from typer.testing import CliRunner
 
 from hub.cli import app
-from hub.loader import BUILT_IN, SPEC, load_adapter
+from hub.loader import BUILT_IN, SPEC, load_adapter, load_view
 from hub.server import build_server
+from tests.hub.test_report import ANSWER, PYSAM, TITLE, example, seed
 from tests.mcp_calls import call, finished
 
 LCOE = SPEC.parent / "docs" / "examples" / "mods" / "lcoe"
+CARDS = LCOE.with_name("result-cards")
 
 
 def test_the_lcoe_mod_installs_checks_runs_and_is_stamped(tmp_path: Path) -> None:
@@ -55,5 +57,26 @@ def test_the_lcoe_mod_installs_checks_runs_and_is_stamped(tmp_path: Path) -> Non
     async def main() -> None:
         async with Client(build_server(BUILT_IN, data_root, inputs_folder)) as client:
             await body(client)
+
+    asyncio.run(main())
+
+
+def test_the_result_cards_view_installs_checks_and_draws_a_report(tmp_path: Path) -> None:
+    installed = tmp_path / "mods" / "result-cards"
+    shutil.copytree(CARDS, installed, ignore=shutil.ignore_patterns("__pycache__"))
+    for name in ("reopt-api", "pysam"):
+        seed(tmp_path, example(name))
+
+    result = CliRunner().invoke(app, ["check", str(installed), "--data-root", str(tmp_path)])
+
+    assert result.exit_code == 0, result.output
+
+    async def main() -> None:
+        async with Client(build_server(BUILT_IN, tmp_path, tmp_path / "in")) as client:
+            report = {"run_ids": [PYSAM], "title": TITLE, "answer": ANSWER, "view": "result-cards"}
+            page = Path((await call(client, "render_report", report))["path"])
+            html = page.read_text(encoding="utf-8")
+            assert "&lt;article&gt;" in html and "<article>" not in html
+            assert load_view(installed).content_hash in html
 
     asyncio.run(main())

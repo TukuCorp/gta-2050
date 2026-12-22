@@ -1,0 +1,4 @@
+schema_version: "0.1"
+name: result-cards
+version: 0.1.0
+description: Shows each run's headline numbers as cards, with bars for the shares and counts in its result.

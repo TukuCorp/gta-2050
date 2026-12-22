@@ -9,7 +9,15 @@ import typer
 from hub.check import CheckError
 from hub.check import check as run_check
 from hub.doctor import doctor as run_doctor
-from hub.loader import BUILT_IN, LoadError, discover_parts, load_adapter
+from hub.loader import (
+    BUILT_IN,
+    LoadError,
+    discover_parts,
+    discover_views,
+    is_view,
+    load_adapter,
+    load_view,
+)
 
 app = typer.Typer(no_args_is_help=True)
 DATA_ROOT = Path.home() / "gta"
@@ -43,13 +51,14 @@ DataRoot = Annotated[Path | None, typer.Option(help="Where runs live [default: ~
 
 @app.command()
 def check(folder: Path, data_root: DataRoot = None) -> None:
-    """Run the conformance check: load the folder, run each run type's example input from its
-    examples/ folder, and record a pass for its content hash in the data root, which must be
-    the one `gta serve` uses. Mods are trusted code: this runs the folder's own code."""
+    """Run the conformance check: load the folder, run its examples (an adapter's are in its
+    examples/ folder; a report view draws gta's example Evidence), and record a pass for its
+    content hash in the data root, which must be the one `gta serve` uses. Mods are trusted
+    code: this runs the folder's own code."""
     try:
-        adapter = load_adapter(folder)
-        typer.echo(f"{adapter.manifest['name']} {adapter.content_hash}: running examples", err=True)
-        record = run_check(adapter, (data_root or DATA_ROOT).absolute())
+        part = load_view(folder) if is_view(folder) else load_adapter(folder)
+        typer.echo(f"{part.manifest['name']} {part.content_hash}: running examples", err=True)
+        record = run_check(part, (data_root or DATA_ROOT).absolute())
     except (LoadError, CheckError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -64,7 +73,8 @@ def doctor(data_root: DataRoot = None) -> None:
         "Checking; building an adapter environment the first time can take minutes.", err=True
     )
     data_root = (data_root or DATA_ROOT).absolute()
-    report = run_doctor(*discover_parts(data_root), data_root)
+    adapters, stubs = discover_parts(data_root)
+    report = run_doctor(adapters, stubs + discover_views(data_root)[1], data_root)
     for check in report["checks"]:
         label = "ok" if check["ok"] else "warn" if check.get("warning") else "FAIL"
         typer.echo(f"{label:<6}{check['check']}: {check['detail']}")

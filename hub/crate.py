@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from hub import evidence, runs
+from hub.loader import View
 from hub.runs import InputError
 
 RO_CRATE = "https://w3id.org/ro/crate/1.3"
@@ -100,11 +101,21 @@ class _Graph(dict[str, dict[str, Any]]):
 
 
 def metadata(
-    records: list[dict[str, Any]], title: str, report: str, report_sha256: str, data_root: Path
+    records: list[dict[str, Any]],
+    title: str,
+    report: str,
+    report_sha256: str,
+    data_root: Path,
+    view: View | None,
 ) -> str:
     """The crate's `ro-crate-metadata.json` for a report and its lineage's records."""
     graph = _Graph()
     page = graph.file(report_sha256, "text/html", f"reports/{report}")
+    if view:  # it drew part of the page and made no result, so it is no run's action
+        drawn = {"@id": f"#view-{view.content_hash}", "@type": "SoftwareApplication"}
+        drawn |= {"name": view.manifest["name"], "softwareVersion": view.manifest["version"]}
+        about = f"A gta report view (a mod, not reviewed by gta), content hash {view.content_hash}."
+        graph[page["@id"]]["isBasedOn"] = graph.add(drawn | {"description": about})
     actions: list[dict[str, str]] = []
     for record in records:
         run_id = record["evidence_id"]
