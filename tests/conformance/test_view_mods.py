@@ -251,6 +251,14 @@ def test_doctor_reports_only_a_view_that_does_not_load(data_root: Path, checked:
     assert line.startswith("FAIL") and "report-view" in line
 
 
+def test_a_view_cannot_take_the_built_in_views_name(tmp_path: Path) -> None:
+    folder = install(tmp_path)
+    (folder / "view.yaml").write_text(MANIFEST.replace("hostile", "report", 1), encoding="utf-8")
+
+    with pytest.raises(LoadError, match=r"view\.yaml"):
+        load_view(folder)
+
+
 def test_the_view_schema_takes_no_status_or_origin() -> None:
     schema = json.loads((SPEC / "view.schema.json").read_text(encoding="utf-8"))
 

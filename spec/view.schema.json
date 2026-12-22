@@ -16,9 +16,12 @@
       "const": "0.1"
     },
     "name": {
-      "description": "The name render_report takes as `view`.",
+      "description": "The name render_report takes as `view`. `report` is the built-in view.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]{1,40}(?![\\s\\S])"
+      "pattern": "^[a-z][a-z0-9-]{1,40}(?![\\s\\S])",
+      "not": {
+        "const": "report"
+      }
     },
     "version": {
       "description": "The view's own SemVer version.",
