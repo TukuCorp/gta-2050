@@ -203,7 +203,7 @@ def rows(
     for repo, tool in merged.items():
         entry = by_key.get(repo, {})
         seen = found.get(tool.url, Facts())
-        if "licence" in entry:  # read by a person
+        if "licence" in entry:  # the script cannot name it; scores.yaml says why
             seen = Facts(entry["licence"], seen.last_commit, seen.authors)
         adapter, status = parts.get(repo, ("", "listed"))
         table.append(

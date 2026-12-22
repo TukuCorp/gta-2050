@@ -1,6 +1,6 @@
 # The part of the wrappability score a person judges, 0 to 2 each (catalog/README.md says how).
 # First 20 judged in research/2026-11-14_q006-funnel-calibration.md. `was` lists a repository's
-# older links; `licence` is set only where a person read a licence the script could not name.
+# older links; `licence` is set only where the script cannot name it, with the reason beside it.
 - name: PySAM
   url: https://github.com/NatLabRockies/pysam
   category: Renewable Energy / Photovoltaics and Solar Energy
@@ -59,7 +59,7 @@
   runtime_cost: 1
 - name: oemof-solph
   url: https://github.com/oemof/oemof-solph
-  licence: MIT  # LICENSES/ also holds CC0 and CC-BY texts for its docs and data
+  licence: MIT  # Q-006 and its pyproject.toml; LICENSES/ also holds texts for its docs and data
   category: Energy Systems / Energy System Modeling Frameworks
   interface: 2
   synthetic_data: 2

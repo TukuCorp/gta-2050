@@ -705,7 +705,7 @@ Tung, 2026-12-21: the #7 cut only (no report-view mods); the hub draws the locke
 Coop run (`claude` driver and builder, `coop-agy` reviewer). One PR per issue; PRs that touch `hub/` or `spec/` wait for Tung.
 - [x] #13: REopt golden re-recorded on REopt.jl 1.1.0 (PR #14). The whole change in results comes from the API's new default electricity cost escalation, now listed as an assumption
 - [x] M7 (#3, #4): a scripted MCP client runs the bank playbook on every PR; the recorded run is in `docs/examples/bank-transition-risk/` and the flagship is beta (PR #15)
-- [x] M9 seed (#9): `catalog/` with 981 tools, 20 of them scored, from a CC-BY list and each project's own git history (ADR 0030)
+- [x] M9 seed (#9): `catalog/` with 981 tools, 20 of them scored in the Q-006 calibration, from a CC-BY list and each project's own git history (ADR 0030)
 - [ ] M8, view half only (#8): report view mods in a sandboxed frame (ADR 0031), its own PR. Data packs wait for an outside reviewer (V2-3)
 - [ ] Follow-ups on #9: the monthly rebuild job, and the first tool from listed to wrapped
 - [ ] DSS-Python, the grid flagship's engine wrapper, has had no release since 2024-03-29: decide whether ADR 0028's rule for stalled engines applies
