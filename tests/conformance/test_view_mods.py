@@ -4,10 +4,8 @@ The hostile view tries to leave its frame, hide the locked block and load remote
 browser does with the page was checked by hand in Chrome; here the page is parsed.
 """
 
-import asyncio
 import json
 import shutil
-from collections.abc import Awaitable, Callable
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -17,13 +15,14 @@ from mcp import Client
 from typer.testing import CliRunner
 
 from hub.cli import app
-from hub.loader import BUILT_IN, SPEC, LoadError, load_adapter, load_view
+from hub.loader import SPEC, LoadError, load_adapter, load_view
 from hub.report import CSP, render_report
 from hub.runs import InputError
-from hub.server import build_server
 from tests.conformance.conftest import copy_echo
+from tests.conformance.test_check import gta_check
+from tests.conformance.test_mod_threats import drive, part
 from tests.conformance.test_report_threats import DISGUISE, invisible
-from tests.hub.test_report import ANSWER, MOD, PYSAM, TITLE, example, graph, seed
+from tests.hub.test_report import ANSWER, MOD, PYSAM, TITLE, example, graph, seed, stamp
 from tests.mcp_calls import call, error
 
 MANIFEST = """schema_version: "0.1"
@@ -47,11 +46,6 @@ def install(data_root: Path, script: str | None = None) -> Path:
     (folder / "view.yaml").write_text(MANIFEST, encoding="utf-8")
     (folder / "view.py").write_text(script or hostile, encoding="utf-8")
     return folder
-
-
-def gta_check(folder: Path, data_root: Path) -> tuple[int, str]:
-    result = CliRunner().invoke(app, ["check", str(folder), "--data-root", str(data_root)])
-    return result.exit_code, result.output
 
 
 @pytest.fixture
@@ -114,6 +108,15 @@ def test_outside_the_frame_and_the_stamp_the_page_is_the_one_without_a_view(
     assert html == plain.replace(_section(plain, "mods"), "")
 
 
+def test_the_label_vouches_for_the_runs_only(data_root: Path, checked: Path) -> None:
+    """The answer is the agent's own words (ADR 0015), so the label must not call it gta's."""
+    html = render_report([PYSAM], TITLE, ANSWER, data_root, load_view(checked)).read_text("utf-8")
+
+    label = _section(html, "view").split("<iframe", 1)[0]
+    assert "The runs below are gta's own record" in label
+    assert "answer" not in label
+
+
 def test_a_views_hidden_characters_are_stripped(data_root: Path, checked: Path) -> None:
     html = render_report([PYSAM], TITLE, ANSWER, data_root, load_view(checked)).read_text("utf-8")
 
@@ -131,10 +134,10 @@ def test_the_view_is_stamped_apart_from_the_mods_that_made_numbers(
 
     path = render_report([run_id], TITLE, ANSWER, data_root, view)
 
-    stamp = _section(path.read_text(encoding="utf-8"), "mods")
-    assert numbers in stamp and "No mods" not in stamp
+    shown_stamp = stamp(path.read_text(encoding="utf-8"))
+    assert numbers in shown_stamp and "No mods" not in shown_stamp
     for shown in ("hostile", "1.2.3", view.content_hash):
-        assert shown in stamp
+        assert shown in shown_stamp
     found = graph(path)
     page = found[f"#reports/{path.name}"]
     software = found[page["isBasedOn"]["@id"]]
@@ -178,6 +181,7 @@ def test_an_unchecked_changed_or_unpassed_view_is_refused(data_root: Path) -> No
     [
         ("import sys; sys.exit('the view broke')", "the view broke"),
         ('print(\'{"style": ""}\')', "the report view failed"),
+        ('print(\'{"style": "", "sections": "\\\\ud800"}\')', "surrogates not allowed"),
     ],
 )
 def test_a_view_that_fails_on_the_example_evidence_gets_no_pass(
@@ -208,41 +212,32 @@ def test_a_view_folder_without_view_py_does_not_load(tmp_path: Path) -> None:
         load_view(folder)
 
 
-def drive(data_root: Path, body: Callable[[Client], Awaitable[None]]) -> None:
-    async def main() -> None:
-        async with Client(build_server(BUILT_IN, data_root, data_root / "in")) as client:
-            await body(client)
-
-    asyncio.run(main())
-
-
-async def view_part(client: Client) -> dict[str, Any]:
-    parts = (await call(client, "list_parts", {}))["parts"]
-    return next(p for p in parts if p["name"] == "hostile")
-
-
 REPORT: dict[str, Any] = {"run_ids": [PYSAM], "title": TITLE, "answer": ANSWER, "view": "hostile"}
 
 
-def test_an_agent_can_name_only_a_checked_view(data_root: Path) -> None:
+def test_an_agent_can_name_only_a_checked_view(data_root: Path, inputs_folder: Path) -> None:
     folder = install(data_root)
 
     async def unchecked(client: Client) -> None:
-        part = await view_part(client)
-        assert (part["kind"], part["origin"], part["status"]) == ("report-view", "mod", "stub")
-        assert "gta check" in part["reason"]
+        found = await part(client, "hostile")
+        assert (found["kind"], found["origin"], found["status"]) == ("report-view", "mod", "stub")
+        assert "gta check" in found["reason"]
         assert "no report view hostile" in await error(client, "render_report", REPORT)
 
-    drive(data_root, unchecked)
+    drive(data_root, inputs_folder, unchecked)
     assert gta_check(folder, data_root)[0] == 0
 
     async def checked(client: Client) -> None:
-        part = await view_part(client)
-        assert (part["kind"], part["origin"], part["status"]) == ("report-view", "mod", "wrapped")
+        found = await part(client, "hostile")
+        assert (found["kind"], found["origin"], found["status"]) == (
+            "report-view",
+            "mod",
+            "wrapped",
+        )
         page = Path((await call(client, "render_report", REPORT))["path"])
         assert "<iframe sandbox" in page.read_text(encoding="utf-8")
 
-    drive(data_root, checked)
+    drive(data_root, inputs_folder, checked)
 
 
 def test_doctor_reports_only_a_view_that_does_not_load(data_root: Path, checked: Path) -> None:

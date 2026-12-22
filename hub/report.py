@@ -68,26 +68,26 @@ def _table(head: Sequence[str], rows: Iterable[Iterable[Any]]) -> str:
 
 
 def _stamp(records: list[dict[str, Any]], view: View | None) -> str:
-    if view is None:
-        return _run_stamp(records, "No mods: every")
-    drawn = (view.manifest["name"], view.manifest["version"], view.content_hash)
-    note = "<p>A mod drew the framed view below. It made no numbers and is not reviewed by gta.</p>"
-    head = ("Mod report view", "Version", "Content hash")
-    return _run_stamp(records, "Every") + note + _table(head, [drawn])
-
-
-def _run_stamp(records: list[dict[str, Any]], every: str) -> str:
-    mods = [r["activity"] for r in records if r["activity"]["adapter"]["origin"] == "mod"]
-    if not mods:
-        return f"<p>{every} run here used a built-in adapter.</p>"
+    stamp = f"<p>{'Every' if view else 'No mods: every'} run here used a built-in adapter.</p>"
     rows = [
         (a["adapter"]["name"], a["adapter"]["version"], a["adapter"]["content_hash"], a["run_id"])
-        for a in mods
+        for a in (r["activity"] for r in records)
+        if a["adapter"]["origin"] == "mod"
     ]
-    note = (
-        "<p><strong>Mods produced some of these numbers.</strong> A mod is not reviewed by gta.</p>"
-    )
-    return note + _table(("Mod adapter", "Version", "Content hash", "Run"), rows)
+    if rows:
+        stamp = (
+            "<p><strong>Mods produced some of these numbers.</strong> "
+            "A mod is not reviewed by gta.</p>"
+        ) + _table(("Mod adapter", "Version", "Content hash", "Run"), rows)
+    if view:
+        stamp += (
+            "<p>A mod drew the framed view below. It made no numbers and is not reviewed by "
+            "gta.</p>"
+        ) + _table(
+            ("Mod report view", "Version", "Content hash"),
+            [(view.manifest["name"], view.manifest["version"], view.content_hash)],
+        )
+    return stamp
 
 
 def draw(script: Path, records: list[dict[str, Any]]) -> dict[str, str]:
@@ -97,6 +97,7 @@ def draw(script: Path, records: list[dict[str, Any]]) -> dict[str, str]:
     try:
         done = launch(argv, basic_env(), script.parent, VIEW_TIMEOUT, json.dumps(records))
         body: Any = json.loads(done.stdout) if done.returncode == 0 else None
+        json.dumps(body, ensure_ascii=False).encode()  # a lone surrogate could not be written
     except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
         raise RunError(f"the report view failed: {evidence.without_home(str(exc))}") from exc
     if not isinstance(body, dict) or not all(
@@ -117,8 +118,8 @@ def _frame(view: View, records: list[dict[str, Any]]) -> str:
     )
     return (
         '<section id="view"><h2>Report view</h2>'
-        f"<p><small>Drawn by the mod {text(view.manifest['name'])}, not by gta. The answer above "
-        "and the runs below are gta's own record.</small></p>"
+        f"<p><small>Drawn by the mod {text(view.manifest['name'])}, not by gta. The runs below are "
+        "gta's own record.</small></p>"
         '<iframe sandbox title="Report view drawn by a mod" '
         'style="box-sizing:border-box;width:100%;height:80vh;border:1px solid #ccc" '
         f'srcdoc="{text(inner)}"></iframe></section>'

@@ -215,7 +215,7 @@ def load_view(folder: Path) -> View:
 
 
 def is_view(folder: Path) -> bool:
-    return (folder / "view.yaml").is_file()
+    return os.path.isfile(folder / "view.yaml")  # false, not an error, if it cannot be searched
 
 
 def _origin(folder: Path) -> str:
@@ -273,7 +273,7 @@ def discover_parts(
 
 def discover_views(data_root: Path) -> tuple[dict[str, View], list[dict[str, str]]]:
     """The report view mods in `<data root>/mods/` (ADR 0031)."""
-    return _discover((data_root / "mods",), data_root, load_view, views=True)
+    return _discover((data_root / "mods",), data_root, load_view, "report-view")
 
 
 def discover(
@@ -282,7 +282,7 @@ def discover(
     """Every adapter folder under each of `folders` that exists, in order: the ones that load,
     and stubs saying why not. The first folder found keeps a name. With `checks`, a mod needs
     a pass recorded there for its current content hash, so an unchecked one takes no name."""
-    return _discover(folders, checks, load_adapter, views=False)
+    return _discover(folders, checks, load_adapter, "adapter")
 
 
 def _stub(folder: Path, kind: str, reason: str) -> dict[str, str]:
@@ -290,18 +290,18 @@ def _stub(folder: Path, kind: str, reason: str) -> dict[str, str]:
 
 
 def _discover(
-    folders: tuple[Path, ...], checks: Path | None, load: Callable[[Path], PartT], views: bool
+    folders: tuple[Path, ...], checks: Path | None, load: Callable[[Path], PartT], kind: str
 ) -> tuple[dict[str, PartT], list[dict[str, str]]]:
     parts: dict[str, PartT] = {}
-    kind = "report-view" if views else "adapter"
     stubs: list[dict[str, str]] = []
     subs: list[Path] = []
     for folder in (f for f in folders if f.is_dir()):
         try:
             subs += sorted(p for p in folder.iterdir() if p.name not in SKIPPED)
         except OSError as exc:
-            stubs.append(_stub(folder, kind, str(exc)))
-    for sub in (p for p in subs if p.is_dir() and is_view(p) == views):
+            if kind == "adapter":  # both kinds list mods/, so one of them reports it
+                stubs.append(_stub(folder, kind, str(exc)))
+    for sub in (p for p in subs if p.is_dir() and is_view(p) == (kind == "report-view")):
         try:
             part = load(sub)
         except LoadError as exc:

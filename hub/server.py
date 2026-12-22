@@ -14,7 +14,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from hub import crate, evidence
 from hub.doctor import doctor as run_doctor
-from hub.loader import PLAYBOOKS, Adapter, View, discover_parts, discover_views
+from hub.loader import PLAYBOOKS, Adapter, Part, View, discover_parts, discover_views
 from hub.report import render_report as build_report
 from hub.runner import RunError, Runner, run_type_spec
 from hub.runs import InputError
@@ -49,6 +49,11 @@ class Hub:
         return self.views[name]
 
 
+def _wrapped(kind: str, part: Part) -> dict[str, Any]:
+    about = {key: part.manifest[key] for key in ("name", "description")}
+    return about | {"kind": kind, "origin": part.origin, "status": "wrapped"}
+
+
 def _playbook(text: str) -> Callable[[], str]:
     def prompt() -> str:
         return text
@@ -71,27 +76,12 @@ def build_server(adapters_folder: Path, data_root: Path, inputs_folder: Path) ->
     def list_parts() -> dict[str, Any]:
         """Every part found: its name, kind, built-in or mod, wrap status and run types.
         Stubs are parts that did not load, with the reason."""
-        parts: list[dict[str, Any]] = [
-            {
-                "name": name,
-                "kind": "adapter",
-                "origin": adapter.origin,
-                "status": "wrapped",
-                "description": adapter.manifest["description"],
-                "run_types": [rt["name"] for rt in adapter.manifest["run_types"]],
-            }
-            for name, adapter in hub.adapters.items()
+        parts = [
+            _wrapped("adapter", adapter)
+            | {"run_types": [rt["name"] for rt in adapter.manifest["run_types"]]}
+            for adapter in hub.adapters.values()
         ]
-        parts += [
-            {
-                "name": name,
-                "kind": "report-view",
-                "origin": view.origin,
-                "status": "wrapped",
-                "description": view.manifest["description"],
-            }
-            for name, view in hub.views.items()
-        ]
+        parts += [_wrapped("report-view", view) for view in hub.views.values()]
         parts += [stub | {"status": "stub"} for stub in hub.stubs]
         return {"parts": parts}
 
