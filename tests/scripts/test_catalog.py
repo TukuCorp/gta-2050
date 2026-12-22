@@ -127,16 +127,16 @@ def test_the_score_is_the_rubric_total_or_unknown(found: Facts, total: int | Non
     assert score({}, found, TODAY) is None
 
 
-def test_a_renamed_repository_and_a_seed_each_get_one_row() -> None:
-    tools = [Tool("Old", "https://github.com/a/OLD", "Energy Systems")]
+def test_a_scored_tool_gets_one_row_whether_or_not_the_list_has_it() -> None:
+    tools = [Tool("Listed", "https://github.com/a/LISTED", "Energy Systems")]
     judged = [
-        {"name": "New", "url": "https://github.com/b/new", "was": ["https://github.com/a/old"]},
+        {"name": "Listed", "url": "https://github.com/a/listed"},
         {"name": "Seed", "url": "https://github.com/c/seed"},
     ]
     table = rows(tools, [e | {"category": "Emissions"} | FULL for e in judged], {}, TODAY)
 
     assert sorted(row["url"] for row in table) == [
-        "https://github.com/b/new",
+        "https://github.com/a/listed",
         "https://github.com/c/seed",
     ]
     assert {row["status"] for row in table} == {"listed"}

@@ -1,6 +1,6 @@
 # The part of the wrappability score a person judges, 0 to 2 each (catalog/README.md says how).
-# First 20 judged in research/2026-11-14_q006-funnel-calibration.md. `was` lists a repository's
-# older links; `licence` is set only where the script cannot name it, with the reason beside it.
+# First 20 judged in research/2026-11-14_q006-funnel-calibration.md. `licence` is
+# set only where the script cannot name it, with the reason beside it.
 - name: PySAM
   url: https://github.com/NatLabRockies/pysam
   category: Renewable Energy / Photovoltaics and Solar Energy

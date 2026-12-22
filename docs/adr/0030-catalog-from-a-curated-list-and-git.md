@@ -23,5 +23,5 @@ DEC-016 plans a scored catalog of transition engines. Its first source, the ecos
 
 - A rebuild takes minutes, not an API quota, and its diff shows what changed upstream.
 - Most entries have no score until a person judges them, so the catalog is a list first and a ranking second.
-- A project that moves keeps its row through `was` in `scores.yaml` only if it is scored; for the others the outside list has to follow the move.
+- When a project moves, its row stays on the old link until the outside list, or `scores.yaml` for a scored tool, follows.
 - The monthly job that opens the rebuild as a pull request is still to come (#9). It also has to move the pinned commit.

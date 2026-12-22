@@ -15,7 +15,7 @@ import tempfile
 import urllib.request
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -100,6 +100,10 @@ def key(url: str) -> str:
     return url.lower().rstrip("/").removesuffix(".git")
 
 
+def year_before(day: datetime.date) -> str:
+    return (day - datetime.timedelta(days=365)).isoformat()
+
+
 def listed(text: str) -> list[Tool]:
     """The list's entries in the transition categories."""
     tools: list[Tool] = []
@@ -147,7 +151,7 @@ def _git(*args: str) -> str:
 def facts(url: str, today: datetime.date) -> Facts:
     """Read a repository's last commit, authors in the last 12 months and licence, or nothing if
     it cannot be cloned. The clone holds commits only; git fetches the licence file on demand."""
-    since = (today - datetime.timedelta(days=365)).isoformat()
+    since = year_before(today)
     clone = ("clone", "--quiet", "--bare", "--single-branch", "--no-tags", "--filter=tree:0")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as scratch:
         for number, depth in enumerate((f"--shallow-since={since}", "--depth=1")):
@@ -170,7 +174,7 @@ def score(judged: dict[str, Any], found: Facts, today: datetime.date) -> int | N
     """The DEC-016 total out of 12, or None while any part of it is unknown."""
     if found.authors is None or found.licence == REVIEW or not all(k in judged for k in JUDGED):
         return None
-    recent = found.last_commit >= (today - datetime.timedelta(days=365)).isoformat()
+    recent = found.last_commit >= year_before(today)
     alive = 0 if not recent else 2 if found.authors > 2 else 1
     return alive + (2 if found.licence in PERMISSIVE else 1) + sum(judged[k] for k in JUDGED)
 
@@ -192,19 +196,19 @@ def built_in() -> dict[str, tuple[str, str]]:
 def rows(
     tools: list[Tool], judged: list[dict[str, Any]], found: dict[str, Facts], today: datetime.date
 ) -> list[dict[str, Any]]:
-    """One row per tool. A scored tool the list misses, or names by an old link, is kept once."""
-    by_key = {key(url): entry for entry in judged for url in (entry["url"], *entry.get("was", []))}
+    """One row per tool. A scored tool the list misses gets a row too."""
+    by_key = {key(entry["url"]): entry for entry in judged}
     seeds = [Tool(e["name"], e["url"], e["category"]) for e in judged]
     merged: dict[str, Tool] = {}
     for tool in [*tools, *seeds]:
-        merged.setdefault(key(by_key.get(key(tool.url), {}).get("url", tool.url)), tool)
+        merged.setdefault(key(tool.url), tool)
     parts = built_in()
     table: list[dict[str, Any]] = []
     for repo, tool in merged.items():
         entry = by_key.get(repo, {})
         seen = found.get(tool.url, Facts())
         if "licence" in entry:  # the script cannot name it; scores.yaml says why
-            seen = Facts(entry["licence"], seen.last_commit, seen.authors)
+            seen = replace(seen, licence=entry["licence"])
         adapter, status = parts.get(repo, ("", "listed"))
         table.append(
             {
@@ -227,8 +231,7 @@ def main() -> None:
         tools = listed(response.read().decode("utf-8"))
     judged: list[dict[str, Any]] = yaml.safe_load(SCORES.read_text(encoding="utf-8"))
     today = datetime.datetime.now(datetime.UTC).date()
-    seeds: set[str] = {entry["url"] for entry in judged}
-    urls = sorted({tool.url for tool in tools} | seeds)
+    urls = sorted({tool.url for tool in tools} | {str(entry["url"]) for entry in judged})
     with ThreadPoolExecutor(max_workers=24) as pool:
         found = dict(zip(urls, pool.map(facts, urls, [today] * len(urls)), strict=True))
     table = rows(tools, judged, found, today)
