@@ -32,7 +32,8 @@ class Recorder:
 
     def _shown(self, value: Any, indent: int | None = None) -> str:
         text = json.dumps(value, indent=indent, ensure_ascii=False)
-        return text.replace(json.dumps(str(self.data_root))[1:-1], "<data root>")
+        root = json.dumps(str(self.data_root), ensure_ascii=False)[1:-1]
+        return text.replace(root, "<data root>")
 
     async def ask(self, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
         result = await self.client.call_tool(tool, arguments)
