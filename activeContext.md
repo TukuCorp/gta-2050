@@ -712,7 +712,8 @@ Coop run (`claude` driver and builder, `coop-agy` reviewer). One PR per issue; P
 
 ## 2026-12-23 · Towards v0.3: the start conditions (#9)
 Tung, 2026-12-23: "Work towards v0.3", unattended, no questions. v0.3 (city and corporate GHG) starts on three conditions in `docs/v0.2-plan.html`; this run works on the two an agent can move.
-- [x] Monthly catalog job: PR #18 (ADR 0032), open. Merge before 2027-01-02 so the first cycle counts, then start it once by hand
+- [x] Monthly catalog job: PR #18 (ADR 0032)
+- [ ] Start the monthly workflow once by hand after #18 merges, to see it run on GitHub before the first cycle on 2027-01-02
 - [x] Eight GHG engines scored; note in `research/2026-12-23_v03-ghg-engines.md`
 - [ ] Two monthly cycles merged (due 2027-01-02 and 2027-02-02)
 - [ ] V3-1 (Tung): does a planned corporate GHG flagship count for fit? `pymrio` scores 9 today and 11 if it does

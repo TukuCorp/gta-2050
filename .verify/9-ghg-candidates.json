@@ -1,0 +1,16 @@
+{
+  "task": "GHG engine scores for v0.3 (#9)",
+  "claims": [
+    {
+      "id": "catalog-from-scores",
+      "claim": "catalog.csv is what the script writes from scores.yaml, and the eight GHG scores match the note",
+      "run": ".venv/Scripts/python -X utf8 .verify/checks/check_ghg_scores.py",
+      "expect_output": "ghg_scores=8"
+    },
+    {
+      "id": "suite",
+      "claim": "the full test suite passes (four parts, run side by side)",
+      "run": "py=.venv/Scripts/python; pids=; for part in 'tests/conformance/test_prelaunch_hardening.py tests/conformance/test_view_mods.py tests/conformance/test_check.py' 'tests/conformance --ignore=tests/conformance/test_prelaunch_hardening.py --ignore=tests/conformance/test_view_mods.py --ignore=tests/conformance/test_check.py' 'tests/hub tests/scripts' 'tests --ignore=tests/conformance --ignore=tests/hub --ignore=tests/scripts'; do $py -m pytest $part -q & pids=\"$pids $!\"; done; bad=0; for p in $pids; do wait $p || bad=1; done; exit $bad"
+    }
+  ]
+}
