@@ -17,7 +17,7 @@ One gta file is not MIT: `adapters/trisk/run.R` is GPL-3.0-only (its SPDX header
 | PySAM / SSC | 8.0.0 | BSD-3-Clause | https://github.com/NatLabRockies/pysam | Bundles LGPL NLopt and lp_solve |
 | OpenDSS / DSS-Python | 0.15.7 | BSD-3-Clause | https://github.com/dss-extensions/DSS-Python | Adapter-only dependency (`adapters/opendss-hca`, ADR 0025); bundles LGPL KLUSolve |
 | REopt.jl | contingency | Apache-2.0 | https://github.com/NatLabRockies/REopt.jl | Contingency only; the hosted API is the default |
-| OpenSustain.tech list | `9e5e3e5` | CC-BY-4.0 | https://github.com/protontypes/open-sustainable-technology | Names, links and categories in `catalog/catalog.csv`, adapted (ADR 0030) |
+| OpenSustain.tech list | commit in `catalog/list-commit.txt` | CC-BY-4.0 | https://github.com/protontypes/open-sustainable-technology | Names, links and categories in `catalog/catalog.csv`, adapted (ADR 0030) |
 
 REopt® is a registered mark. gta is not endorsed by NLR, formerly NREL. PACTA and TRISK are projects of their respective stewards (RMI, Theia Finance Labs); gta is independent and not endorsed by them.
 

@@ -1,18 +1,19 @@
 """Rebuild catalog/catalog.csv: every listed tool, its health, licence, status and score (ADR 0030).
 
-Usage: python -X utf8 scripts/catalog.py
-Names, links and categories come from the curated OpenSustain.tech list (CC-BY-4.0) at LIST_COMMIT.
+Usage: python -X utf8 scripts/catalog.py [--latest]
+Names, links and categories come from the curated OpenSustain.tech list (CC-BY-4.0), at the commit
+in catalog/list-commit.txt. --latest moves to the list's newest commit (the monthly job, ADR 0032).
 Health and licence come from each project's own git repository. catalog/scores.yaml holds what a
-person judged. A run takes a few minutes and needs only git and the network.
+person judged. A run takes about ten minutes and needs only git and the network.
 """
 
+import argparse
 import csv
 import datetime
 import os
 import re
 import subprocess
 import tempfile
-import urllib.request
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
@@ -24,11 +25,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog" / "catalog.csv"
 SCORES = ROOT / "catalog" / "scores.yaml"
-LIST_COMMIT = "9e5e3e5027c99127610d2ce251b1a96c3b3c1d12"
-LIST_URL = (
-    "https://raw.githubusercontent.com/protontypes/open-sustainable-technology/"
-    f"{LIST_COMMIT}/README.md"
-)
+LIST_REPO = "https://github.com/protontypes/open-sustainable-technology"
+LIST_COMMIT = ROOT / "catalog" / "list-commit.txt"
 # DEC-016's transition categories: whole headings, then single sub-headings of the others.
 CATEGORIES = {
     "Energy Systems",
@@ -74,6 +72,8 @@ PERMISSIVE = {
     "CC0-1.0",
     "MPL-2.0",
 }
+CANDIDATE = 10  # Q-006: a score that makes a tool a candidate for wrapping
+MAX_LOSS = 0.1  # a rebuild that loses more than this has lost its sources, not found news
 GIT_TIMEOUT = 180
 # Never prompt for a login: a private or deleted repository must fail, not wait.
 GIT_ENV = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
@@ -146,6 +146,15 @@ def _git(*args: str) -> str:
         check=True,
     )
     return done.stdout
+
+
+def read_list(commit: str) -> tuple[str, str]:
+    """The curated list at a commit (or HEAD), and that commit's full id."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as repo:
+        _git("init", "--quiet", "--bare", repo)
+        _git("-C", repo, "fetch", "--quiet", "--depth=1", "--", LIST_REPO, commit)
+        text = _git("-C", repo, "show", "FETCH_HEAD:README.md")
+        return text, _git("-C", repo, "rev-parse", "FETCH_HEAD").strip()
 
 
 def facts(url: str, today: datetime.date) -> Facts:
@@ -229,9 +238,12 @@ def rows(
     return sorted(table, key=lambda row: (-(row["score"] or 0), row["category"], row["name"]))
 
 
-def main() -> None:
-    with urllib.request.urlopen(LIST_URL, timeout=60) as response:
-        tools = listed(response.read().decode("utf-8"))
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--latest", action="store_true", help="move to the list's newest commit")
+    latest = parser.parse_args(argv).latest
+    text, commit = read_list("HEAD" if latest else LIST_COMMIT.read_text("utf-8").strip())
+    tools = listed(text)
     judged: list[dict[str, Any]] = yaml.safe_load(SCORES.read_text(encoding="utf-8"))
     today = datetime.datetime.now(datetime.UTC).date()
     urls = {key(url): url for url in [*(e["url"] for e in judged), *(t.url for t in tools)]}
@@ -239,12 +251,21 @@ def main() -> None:
         read = pool.map(facts, urls.values(), [today] * len(urls))
         found = dict(zip(urls, read, strict=True))
     table = rows(tools, judged, found, today)
+    unread = sum(facts.authors is None for facts in found.values())
+    with CATALOG.open(encoding="utf-8", newline="") as f:
+        before = sum(1 for _ in csv.DictReader(f))
+    if unread > MAX_LOSS * len(found) or len(table) < (1 - MAX_LOSS) * before:
+        raise SystemExit(f"not written: {len(table)} tools (was {before}), {unread} not readable")
     with CATALOG.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, table[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(table)
-    unread = sum(facts.authors is None for facts in found.values())
+    LIST_COMMIT.write_text(commit + "\n", encoding="utf-8", newline="\n")
     print(f"{len(table)} tools; {unread} repositories could not be read")
+    print(f"Not wrapped yet, score {CANDIDATE} or more:")
+    for row in table:
+        if row["status"] == "listed" and (row["score"] or 0) >= CANDIDATE:
+            print(f"  {row['score']} {row['name']}")
 
 
 if __name__ == "__main__":
