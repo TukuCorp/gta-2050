@@ -1,0 +1,35 @@
+{
+  "task": "monthly catalog job (#9)",
+  "claims": [
+    {
+      "id": "latest-moves-pin",
+      "claim": "a rebuild reads the pinned list, and --latest moves the pin",
+      "run": ".venv/Scripts/python -m pytest tests/scripts/test_catalog.py -q -k \"pinned_list or lost_its_sources\"",
+      "expect_output": "3 passed"
+    },
+    {
+      "id": "least-privilege",
+      "claim": "only the job that reads no outside repository can write",
+      "run": ".venv/Scripts/python -m pytest tests/test_catalog_workflow.py -q",
+      "expect_output": "1 passed"
+    },
+    {
+      "id": "real-list",
+      "claim": "the real list can be read at the pinned commit through git",
+      "run": ".venv/Scripts/python -X utf8 -c \"from scripts import catalog as c; t, s = c.read_list(c.LIST_COMMIT.read_text().strip()); assert s == c.LIST_COMMIT.read_text().strip(); print('tools', len(c.listed(t)))\"",
+      "expect_output": "^tools 9\\d\\d"
+    },
+    {
+      "id": "suite",
+      "claim": "the full test suite passes",
+      "run": ".venv/Scripts/python -m pytest tests -q",
+      "expect_output": "\\d+ passed",
+      "timeout": 1200
+    },
+    {
+      "id": "live-job",
+      "claim": "the workflow runs on GitHub and opens the issue",
+      "run": null
+    }
+  ]
+}

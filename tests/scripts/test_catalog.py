@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 from scripts import catalog
 from scripts.catalog import Facts, Tool, facts, licence, listed, rows, score
@@ -164,6 +165,81 @@ def test_a_scored_tool_gets_one_row_whether_or_not_the_list_has_it() -> None:
     ]
     assert {row["status"] for row in table} == {"listed"}
     assert {row["name"]: row["score"] for row in table} == {"Listed": 10, "Seed": None}
+
+
+@pytest.fixture
+def small_catalog(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A catalog folder whose outside list is a local repository with two commits."""
+    commit(repo, "2026-06-01", "one@example.org", {"README.md": LIST})
+    folder = tmp_path / "catalog"
+    folder.mkdir()
+    (folder / "list-commit.txt").write_text(head(repo) + "\n", encoding="utf-8")
+    (folder / "catalog.csv").write_text("name\nGridTool\nHouse\n", encoding="utf-8")
+    judged = {"name": "GridTool", "url": "https://github.com/example/GridTool"}
+    entry = judged | {"category": "Energy Systems"} | FULL
+    (folder / "scores.yaml").write_text(yaml.safe_dump([entry]), encoding="utf-8")
+    added = "- [New](https://github.com/example/new) - Just listed.\n"
+    grown = LIST.replace("## Consumption\n", added + "## Consumption\n")
+    commit(repo, "2026-07-01", "one@example.org", {"README.md": grown})
+    monkeypatch.setattr(catalog, "LIST_REPO", repo.as_uri())
+    monkeypatch.setattr(catalog, "CATALOG", folder / "catalog.csv")
+    monkeypatch.setattr(catalog, "SCORES", folder / "scores.yaml")
+    monkeypatch.setattr(catalog, "LIST_COMMIT", folder / "list-commit.txt")
+    monkeypatch.setattr(catalog, "facts", healthy)
+    return folder
+
+
+def healthy(url: str, today: datetime.date) -> Facts:
+    return Facts("MIT", today.isoformat(), 3)
+
+
+def unreadable(url: str, today: datetime.date) -> Facts:
+    return Facts()
+
+
+def head(repo: Path) -> str:
+    done = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    )
+    return done.stdout.strip()
+
+
+def names(folder: Path) -> set[str]:
+    with (folder / "catalog.csv").open(encoding="utf-8", newline="") as f:
+        return {row["name"] for row in csv.DictReader(f)}
+
+
+def test_a_rebuild_reads_the_pinned_list_and_latest_moves_the_pin(
+    repo: Path, small_catalog: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    pin = small_catalog / "list-commit.txt"
+    before = pin.read_text("utf-8")
+
+    catalog.main([])
+    assert names(small_catalog) == {"GridTool", "House"}
+    assert pin.read_text("utf-8") == before
+
+    catalog.main(["--latest"])
+    assert names(small_catalog) == {"GridTool", "House", "New"}
+    assert pin.read_text("utf-8").strip() == head(repo)
+    assert "10 GridTool" in capsys.readouterr().out  # a wrap candidate, for the monthly issue
+
+
+@pytest.mark.parametrize("failure", ["unread", "shrunk"])
+def test_a_rebuild_that_lost_its_sources_writes_nothing(
+    small_catalog: Path, monkeypatch: pytest.MonkeyPatch, failure: str
+) -> None:
+    if failure == "unread":
+        monkeypatch.setattr(catalog, "facts", unreadable)
+    else:
+        table = small_catalog / "catalog.csv"
+        table.write_text("name\n" + "x\n" * 9, encoding="utf-8")
+    before = {path: path.read_bytes() for path in small_catalog.iterdir()}
+
+    with pytest.raises(SystemExit, match="not written"):
+        catalog.main(["--latest"])
+
+    assert {path: path.read_bytes() for path in small_catalog.iterdir()} == before
 
 
 def test_the_committed_catalog_agrees_with_the_built_in_adapters() -> None:
