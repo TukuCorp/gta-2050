@@ -706,6 +706,19 @@ Coop run (`claude` driver and builder, `coop-agy` reviewer). One PR per issue; P
 - [x] #13: REopt golden re-recorded on REopt.jl 1.1.0 (PR #14). The whole change in results comes from the API's new default electricity cost escalation, now listed as an assumption
 - [x] M7 (#3, #4): a scripted MCP client runs the bank playbook on every PR; the recorded run is in `docs/examples/bank-transition-risk/` and the flagship is beta (PR #15)
 - [x] M9 seed (#9): `catalog/` with 981 tools, 20 of them scored in the Q-006 calibration, from a CC-BY list and each project's own git history (ADR 0030)
-- [ ] M8, view half only (#8): report view mods in a sandboxed frame (ADR 0031), its own PR. Data packs wait for an outside reviewer (V2-3)
+- [x] M8, view half only (#8): report view mods in a sandboxed frame (ADR 0031), PR #17, merged 2026-12-22. Data packs wait for an outside reviewer (V2-3)
 - [ ] Follow-ups on #9: the monthly rebuild job, and the first tool from listed to wrapped
-- [ ] DSS-Python, the grid flagship's engine wrapper, has had no release since 2024-03-29: decide whether ADR 0028's rule for stalled engines applies
+- [x] DSS-Python: ADR 0028's rule for stalled engines does not apply. Its last stable release is from 2024-03-29, but it shipped 0.16.0b2 on 2026-02-26 and its engine, dss_capi, shipped 0.15.0rc1 on 2026-12-15 (decided 2026-12-22)
+
+## 2026-12-23 · Towards v0.3: the start conditions (#9)
+Tung, 2026-12-23: "Work towards v0.3", unattended, no questions. v0.3 (city and corporate GHG) starts on three conditions in `docs/v0.2-plan.html`; this run works on the two an agent can move.
+- [x] Monthly catalog job: PR #18 (ADR 0032), open. Merge before 2027-01-02 so the first cycle counts, then start it once by hand
+- [x] Eight GHG engines scored; note in `research/2026-12-23_v03-ghg-engines.md`
+- [ ] Two monthly cycles merged (due 2027-01-02 and 2027-02-02)
+- [ ] V3-1 (Tung): does a planned corporate GHG flagship count for fit? `pymrio` scores 9 today and 11 if it does
+- [ ] A named practitioner who wants to cite a GHG report (Tung)
+- [ ] First tool from listed to wrapped (#9). Held until V3-1: `pandapower` (12) leads today, `pymrio` would serve v0.3
+
+### Results (2026-12-23)
+- v0.3 cannot start yet. No open city engine exists outside a web application, and EXIOBASE 3.9 is non-commercial.
+- The rebuild on 2026-12-23 lost 8 rows' health columns because their university GitLab hosts did not answer.

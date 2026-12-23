@@ -142,3 +142,61 @@
   synthetic_data: 2
   flagship_fit: 0
   runtime_cost: 1
+# GHG engines for v0.3, judged in research/2026-12-23_v03-ghg-engines.md.
+- name: SBTi Temperature Alignment tool
+  url: https://github.com/ScienceBasedTargets/SBTi-finance-tool
+  category: Sustainable Development / Sustainable Investment
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 1
+  runtime_cost: 2
+- name: pymrio
+  url: https://github.com/IndEcol/pymrio
+  licence: LGPL-3.0  # its LICENSE is the LGPL-3.0 text without the title line; pyproject.toml agrees
+  category: Industrial Ecology / Input Output Model
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 2
+- name: GHGPy
+  url: https://github.com/iClimate/ghgpy
+  category: Emissions / Carbon Intensity and Accounting
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 2
+- name: eCalc
+  url: https://github.com/equinor/ecalc
+  category: Emissions / Emission Observation and Modeling
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 1
+- name: bonsai_ipcc
+  url: https://gitlab.com/bonsamurais/bonsai/util/ipcc
+  category: Emissions / Emission Observation and Modeling
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 2
+- name: useeior (Cornerstone fork)
+  url: https://github.com/cornerstone-data/useeior
+  category: Industrial Ecology / Input Output Model
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 1
+- name: CityCatalyst
+  url: https://github.com/Open-Earth-Foundation/CityCatalyst
+  category: Emissions / Carbon Intensity and Accounting
+  interface: 1
+  synthetic_data: 1
+  flagship_fit: 0
+  runtime_cost: 1
+- name: Kausal Paths
+  url: https://github.com/kausaltech/kausal-paths
+  category: Emissions / Emission Observation and Modeling
+  interface: 1
+  synthetic_data: 1
+  flagship_fit: 0
+  runtime_cost: 1
