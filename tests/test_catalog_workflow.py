@@ -15,11 +15,14 @@ def test_only_the_job_that_reads_no_outside_repository_can_write() -> None:
 
     assert set(workflow[True]) == {"schedule", "workflow_dispatch"}  # YAML 1.1 reads `on` as True
     assert workflow["permissions"] == {"contents": "read"}
+    assert set(workflow["jobs"]) == {"rebuild", "propose"}
     rebuild, propose = workflow["jobs"]["rebuild"], workflow["jobs"]["propose"]
     assert "permissions" not in rebuild
-    assert rebuild["steps"][0]["with"] == {"persist-credentials": False}
+    checkouts = [s for s in rebuild["steps"] if s.get("uses", "").startswith("actions/checkout@")]
+    assert [step["with"] for step in checkouts] == [{"persist-credentials": False}]
     assert propose["permissions"] == {"contents": "write", "issues": "write"}
     assert "scripts/catalog.py --latest" in str(rebuild["steps"])
     assert "python" not in str(propose["steps"])
+    assert "```" not in str(propose["steps"])  # outside text could close a fence; indent it
     refs = [step["uses"] for job in (rebuild, propose) for step in job["steps"] if "uses" in step]
     assert refs and all(PINNED.fullmatch(ref) for ref in refs)

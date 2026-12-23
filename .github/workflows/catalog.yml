@@ -68,8 +68,6 @@ jobs:
           {
             echo "Open the pull request: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
             echo
-            echo '```text'
-            cat "$RUNNER_TEMP/catalog/summary.txt"
-            echo '```'
+            tr -d '\r' < "$RUNNER_TEMP/catalog/summary.txt" | sed 's/^/    /' # no fence to close
           } > "$RUNNER_TEMP/issue.md"
           gh issue create --title "Monthly catalog rebuild $day (#9)" --body-file "$RUNNER_TEMP/issue.md"

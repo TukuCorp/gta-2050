@@ -152,7 +152,7 @@ def read_list(commit: str) -> tuple[str, str]:
     """The curated list at a commit (or HEAD), and that commit's full id."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as repo:
         _git("init", "--quiet", "--bare", repo)
-        _git("-C", repo, "fetch", "--quiet", "--depth=1", LIST_REPO, commit)
+        _git("-C", repo, "fetch", "--quiet", "--depth=1", "--", LIST_REPO, commit)
         text = _git("-C", repo, "show", "FETCH_HEAD:README.md")
         return text, _git("-C", repo, "rev-parse", "FETCH_HEAD").strip()
 

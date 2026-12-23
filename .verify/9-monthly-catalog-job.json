@@ -21,8 +21,8 @@
     },
     {
       "id": "suite",
-      "claim": "the full test suite passes",
-      "run": ".venv/Scripts/python -m pytest tests -q",
+      "claim": "the full test suite passes (four parts, run side by side)",
+      "run": "py=.venv/Scripts/python; pids=; for part in 'tests/conformance/test_prelaunch_hardening.py tests/conformance/test_view_mods.py tests/conformance/test_check.py' 'tests/conformance --ignore=tests/conformance/test_prelaunch_hardening.py --ignore=tests/conformance/test_view_mods.py --ignore=tests/conformance/test_check.py' 'tests/hub tests/scripts' 'tests --ignore=tests/conformance --ignore=tests/hub --ignore=tests/scripts'; do $py -m pytest $part -q & pids=\"$pids $!\"; done; bad=0; for p in $pids; do wait $p || bad=1; done; exit $bad",
       "expect_output": "\\d+ passed",
       "timeout": 1200
     },

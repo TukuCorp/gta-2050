@@ -225,6 +225,12 @@ def test_a_rebuild_reads_the_pinned_list_and_latest_moves_the_pin(
     assert "10 GridTool" in capsys.readouterr().out  # a wrap candidate, for the monthly issue
 
 
+def test_a_pin_is_never_read_as_a_git_option(small_catalog: Path) -> None:
+    (small_catalog / "list-commit.txt").write_text("--upload-pack=git-upload-pack", "utf-8")
+    with pytest.raises(subprocess.CalledProcessError):
+        catalog.main([])
+
+
 @pytest.mark.parametrize("failure", ["unread", "shrunk"])
 def test_a_rebuild_that_lost_its_sources_writes_nothing(
     small_catalog: Path, monkeypatch: pytest.MonkeyPatch, failure: str
