@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pandapower-n1 n1_security inputs",
+  "description": "A grid at one voltage level as two CSV files, the bus that connects it to the rest of the system, and the limits. The same limits apply with every line in service and after an outage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["buses", "lines", "nominal_kv", "frequency_hz", "slack_bus"],
+  "properties": {
+    "buses": {
+      "description": "CSV file with the columns bus, load_mw, load_mvar and generation_mw, one row per bus. Generation runs at unity power factor and its output is fixed.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "lines": {
+      "description": "CSV file with the columns line, from_bus, to_bus, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km and max_i_ka, one row per line and at most 1000 lines. Give each parallel circuit its own row.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "nominal_kv": {
+      "description": "Line-to-line voltage of the grid.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1200
+    },
+    "frequency_hz": {
+      "description": "System frequency; it sets the lines' charging current.",
+      "enum": [50, 60]
+    },
+    "slack_bus": {
+      "description": "The bus that connects to the rest of the system and covers any surplus or shortfall.",
+      "type": "string",
+      "minLength": 1
+    },
+    "slack_voltage_pu": {
+      "description": "Voltage held at the slack bus.",
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 1.1,
+      "default": 1.0
+    },
+    "voltage_min_pu": { "type": "number", "minimum": 0.8, "maximum": 1, "default": 0.9 },
+    "voltage_max_pu": { "type": "number", "minimum": 1, "maximum": 1.2, "default": 1.1 },
+    "thermal_limit_pct": {
+      "description": "Line current limit as a percentage of each line's max_i_ka.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "default": 100
+    }
+  }
+}

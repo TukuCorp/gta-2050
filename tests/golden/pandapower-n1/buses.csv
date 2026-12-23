@@ -1,0 +1,8 @@
+bus,load_mw,load_mvar,generation_mw
+north,0,0,0
+hill,35,10,0
+mill,30,8,0
+port,40,12,0
+quay,20,6,25
+dale,25,7,0
+farm,6,2,0

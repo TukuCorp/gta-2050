@@ -1,0 +1,9 @@
+{
+  "buses": "buses.csv",
+  "lines": "lines.csv",
+  "nominal_kv": 110,
+  "frequency_hz": 50,
+  "slack_bus": "north",
+  "voltage_min_pu": 0.95,
+  "voltage_max_pu": 1.05
+}

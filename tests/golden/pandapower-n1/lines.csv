@@ -1,0 +1,9 @@
+line,from_bus,to_bus,length_km,r_ohm_per_km,x_ohm_per_km,c_nf_per_km,max_i_ka
+north-hill,north,hill,18,0.12,0.39,9.2,0.645
+hill-mill,hill,mill,14,0.12,0.39,9.2,0.645
+mill-port,mill,port,16,0.19,0.40,8.9,0.45
+port-quay,port,quay,9,0.19,0.40,8.9,0.45
+quay-dale,quay,dale,15,0.12,0.39,9.2,0.645
+north-dale,north,dale,20,0.12,0.39,9.2,0.645
+hill-quay,hill,quay,22,0.19,0.40,8.9,0.45
+mill-farm,mill,farm,12,0.31,0.42,8.5,0.32

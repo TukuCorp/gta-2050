@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pandapower-n1 n1_security result",
+  "description": "The intact grid, the outage totals and the insecure outages. Every outage is in the raw result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "n1_secure",
+    "buses",
+    "outages_tested",
+    "outages_secure",
+    "violation_counts",
+    "intact_grid",
+    "insecure_outages"
+  ],
+  "$defs": {
+    "violations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["thermal", "overvoltage", "undervoltage", "islanded", "not_converged"] }
+    },
+    "state": {
+      "description": "One power flow. The worst values are null when it did not converge.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "violations",
+        "max_loading_pct",
+        "max_loading_line",
+        "min_voltage_pu",
+        "max_voltage_pu",
+        "cut_off_buses",
+        "lost_load_mw"
+      ],
+      "properties": {
+        "outage": { "description": "The line that is out.", "type": "string" },
+        "violations": { "$ref": "#/$defs/violations" },
+        "max_loading_pct": {
+          "description": "Highest line current as a percentage of max_i_ka.",
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "max_loading_line": { "type": ["string", "null"] },
+        "min_voltage_pu": { "type": ["number", "null"], "minimum": 0 },
+        "max_voltage_pu": { "type": ["number", "null"], "minimum": 0 },
+        "cut_off_buses": {
+          "description": "Buses with no path to the slack bus.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "lost_load_mw": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "n1_secure": {
+      "description": "True only if the intact grid and every single-line outage stay within all limits.",
+      "type": "boolean"
+    },
+    "buses": { "type": "integer", "minimum": 2 },
+    "outages_tested": { "type": "integer", "minimum": 1 },
+    "outages_secure": { "type": "integer", "minimum": 0 },
+    "violation_counts": {
+      "description": "How many outages show each violation; one outage can show several.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/violations/items" },
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "intact_grid": { "$ref": "#/$defs/state" },
+    "insecure_outages": { "type": "array", "items": { "$ref": "#/$defs/state" } }
+  }
+}
