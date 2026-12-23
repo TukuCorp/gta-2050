@@ -17,7 +17,8 @@ FULL = {"interface": 2, "synthetic_data": 2, "flagship_fit": 1, "runtime_cost": 
 MIT = """MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software"""
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction"""
 LIST = """## Energy Systems
 > text
 ### Grid Analysis and Planning
@@ -127,6 +128,7 @@ def test_a_repository_that_cannot_be_cloned_gives_nothing(tmp_path: Path) -> Non
         (["Apache License\nVersion 2.0", MIT], "review"),
         (["Apache License\nVersion 2.0\n\nParts are under the MIT License:\n" + MIT], "review"),
         (["All rights reserved."], "review"),
+        ([MIT.replace("without restriction", "for NON-COMMERCIAL purposes only")], "review"),
         ([], "review"),
     ],
 )

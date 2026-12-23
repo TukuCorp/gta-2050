@@ -164,7 +164,7 @@
   interface: 2
   synthetic_data: 2
   flagship_fit: 0
-  runtime_cost: 2
+  runtime_cost: 0  # its licence bars commercial use without a paid agreement
 - name: eCalc
   url: https://github.com/equinor/ecalc
   category: Emissions / Emission Observation and Modeling

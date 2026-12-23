@@ -3,7 +3,7 @@
   "claims": [
     {
       "id": "catalog-from-scores",
-      "claim": "catalog.csv is what the script writes from scores.yaml, and the eight GHG scores match the note",
+      "claim": "catalog.csv is what the script writes from scores.yaml, and the eight GHG engines have the scores the note gives",
       "run": ".venv/Scripts/python -X utf8 .verify/checks/check_ghg_scores.py",
       "expect_output": "ghg_scores=8"
     },

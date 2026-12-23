@@ -16,7 +16,7 @@ REBUILT = datetime.date(2026, 12, 23)
 EXPECTED = {
     "SBTi Temperature Alignment tool": "10",
     "pymrio": "9",
-    "GHGPy": "9",
+    "GHGPy": "",  # non-commercial licence, so no score
     "eCalc": "8",
     "bonsai_ipcc": "8",
     "useeior (Cornerstone fork)": "7",

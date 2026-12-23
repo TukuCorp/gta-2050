@@ -59,7 +59,7 @@ TITLES = {
     "attribution 4.0 international": "CC-BY-4.0",
 }
 PHRASES = {
-    "permission is hereby granted, free of charge, to any person obtaining a copy": "MIT",
+    "to deal in the software without restriction": "MIT",
     "permission to use, copy, modify, and/or distribute this software for any purpose": "ISC",
     "this is free and unencumbered software released into the public domain": "Unlicense",
 }

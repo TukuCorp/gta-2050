@@ -12,7 +12,6 @@ SBTi Temperature Alignment tool,https://github.com/ScienceBasedTargets/SBTi-fina
 r2dii.analysis,https://github.com/RMI-PACTA/r2dii.analysis,Sustainable Development / Sustainable Investment,certified,pacta,10,MIT,2026-01-12,1
 trisk.model (TRISK),https://github.com/Theia-Finance-Labs/trisk.model,Sustainable Development / Sustainable Investment,certified,trisk,10,GPL-3.0,2026-08-04,3
 EnergyPlus,https://github.com/NREL/EnergyPlus,Consumption / Buildings and Heating,listed,,9,BSD-3-Clause,2026-12-22,40
-GHGPy,https://github.com/iClimate/ghgpy,Emissions / Carbon Intensity and Accounting,listed,,9,MIT,2026-01-10,1
 Temoa,https://github.com/TemoaProject/temoa,Energy Systems / Energy System Modeling Frameworks,listed,,9,MIT,2026-12-18,12
 pymrio,https://github.com/IndEcol/pymrio,Industrial Ecology / Input Output Model,listed,,9,LGPL-3.0,2026-12-22,3
 windpowerlib,https://github.com/wind-python/windpowerlib,Renewable Energy / Wind Energy,listed,,9,MIT,2024-02-20,0
@@ -245,6 +244,7 @@ Eco Surf Analyser,https://github.com/les-enovateurs/estimate-good-website,Emissi
 Electricity Maps,https://github.com/electricitymaps/electricitymaps-contrib,Emissions / Carbon Intensity and Accounting,listed,,,review,2026-12-23,57
 EnergyPATHWAYS,https://github.com/energyPATHWAYS/EnergyPATHWAYS,Emissions / Carbon Intensity and Accounting,listed,,,MIT,2021-05-25,0
 GGIRCS,https://github.com/bcgov/cas-ggircs,Emissions / Carbon Intensity and Accounting,listed,,,Apache-2.0,2026-11-17,3
+GHGPy,https://github.com/iClimate/ghgpy,Emissions / Carbon Intensity and Accounting,listed,,,review,2026-01-10,1
 Kubernetes Carbon Intensity Exporter,https://github.com/Azure/kubernetes-carbon-intensity-exporter,Emissions / Carbon Intensity and Accounting,listed,,,MIT,2026-12-04,1
 NEMED,https://github.com/UNSW-CEEM/NEMED,Emissions / Carbon Intensity and Accounting,listed,,,BSD-3-Clause,2024-05-20,0
 NMF.earth app,https://github.com/NMF-earth/nmf-app,Emissions / Carbon Intensity and Accounting,listed,,,GPL-3.0,2026-12-16,3
