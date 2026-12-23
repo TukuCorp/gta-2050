@@ -1,0 +1,24 @@
+schema_version: "0.1"
+name: pandapower-n1
+version: 0.1.0
+description: Checks whether a meshed power grid stays within its voltage and line limits when any one line is lost (N-1 security), using pandapower.
+engine:
+  name: pandapower
+  version: ">=3.5,<3.6"
+  licence: BSD-3-Clause
+  source: https://github.com/e2nIEE/pandapower
+runtime:
+  kind: python
+command: [python, -m, gta_pandapower_n1]
+run_types:
+  - name: n1_security
+    description: AC power flow with every line in service, then once per line with that line out. Reports whether each outage is secure, or breaks a limit (thermal, overvoltage or undervoltage), cuts off a bus (islanded) or leaves the power flow without a solution the engine can find (not_converged). The user supplies the grid as two CSV files.
+    input_schema: schemas/n1_security.input.json
+    result_schema: schemas/n1_security.result.json
+    timeout_seconds: 1200
+methodology:
+  - name: Deterministic N-1 contingency analysis with Newton-Raphson AC power flow
+limitations:
+  - One snapshot of load and generation; other hours can be less secure.
+  - Lines only, at one voltage level and balanced three-phase; transformers, switches and generator outages are not modelled.
+  - Steady state only; protection, short-circuit, transient stability and operator actions after an outage are not checked.

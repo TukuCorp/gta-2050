@@ -1,0 +1,24 @@
+{
+  "task": "wrap pandapower as an N-1 security adapter (#9)",
+  "claims": [
+    {
+      "id": "engine-correct",
+      "claim": "the real engine matches the closed-form two-bus solution and the golden result, and refuses grids it cannot answer for",
+      "run": ".venv/Scripts/python -m pytest tests/adapters/test_pandapower_n1.py -q -p no:cacheprovider",
+      "expect_output": "20 passed",
+      "timeout": 1200
+    },
+    {
+      "id": "registered",
+      "claim": "the adapter loads, and the catalog shows pandapower as wrapped by it",
+      "run": ".venv/Scripts/python -m pytest tests/hub/test_loader.py tests/scripts/test_catalog.py tests/test_repo_rules.py -q -p no:cacheprovider && grep -c '^pandapower,.*,wrapped,pandapower-n1,12,' catalog/catalog.csv",
+      "expect_output": "^1$"
+    },
+    {
+      "id": "no-hub-change",
+      "claim": "the hub, the spec and the hub's own requirements are unchanged",
+      "run": "git diff --quiet origin/main -- hub spec requirements.txt requirements-test.txt requirements-dev.txt && echo unchanged",
+      "expect_output": "^unchanged$"
+    }
+  ]
+}

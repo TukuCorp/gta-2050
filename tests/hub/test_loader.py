@@ -14,7 +14,7 @@ from hub.cli import app
 from hub.loader import LoadError, content_hash, discover, discover_views, load_adapter
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "spec" / "examples"
-ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca"]
+ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca", "pandapower-n1"]
 SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object"}
 
 

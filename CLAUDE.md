@@ -13,7 +13,7 @@ Install once: `uv venv .venv` then `uv pip install --python .venv --require-hash
 | ruff | `.venv/Scripts/ruff check hub adapters scripts tests views` and `.venv/Scripts/ruff format --check hub adapters scripts tests views` | lint, import order, formatting |
 | pyright strict | `.venv/Scripts/pyright --pythonpath .venv/Scripts/python.exe` | type errors; silence a third-party typing gap only on its line, by rule name |
 | vulture | `.venv/Scripts/vulture hub adapters scripts tests views --min-confidence 80` | dead code |
-| import-linter | `PYTHONPATH="adapters/pysam;adapters/reopt-api;adapters/opendss-hca" .venv/Scripts/lint-imports` (`:` on Linux) | the hub importing an adapter, adapters importing each other |
+| import-linter | `PYTHONPATH="adapters/pysam;adapters/reopt-api;adapters/opendss-hca;adapters/pandapower-n1" .venv/Scripts/lint-imports` (`:` on Linux) | the hub importing an adapter, adapters importing each other |
 | deptry | `.venv/Scripts/deptry .`, then in `adapters/pysam`: `../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM` | imports missing from the pins, pins nothing uses; each adapter against its own `requirements.in` |
 | PR size | CI only | warns above ~400 changed lines (lock files excluded) |
 

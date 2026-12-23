@@ -713,14 +713,23 @@ Coop run (`claude` driver and builder, `coop-agy` reviewer). One PR per issue; P
 ## 2026-12-23 · Towards v0.3: the start conditions (#9)
 Tung, 2026-12-23: "Work towards v0.3", unattended, no questions. v0.3 (city and corporate GHG) starts on three conditions in `docs/v0.2-plan.html`; this run works on the two an agent can move.
 - [x] Monthly catalog job: PR #18 (ADR 0032)
-- [ ] Start the monthly workflow once by hand after #18 merges, to see it run on GitHub before the first cycle on 2027-01-02
+- [x] Start the monthly workflow once by hand after #18 merges, to see it run on GitHub before the first cycle on 2027-01-02
 - [x] Eight GHG engines judged, seven scored (GHGPy's licence is non-commercial); note in `research/2026-12-23_v03-ghg-engines.md`
 - [ ] Two monthly cycles merged (due 2027-01-02 and 2027-02-02)
 - [ ] V3-1 (Tung): does a planned corporate GHG flagship count for fit? `pymrio` scores 9 today and 11 if it does
 - [ ] A named practitioner who wants to cite a GHG report (Tung)
-- [ ] First tool from listed to wrapped (#9). Held until V3-1: `pandapower` (12) leads today, `pymrio` would serve v0.3
+- [x] First tool from listed to wrapped (#9). Held until V3-1: `pandapower` (12) leads today, `pymrio` would serve v0.3. Wrapped 2026-12-24, see the next section
 
 ### Results (2026-12-23)
 - v0.3 cannot start yet. No open city engine exists outside a web application, and EXIOBASE 3.9 is non-commercial.
 - The review found GHGPy listed as MIT. `licence()` matched only MIT's opening words; it now needs "without restriction". No other scored tool changed; the next rebuild rereads the rest.
 - The rebuild on 2026-12-23 lost 8 rows' health columns because their university GitLab hosts did not answer.
+
+## 2026-12-24 · First tool from listed to wrapped: pandapower N-1 (#9)
+Tung, 2026-12-24: "Proceed as u may toward v0.4". No plan defines v0.4 yet, and v0.3 waits on dates, V3-1 and a practitioner, so this run takes the last open part of M9 that an agent can do.
+- [x] Monthly workflow started once by hand; it passed and opened issue #20
+- [x] The hold on this wrap is lifted: `pandapower` leads by today's rubric, and V3-1 can only move `pymrio` to 11. V3-1 itself stays open
+- [x] `adapters/pandapower-n1`: N-1 security of a user-supplied grid, two CSV files in, checked against a closed-form two-bus solution (ADR 0033)
+- [x] Catalog row is `wrapped`; no `hub/` or `spec/` change
+- [ ] Review, then merge
+- [ ] Later: a playbook that uses it, which would make it certified

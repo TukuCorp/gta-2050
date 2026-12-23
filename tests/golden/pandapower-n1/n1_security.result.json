@@ -1,0 +1,98 @@
+{
+  "n1_secure": false,
+  "buses": 7,
+  "outages_tested": 8,
+  "outages_secure": 2,
+  "violation_counts": {
+    "islanded": 1,
+    "thermal": 2,
+    "undervoltage": 5
+  },
+  "intact_grid": {
+    "violations": [],
+    "max_loading_pct": 68.2282,
+    "max_loading_line": "north-hill",
+    "min_voltage_pu": 0.956191,
+    "max_voltage_pu": 1.0,
+    "cut_off_buses": [],
+    "lost_load_mw": 0.0
+  },
+  "insecure_outages": [
+    {
+      "outage": "north-hill",
+      "violations": [
+        "thermal",
+        "undervoltage"
+      ],
+      "max_loading_pct": 128.3845,
+      "max_loading_line": "north-dale",
+      "min_voltage_pu": 0.854045,
+      "max_voltage_pu": 1.0,
+      "cut_off_buses": [],
+      "lost_load_mw": 0.0
+    },
+    {
+      "outage": "hill-mill",
+      "violations": [
+        "undervoltage"
+      ],
+      "max_loading_pct": 99.2833,
+      "max_loading_line": "port-quay",
+      "min_voltage_pu": 0.916304,
+      "max_voltage_pu": 1.0,
+      "cut_off_buses": [],
+      "lost_load_mw": 0.0
+    },
+    {
+      "outage": "port-quay",
+      "violations": [
+        "undervoltage"
+      ],
+      "max_loading_pct": 80.7244,
+      "max_loading_line": "north-hill",
+      "min_voltage_pu": 0.922946,
+      "max_voltage_pu": 1.0,
+      "cut_off_buses": [],
+      "lost_load_mw": 0.0
+    },
+    {
+      "outage": "quay-dale",
+      "violations": [
+        "undervoltage"
+      ],
+      "max_loading_pct": 96.6216,
+      "max_loading_line": "north-hill",
+      "min_voltage_pu": 0.932939,
+      "max_voltage_pu": 1.0,
+      "cut_off_buses": [],
+      "lost_load_mw": 0.0
+    },
+    {
+      "outage": "north-dale",
+      "violations": [
+        "thermal",
+        "undervoltage"
+      ],
+      "max_loading_pct": 121.3056,
+      "max_loading_line": "north-hill",
+      "min_voltage_pu": 0.909361,
+      "max_voltage_pu": 1.0,
+      "cut_off_buses": [],
+      "lost_load_mw": 0.0
+    },
+    {
+      "outage": "mill-farm",
+      "violations": [
+        "islanded"
+      ],
+      "max_loading_pct": 64.5983,
+      "max_loading_line": "north-hill",
+      "min_voltage_pu": 0.959247,
+      "max_voltage_pu": 1.0,
+      "cut_off_buses": [
+        "farm"
+      ],
+      "lost_load_mw": 6.0
+    }
+  ]
+}

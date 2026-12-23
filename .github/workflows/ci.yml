@@ -62,13 +62,14 @@ jobs:
       - name: import-linter (module boundaries)
         run: lint-imports
         env:
-          PYTHONPATH: adapters/pysam:adapters/reopt-api:adapters/opendss-hca
+          PYTHONPATH: adapters/pysam:adapters/reopt-api:adapters/opendss-hca:adapters/pandapower-n1
       - name: deptry (unused or missing dependencies)
         run: |
           deptry .
           (cd adapters/pysam && deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM)
           (cd adapters/reopt-api && deptry . --requirements-files requirements.in --known-first-party gta_reopt_api)
           (cd adapters/opendss-hca && deptry . --requirements-files requirements.in --known-first-party gta_opendss_hca --package-module-name-map dss-python=dss)
+          (cd adapters/pandapower-n1 && deptry . --requirements-files requirements.in --known-first-party gta_pandapower_n1)
 
   pr-size:
     if: github.event_name == 'pull_request'

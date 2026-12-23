@@ -16,6 +16,7 @@ One gta file is not MIT: `adapters/trisk/run.R` is GPL-3.0-only (its SPDX header
 | Other CRAN packages in `gta-r-engines` | Snapshot `2026-04-23` | Mixed (MIT, GPL-2/3, BSD, etc.) | https://p3m.dev/cran/2026-04-23 | Direct imports are pinned in `docker/gta-r-engines/packages.txt` and transitive dependencies are fixed by the dated snapshot. The image's `/usr/local/share/gta-r-engines/NOTICES.txt` lists every installed package and its licence (the dependency tree includes GPL-licensed packages such as `zoo`, `ggrepel`, `Rcpp`, and `bit64`) |
 | PySAM / SSC | 8.0.0 | BSD-3-Clause | https://github.com/NatLabRockies/pysam | Bundles LGPL NLopt and lp_solve |
 | OpenDSS / DSS-Python | 0.15.7 | BSD-3-Clause | https://github.com/dss-extensions/DSS-Python | Adapter-only dependency (`adapters/opendss-hca`, ADR 0025); bundles LGPL KLUSolve |
+| pandapower | 3.5.6 | BSD-3-Clause | https://github.com/e2nIEE/pandapower | Adapter-only dependency (`adapters/pandapower-n1`, ADR 0033) |
 | REopt.jl | contingency | Apache-2.0 | https://github.com/NatLabRockies/REopt.jl | Contingency only; the hosted API is the default |
 | OpenSustain.tech list | commit in `catalog/list-commit.txt` | CC-BY-4.0 | https://github.com/protontypes/open-sustainable-technology | Names, links and categories in `catalog/catalog.csv`, adapted (ADR 0030) |
 
