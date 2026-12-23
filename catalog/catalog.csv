@@ -4,28 +4,28 @@ pandapower,https://github.com/e2nIEE/pandapower,Energy Systems / Energy System M
 REopt.jl,https://github.com/NatLabRockies/REopt.jl,Energy Systems / Energy System Modeling Frameworks,certified,reopt-api,11,Apache-2.0,2026-11-30,16
 pvlib-python,https://github.com/pvlib/pvlib-python,Renewable Energy / Photovoltaics and Solar Energy,listed,,11,BSD-3-Clause,2026-12-22,57
 Calliope,https://github.com/calliope-project/calliope,Energy Systems / Energy System Modeling Frameworks,listed,,10,Apache-2.0,2026-12-21,14
-PyPSA,https://github.com/PyPSA/PyPSA,Energy Systems / Energy System Modeling Frameworks,listed,,10,MIT,2026-12-15,52
+PyPSA,https://github.com/PyPSA/PyPSA,Energy Systems / Energy System Modeling Frameworks,listed,,10,MIT,2026-12-23,52
 oemof-solph,https://github.com/oemof/oemof-solph,Energy Systems / Energy System Modeling Frameworks,listed,,10,MIT,2026-12-11,29
 DSS-Python (OpenDSS),https://github.com/dss-extensions/DSS-Python,Energy Systems / Grid Analysis and Planning,certified,opendss-hca,10,BSD-3-Clause,2024-06-26,0
 HOPP,https://github.com/NREL/HOPP,Energy Systems / Renewable Energy Integration,listed,,10,BSD-3-Clause,2026-02-09,2
 SBTi Temperature Alignment tool,https://github.com/ScienceBasedTargets/SBTi-finance-tool,Sustainable Development / Sustainable Investment,listed,,10,MIT,2026-06-08,2
 r2dii.analysis,https://github.com/RMI-PACTA/r2dii.analysis,Sustainable Development / Sustainable Investment,certified,pacta,10,MIT,2026-01-12,1
 trisk.model (TRISK),https://github.com/Theia-Finance-Labs/trisk.model,Sustainable Development / Sustainable Investment,certified,trisk,10,GPL-3.0,2026-08-04,3
-EnergyPlus,https://github.com/NREL/EnergyPlus,Consumption / Buildings and Heating,listed,,9,BSD-3-Clause,2026-12-22,40
+EnergyPlus,https://github.com/NREL/EnergyPlus,Consumption / Buildings and Heating,listed,,9,BSD-3-Clause,2026-12-23,41
 Temoa,https://github.com/TemoaProject/temoa,Energy Systems / Energy System Modeling Frameworks,listed,,9,MIT,2026-12-18,12
 pymrio,https://github.com/IndEcol/pymrio,Industrial Ecology / Input Output Model,listed,,9,LGPL-3.0,2026-12-22,3
 windpowerlib,https://github.com/wind-python/windpowerlib,Renewable Energy / Wind Energy,listed,,9,MIT,2024-02-20,0
 bonsai_ipcc,https://gitlab.com/bonsamurais/bonsai/util/ipcc,Emissions / Emission Observation and Modeling,listed,,8,MIT,2025-09-10,0
 eCalc,https://github.com/equinor/ecalc,Emissions / Emission Observation and Modeling,listed,,8,LGPL-3.0,2026-12-23,13
 The Public Utility Data Liberation Project,https://github.com/catalyst-cooperative/pudl,Energy Systems / Energy Data Accessibility and Integration,listed,,8,MIT,2026-12-23,27
+GenX,https://github.com/GenXProject/GenX.jl,Energy Systems / Energy System Modeling Frameworks,listed,,8,GPL-2.0,2026-12-23,8
 PowerModels.jl,https://github.com/lanl-ansi/PowerModels.jl,Energy Systems / Grid Analysis and Planning,listed,,8,BSD-3-Clause,2026-11-30,1
 brightway2,https://github.com/brightway-lca/brightway2,Industrial Ecology / Life Cycle Assessment,listed,,8,BSD-3-Clause,2026-11-30,1
-GenX,https://github.com/GenXProject/GenX.jl,Energy Systems / Energy System Modeling Frameworks,listed,,7,GPL-2.0,2026-01-10,1
-OSeMOSYS,https://github.com/OSeMOSYS/OSeMOSYS,Energy Systems / Energy System Modeling Frameworks,listed,,7,Apache-2.0,2026-12-15,1
+OSeMOSYS,https://github.com/OSeMOSYS/OSeMOSYS,Energy Systems / Energy System Modeling Frameworks,listed,,7,Apache-2.0,2026-12-23,1
 useeior (Cornerstone fork),https://github.com/cornerstone-data/useeior,Industrial Ecology / Input Output Model,listed,,7,MIT,2025-11-11,0
 MESSAGEix,https://github.com/iiasa/message_ix,Climate Change / Integrated Assessment and Climate Policy,listed,,6,Apache-2.0,2026-12-11,2
 CityCatalyst,https://github.com/Open-Earth-Foundation/CityCatalyst,Emissions / Carbon Intensity and Accounting,listed,,6,AGPL-3.0,2026-12-22,29
-Kausal Paths,https://github.com/kausaltech/kausal-paths,Emissions / Emission Observation and Modeling,listed,,6,AGPL-3.0,2026-12-22,18
+Kausal Paths,https://github.com/kausaltech/kausal-paths,Emissions / Emission Observation and Modeling,listed,,6,AGPL-3.0,2026-12-22,17
 AI for Global Climate Cooperation,https://github.com/mila-iqia/climate-cooperation-competition,Climate Change / Integrated Assessment and Climate Policy,listed,,,BSD-3-Clause,2023-10-19,0
 AeroMAPS,https://github.com/AeroMAPS/AeroMAPS,Climate Change / Integrated Assessment and Climate Policy,listed,,,GPL-3.0,2026-12-22,11
 Climate Insights Directory API and MCP,https://github.com/Climate-Insights-Directory/climate-insights-directory-mcp,Climate Change / Integrated Assessment and Climate Policy,listed,,,MIT,2026-11-24,3
@@ -127,12 +127,12 @@ pyBuildingEnergy,https://github.com/EURAC-EEBgroup/pyBuildingEnergy,Consumption 
 pyCity,https://github.com/RWTH-EBC/pyCity,Consumption / Buildings and Heating,listed,,,MIT,2023-11-23,0
 pythermalcomfort,https://github.com/CenterForTheBuiltEnvironment/pythermalcomfort,Consumption / Buildings and Heating,listed,,,MIT,2026-12-18,37
 resstock,https://github.com/NREL/resstock,Consumption / Buildings and Heating,listed,,,BSD-3-Clause,2026-12-09,8
-scout,https://github.com/trynthink/scout,Consumption / Buildings and Heating,listed,,,BSD-3-Clause,2026-12-22,11
+scout,https://github.com/trynthink/scout,Consumption / Buildings and Heating,listed,,,BSD-3-Clause,2026-12-23,11
 teb,https://github.com/TEB-model/teb,Consumption / Buildings and Heating,listed,,,review,2021-12-13,0
 tespy,https://github.com/oemof/tespy,Consumption / Buildings and Heating,listed,,,MIT,2026-12-22,24
 tsib,https://github.com/FZJ-IEK3-VSA/tsib,Consumption / Buildings and Heating,listed,,,MIT,2023-03-22,0
 volkszaehler.org,https://github.com/volkszaehler/volkszaehler.org,Consumption / Buildings and Heating,listed,,,GPL-3.0,2026-11-22,5
-3Dstreet,https://github.com/3DStreet/3dstreet,Consumption / Mobility and Transportation,listed,,,AGPL-3.0,2026-12-22,7
+3Dstreet,https://github.com/3DStreet/3dstreet,Consumption / Mobility and Transportation,listed,,,AGPL-3.0,2026-12-23,8
 A/B Street,https://github.com/a-b-street/abstreet,Consumption / Mobility and Transportation,listed,,,Apache-2.0,2025-09-10,0
 ALTRIOS,https://github.com/NREL/altrios,Consumption / Mobility and Transportation,listed,,,BSD-3-Clause,2026-10-28,6
 BEAM,https://github.com/LBNL-UCB-STI/beam,Consumption / Mobility and Transportation,listed,,,review,2026-12-22,5
@@ -142,7 +142,7 @@ CO2MPAS-TA,https://github.com/JRCSTU/CO2MPAS-TA,Consumption / Mobility and Trans
 Carpoolear,https://github.com/STS-Rosario/carpoolear,Consumption / Mobility and Transportation,listed,,,LGPL-3.0,2026-12-22,10
 Cartes,https://codeberg.org/cartes/web,Consumption / Mobility and Transportation,listed,,,AGPL-3.0,2026-12-23,67
 ChaProEV,https://github.com/TNO/ChaProEV,Consumption / Mobility and Transportation,listed,,,Apache-2.0,2026-12-14,1
-ChargyDesktopApp,https://github.com/OpenChargingCloud/ChargyDesktopApp,Consumption / Mobility and Transportation,listed,,,AGPL-3.0,2026-12-22,2
+ChargyDesktopApp,https://github.com/OpenChargingCloud/ChargyDesktopApp,Consumption / Mobility and Transportation,listed,,,AGPL-3.0,2026-12-23,2
 CityFlow,https://github.com/cityflow-project/CityFlow/,Consumption / Mobility and Transportation,listed,,,Apache-2.0,2025-08-19,0
 CoachCO2,https://github.com/cozy/coachCO2,Consumption / Mobility and Transportation,listed,,,AGPL-3.0,2024-12-05,0
 Complete_Street_Rule,https://github.com/d-wasserman/Complete_Street_Rule,Consumption / Mobility and Transportation,listed,,,review,2026-11-12,3
@@ -494,7 +494,7 @@ AMIRIS,https://gitlab.com/dlr-ve/esy/amiris/amiris,Energy Systems / Energy Polic
 EMILE,https://github.com/cityssm/EMILE,Energy Systems / Energy Policy,listed,,,MIT,2025-10-14,0
 Energy Policy Simulator,https://github.com/EnergyInnovation/eps-us,Energy Systems / Energy Policy,listed,,,GPL-3.0,2026-10-01,10
 Open Energy Tracker,https://gitlab.com/diw-evu/oet/openenergytracker,Energy Systems / Energy Policy,listed,,,review,2026-12-22,8
-ANDES,https://github.com/curent/andes,Energy Systems / Energy System Modeling Frameworks,listed,,,review,2026-12-08,4
+ANDES,https://github.com/curent/andes,Energy Systems / Energy System Modeling Frameworks,listed,,,review,2026-12-23,5
 ASSETRA,https://github.com/ijbd/assetra,Energy Systems / Energy System Modeling Frameworks,listed,,,MIT,2026-10-05,3
 AkkudoktorEOS,https://github.com/Akkudoktor-EOS/EOS,Energy Systems / Energy System Modeling Frameworks,listed,,,Apache-2.0,2026-12-23,38
 Antares Simulator,https://github.com/AntaresSimulatorTeam/Antares_Simulator,Energy Systems / Energy System Modeling Frameworks,listed,,,MPL-2.0,2026-12-23,14
@@ -572,7 +572,7 @@ TIMES_model,https://github.com/etsap-TIMES/TIMES_model,Energy Systems / Energy S
 TZ-OSeMOSYS,https://github.com/transition-zero/tz-osemosys,Energy Systems / Energy System Modeling Frameworks,listed,,,AGPL-3.0,2026-09-01,7
 The IDAES Toolkit,https://github.com/IDAES/idaes-pse,Energy Systems / Energy System Modeling Frameworks,listed,,,BSD-3-Clause,2026-12-16,18
 Transactive Energy Service System,https://github.com/slacgismo/TESS,Energy Systems / Energy System Modeling Frameworks,listed,,,GPL-3.0,2022-04-13,0
-Tulipa Energy Model,https://github.com/TulipaEnergy/TulipaEnergyModel.jl,Energy Systems / Energy System Modeling Frameworks,listed,,,Apache-2.0,2026-12-23,13
+Tulipa Energy Model,https://github.com/TulipaEnergy/TulipaEnergyModel.jl,Energy Systems / Energy System Modeling Frameworks,listed,,,Apache-2.0,2026-12-23,15
 VILLASnode,https://git.rwth-aachen.de/acs/public/villas/node,Energy Systems / Energy System Modeling Frameworks,listed,,,,,
 antaresRead,https://github.com/rte-antares-rpackage/antaresRead,Energy Systems / Energy System Modeling Frameworks,listed,,,review,2026-11-23,2
 antaresViz,https://github.com/rte-antares-rpackage/antaresViz,Energy Systems / Energy System Modeling Frameworks,listed,,,GPL-3.0,2025-01-03,0
@@ -711,7 +711,7 @@ pyGRETA,https://github.com/tum-ens/pyGRETA,Energy Systems / Renewable Energy Int
 reV,https://github.com/NREL/reV,Energy Systems / Renewable Energy Integration,listed,,,BSD-3-Clause,2026-12-17,3
 reVX,https://github.com/NREL/reVX,Energy Systems / Renewable Energy Integration,listed,,,BSD-3-Clause,2026-10-04,2
 renewable power plant,https://github.com/Open-Power-System-Data/renewable_power_plants,Energy Systems / Renewable Energy Integration,listed,,,MIT,2020-08-23,0
-sup3r,https://github.com/NREL/sup3r,Energy Systems / Renewable Energy Integration,listed,,,BSD-3-Clause,2026-12-17,6
+sup3r,https://github.com/NREL/sup3r,Energy Systems / Renewable Energy Integration,listed,,,BSD-3-Clause,2026-12-23,6
 switch-model,https://github.com/switch-model/switch,Energy Systems / Renewable Energy Integration,listed,,,Apache-2.0,2025-03-29,0
 ADVECT,https://github.com/TheOceanCleanupAlgorithms/ADVECT,Industrial Ecology / Circular Economy and Waste,listed,,,MIT,2022-04-11,0
 CircuLaw,https://github.com/Dark-Matter-Labs/circulaw,Industrial Ecology / Circular Economy and Waste,listed,,,GPL-3.0,2026-12-22,3
@@ -723,7 +723,7 @@ Haztrak,https://github.com/USEPA/haztrak,Industrial Ecology / Circular Economy a
 MARIDA,https://github.com/marine-debris/marine-debris.github.io,Industrial Ecology / Circular Economy and Waste,listed,,,MIT,2023-12-28,0
 ONEARMY,https://github.com/ONEARMY/precious-plastic,Industrial Ecology / Circular Economy and Waste,listed,,,review,2023-11-13,0
 Open Repair Data,https://github.com/openrepair/data,Industrial Ecology / Circular Economy and Waste,listed,,,review,2026-10-21,1
-OpenLitterMap,https://github.com/OpenLitterMap/openlittermap-web,Industrial Ecology / Circular Economy and Waste,listed,,,GPL-3.0,2026-12-22,2
+OpenLitterMap,https://github.com/OpenLitterMap/openlittermap-web,Industrial Ecology / Circular Economy and Waste,listed,,,GPL-3.0,2026-12-23,2
 OpenSpecy,https://github.com/wincowgerDEV/OpenSpecy-package,Industrial Ecology / Circular Economy and Waste,listed,,,CC-BY-4.0,2026-12-22,1
 Plastics Prototype,https://github.com/SchmidtDSE/plastics-prototype,Industrial Ecology / Circular Economy and Waste,listed,,,BSD-3-Clause,2025-08-05,0
 RecycleNet,https://github.com/sangminwoo/RecycleNet,Industrial Ecology / Circular Economy and Waste,listed,,,MIT,2021-01-05,0
@@ -738,9 +738,9 @@ TrashMob,https://github.com/TrashMob-eco/TrashMob,Industrial Ecology / Circular 
 circularity.ID Open Data Standard,https://github.com/circularfashion/cf-circularity-id-standard,Industrial Ecology / Circular Economy and Waste,listed,,,GPL-3.0,2026-08-09,1
 e-Manifest,https://github.com/USEPA/e-manifest,Industrial Ecology / Circular Economy and Waste,listed,,,CC0-1.0,2026-07-13,2
 marine_debris_ML,https://github.com/NASA-IMPACT/marine_debris_ML,Industrial Ecology / Circular Economy and Waste,listed,,,Apache-2.0,2021-11-05,0
-open-dpp,https://github.com/open-dpp/open-dpp,Industrial Ecology / Circular Economy and Waste,listed,,,AGPL-3.0,2026-12-23,9
+open-dpp,https://github.com/open-dpp/open-dpp,Industrial Ecology / Circular Economy and Waste,listed,,,AGPL-3.0,2026-12-23,8
 plasticparcels,https://github.com/OceanParcels/plasticparcels,Industrial Ecology / Circular Economy and Waste,listed,,,MIT,2026-12-23,4
-prommis,https://github.com/prommis/prommis,Industrial Ecology / Circular Economy and Waste,listed,,,BSD-3-Clause,2026-12-22,16
+prommis,https://github.com/prommis/prommis,Industrial Ecology / Circular Economy and Waste,listed,,,BSD-3-Clause,2026-12-22,15
 restarters.net,https://github.com/TheRestartProject/restarters.net,Industrial Ecology / Circular Economy and Waste,listed,,,GPL-3.0,2026-12-22,5
 trashnet,https://github.com/garythung/trashnet,Industrial Ecology / Circular Economy and Waste,listed,,,MIT,2023-06-01,0
 waste_flow,https://github.com/xapple/waste_flow,Industrial Ecology / Circular Economy and Waste,listed,,,MIT,2024-10-04,0
@@ -755,7 +755,7 @@ pyLCAIO,https://github.com/maximeagez/pylcaio,Industrial Ecology / Input Output 
 pycirk,https://github.com/CMLPlatform/pycirk,Industrial Ecology / Input Output Model,listed,,,GPL-3.0,2021-12-07,0
 useeior,https://github.com/USEPA/useeior,Industrial Ecology / Input Output Model,listed,,,MIT,2026-12-08,1
 Activity Browser,https://github.com/LCA-ActivityBrowser/activity-browser,Industrial Ecology / Life Cycle Assessment,listed,,,LGPL-3.0,2026-11-26,6
-BioSTEAM_LCA,https://github.com/scyjth/biosteam_lca,Industrial Ecology / Life Cycle Assessment,listed,,,MIT,2021-08-30,0
+BioSTEAM_LCA,https://github.com/scyjth/biosteam_lca,Industrial Ecology / Life Cycle Assessment,listed,,,review,2021-08-30,0
 Brightway2 data management,https://github.com/brightway-lca/brightway2-data,Industrial Ecology / Life Cycle Assessment,listed,,,BSD-3-Clause,2026-12-03,7
 CELAVI,https://github.com/NREL/celavi,Industrial Ecology / Life Cycle Assessment,listed,,,GPL-3.0,2024-07-11,0
 Doughnut Biotool,https://github.com/NFrancart/doughnut-biotool,Industrial Ecology / Life Cycle Assessment,listed,,,GPL-3.0,2024-04-30,0
@@ -770,7 +770,7 @@ LCIA,https://github.com/ecoinvent/lcia,Industrial Ecology / Life Cycle Assessmen
 LCIA formatter,https://github.com/USEPA/LCIAformatter,Industrial Ecology / Life Cycle Assessment,listed,,,MIT,2026-10-28,1
 LiAISON,https://github.com/NREL/LiAISON,Industrial Ecology / Life Cycle Assessment,listed,,,,,
 OpenLCA,https://github.com/GreenDelta/olca-app,Industrial Ecology / Life Cycle Assessment,listed,,,MPL-2.0,2026-12-22,7
-QSDsan,https://github.com/QSD-Group/QSDsan,Industrial Ecology / Life Cycle Assessment,listed,,,MIT,2026-12-21,6
+QSDsan,https://github.com/QSD-Group/QSDsan,Industrial Ecology / Life Cycle Assessment,listed,,,review,2026-12-21,6
 Trase,https://github.com/Vizzuality/trase,Industrial Ecology / Life Cycle Assessment,listed,,,MIT,2024-01-25,0
 UN/CEFACT CRM,https://github.com/uncefact/project-crm,Industrial Ecology / Life Cycle Assessment,listed,,,,,
 Volca,https://github.com/ccomb/volca,Industrial Ecology / Life Cycle Assessment,listed,,,Apache-2.0,2026-12-23,3
@@ -793,13 +793,13 @@ timex_lca,https://github.com/TimoDiepers/timex,Industrial Ecology / Life Cycle A
 uslci-content,https://github.com/uslci-admin/uslci-content,Industrial Ecology / Life Cycle Assessment,listed,,,MIT,2026-09-30,4
 BETYdb,https://github.com/PecanProject/bety,Renewable Energy / Bioenergy,listed,,,BSD-3-Clause,2026-12-21,2
 BiRD,https://github.com/NREL/BioReactorDesign,Renewable Energy / Bioenergy,listed,,,BSD-3-Clause,2026-10-07,3
-Low Carbon Fuel Standard,https://github.com/bcgov/lcfs,Renewable Energy / Bioenergy,listed,,,Apache-2.0,2026-12-22,12
+Low Carbon Fuel Standard,https://github.com/bcgov/lcfs,Renewable Energy / Bioenergy,listed,,,Apache-2.0,2026-12-23,12
 bioenergy.org,https://github.com/bioenergy-research-centers/bioenergy.org,Renewable Energy / Bioenergy,listed,,,BSD-3-Clause,2026-12-21,9
 biogas,https://github.com/sashahafner/biogas,Renewable Energy / Bioenergy,listed,,,review,2026-03-17,1
 biosteam,https://github.com/BioSTEAMDevelopmentGroup/biosteam,Renewable Energy / Bioenergy,listed,,,MIT,2026-12-24,10
 FALCON,https://github.com/idaholab/falcon,Renewable Energy / Geothermal Energy,listed,,,LGPL-2.1,2026-12-21,11
 FEHM,https://github.com/lanl/FEHM,Renewable Energy / Geothermal Energy,listed,,,BSD-3-Clause,2026-12-17,1
-Fimbul.jl,https://github.com/sintefmath/Fimbul.jl,Renewable Energy / Geothermal Energy,listed,,,MIT,2026-11-19,2
+Fimbul.jl,https://github.com/sintefmath/Fimbul.jl,Renewable Energy / Geothermal Energy,listed,,,MIT,2026-12-23,2
 GEOPHIRES-X,https://github.com/NREL/GEOPHIRES-X,Renewable Energy / Geothermal Energy,listed,,,MIT,2026-12-19,6
 GHEDesigner,https://github.com/BETSRG/GHEDesigner,Renewable Energy / Geothermal Energy,listed,,,BSD-3-Clause,2026-12-22,6
 GHEtool,https://github.com/wouterpeere/GHEtool,Renewable Energy / Geothermal Energy,listed,,,BSD-3-Clause,2026-12-11,5
@@ -835,7 +835,7 @@ BayesProcess,https://github.com/PV-Lab/BayesProcess,Renewable Energy / Photovolt
 CSP.guru,https://github.com/repolicy/csp-guru,Renewable Energy / Photovoltaics and Solar Energy,listed,,,CC-BY-4.0,2023-07-28,0
 CarrierCapture.jl,https://github.com/WMD-group/CarrierCapture.jl,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2026-08-25,2
 Charge Controller Firmware,https://github.com/LibreSolar/charge-controller-firmware,Renewable Energy / Photovoltaics and Solar Energy,listed,,,Apache-2.0,2026-07-20,2
-EarthPV,https://github.com/open-energy-transition/earthpv,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2026-12-22,9
+EarthPV,https://github.com/open-energy-transition/earthpv,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2026-12-23,10
 GMSEUS,https://github.com/stidjaco/GMSEUS,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2026-12-15,3
 InSPIRE,https://github.com/NREL/InSPIRE,Renewable Energy / Photovoltaics and Solar Energy,listed,,,BSD-3-Clause,2026-12-04,6
 IonMonger,https://github.com/PerovskiteSCModelling/IonMonger,Renewable Energy / Photovoltaics and Solar Energy,listed,,,AGPL-3.0,2022-12-07,0
@@ -846,7 +846,7 @@ Net Zero Citizens,https://github.com/Iniciativa-Climatica-Mexico/Net-Zero-Citize
 OTSun,https://github.com/bielcardona/OTSun,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2025-11-12,0
 OpenDTU,https://github.com/tbnobody/OpenDTU,Renewable Energy / Photovoltaics and Solar Energy,listed,,,GPL-2.0,2026-11-11,15
 OpenPV,https://github.com/open-pv/website,Renewable Energy / Photovoltaics and Solar Energy,listed,,,AGPL-3.0,2026-12-19,2
-PASE,https://gitlab.uliege.be/deal-public/pase,Renewable Energy / Photovoltaics and Solar Energy,listed,,,,,
+PASE,https://gitlab.uliege.be/deal-public/pase,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2026-08-12,1
 PV Free,https://github.com/BreakingBytes/pvfree,Renewable Energy / Photovoltaics and Solar Energy,listed,,,BSD-2-Clause,2026-04-21,2
 PV4GER,https://github.com/kdmayer/3D-PV-Locator,Renewable Energy / Photovoltaics and Solar Energy,listed,,,MIT,2023-07-06,0
 PVCracks,https://github.com/sandialabs/pvcracks,Renewable Energy / Photovoltaics and Solar Energy,listed,,,BSD-3-Clause,2026-10-20,4
@@ -911,7 +911,7 @@ twoaxistracking,https://github.com/pvlib/twoaxistracking,Renewable Energy / Phot
 ANYstructure,https://github.com/audunarn/ANYstructure,Renewable Energy / Wind Energy,listed,,,MPL-2.0,2026-11-12,2
 AirfoilPreppy,https://github.com/WISDEM/AirfoilPreppy,Renewable Energy / Wind Energy,listed,,,Apache-2.0,2024-03-08,0
 BasicDTUController,https://gitlab.windenergy.dtu.dk/OpenLAC/BasicDTUController,Renewable Energy / Wind Energy,listed,,,GPL-3.0,2026-06-15,3
-CCBlade.jl,https://github.com/byuflowlab/CCBlade.jl,Renewable Energy / Wind Energy,listed,,,MIT,2025-10-07,0
+CCBlade.jl,https://github.com/byuflowlab/CCBlade.jl,Renewable Energy / Wind Energy,listed,,,review,2025-10-07,0
 CN-AeroModels,https://gitlab.com/lheea/CN-AeroModels,Renewable Energy / Wind Energy,listed,,,EPL-2.0,2026-12-23,2
 DSWE,https://github.com/TAMU-AML/DSWE-Package,Renewable Energy / Wind Energy,listed,,,review,2024-02-05,0
 Draco,https://github.com/sintel-dev/Draco,Renewable Energy / Wind Energy,listed,,,MIT,2023-07-31,0
