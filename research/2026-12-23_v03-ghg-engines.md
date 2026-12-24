@@ -1,5 +1,7 @@
 # GHG engines for v0.3 (2026-12-23)
 
+**Status, 2026-12-25:** Tung put GHG off to a much later version, along with decision V3-1 and the named practitioner. Nothing waits on them now. The scores below stand as judged on 2026-12-23.
+
 **Answer:** the open GHG field has one engine worth building on, `pymrio`. It computes footprints by region and sector, which an adapter could apply to a company's spending to estimate its supply-chain (scope 3) emissions. It scores 9, one point short of a wrap candidate, because the rubric gives no credit for a flagship that does not exist yet. For cities there is no open engine to wrap: the maintained projects are web applications. v0.3's start condition is therefore **not met today**, and whether it is met turns on one decision, V3-1 below.
 
 ## v0.3 start conditions

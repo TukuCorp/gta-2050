@@ -121,16 +121,17 @@ code{font-family:var(--mono);font-size:.92em}
   <div class="q"><span class="id">V2-2</span><span>What is the target window for v0.2?</span><span class="rec">Plan back from the first real engagement after v0.1.0, not from a fixed date.</span></div>
   <div class="q"><span class="id">V2-3</span><span>Should a human technical reviewer join (Q-013 revisit)?</span><span class="rec">Yes, for M8 and M10. Both change the Evidence schema, and the merge waits for the sign-off (ADR 0028).</span></div>
   <div class="q"><span class="id">V2-4</span><span>What is the new hub budget?</span><span class="rec">First a cut pass, then about 2,000 lines, recorded in an ADR (#7). CI then enforces it (ADR 0028).</span></div>
-  <div class="q"><span class="id">V2-5</span><span>When do city and corporate GHG come in?</span><span class="rec">v0.3, picked through the M9 catalog funnel.</span></div>
+  <div class="q"><span class="id">V2-5</span><span>When do city and corporate GHG come in?</span><span class="rec">Much later, with no date (revised 2026-12-25; was v0.3). Still picked through the M9 catalog funnel.</span></div>
 </section>
 
 <section>
   <div class="sec-head"><h2>Beyond v0.2</h2><span class="eyebrow">starts on signals, not dates</span></div>
   <div class="ms">
-    <div class="card later"><span class="id">v0.3 · V2-5 · DEC-004</span><h3>New domains</h3><p>City and corporate GHG, through the M9 catalog funnel.</p><div class="done"><b>Starts when</b> M9 has run two monthly cycles, one open GHG engine scores as a wrap candidate, and a practitioner wants to cite the report.</div><p><b>State on 2026-12-23:</b> 0 of 2 cycles. The best GHG engine, <code>pymrio</code>, scores 9 of the 10 needed. Decision V3-1 is open: <code>research/2026-12-23_v03-ghg-engines.md</code>.</p></div>
-    <div class="card later"><span class="id">v0.4 · ADR 0028, 0034, 0035</span><h3>Signing and fixed chains</h3><p>Signed reports, and one MCP tool that runs a playbook as a fixed chain.</p><div class="done"><b>Started</b> 2026-12-24, ahead of its signal, by Tung's choice. Signing is issue #22 and fixed chains are issue #24.</div></div>
+    <div class="card later"><span class="id">v0.4 · ADR 0028, 0034, 0035</span><h3>Signing and fixed chains</h3><p>Signed reports, and one MCP tool that runs a playbook as a fixed chain.</p><div class="done"><b>Merged</b> 2026-12-24 (pull requests #23 and #25), ahead of its signal, by Tung's choice.</div></div>
+    <div class="card later"><span class="id">After v0.4</span><h3>A smaller hub, a grid playbook, a gallery</h3><p>One discovery call and a launch module in the hub, one kit shared by the Python adapters, a playbook for grid N-1 security, and a static gallery of the recorded reports.</p><div class="done"><b>Started</b> 2026-12-25. None of it raises the hub budget or changes the Evidence schema.</div></div>
     <div class="card later"><span class="id">Ecosystem · V2-1 · ADR 0028</span><h3>Federation and opt-in sandbox</h3><p>Calls to a pinned external MCP server, and container runs for mods.</p><div class="done"><b>Starts when</b> a named user needs an engine that only exists as an MCP server, or asks to isolate a mod.</div></div>
     <div class="card later"><span class="id">Resilience · DEC-005 · ADR 0028</span><h3>Upstream shifts</h3><p>Demote a flagship whose engine stalls. Replace run polling with MCP Tasks.</p><div class="done"><b>Starts when</b> an engine goes 12 months without a release or breaks on a supported runtime, or the Python SDK ships stable Tasks.</div></div>
+    <div class="card later"><span class="id">Much later · V2-5 · V3-1 · DEC-004</span><h3>City and corporate GHG</h3><p>Planned as v0.3 until 2026-12-25, when Tung put it off to a much later version, with decision V3-1 and the search for a named practitioner. It has no date and holds up nothing else.</p><div class="done"><b>Kept for then:</b> the engine scores in <code>research/2026-12-23_v03-ghg-engines.md</code>, and the monthly catalog job, which goes on.</div></div>
   </div>
 </section>
 
