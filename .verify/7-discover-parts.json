@@ -1,0 +1,23 @@
+{
+  "task": "one discovery call for every part kind (#7)",
+  "claims": [
+    {
+      "id": "one-call",
+      "claim": "one discover_parts call returns adapters, views and stubs, lists mods/ once, and the first folder keeps a name",
+      "run": ".venv/Scripts/python -m pytest tests/hub/test_loader.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    },
+    {
+      "id": "admission-unchanged",
+      "claim": "refusal(), hashing and conformance-pass code are untouched",
+      "run": "git diff HEAD -- hub/loader.py | grep -E '^[-+].*(def refusal|def unchanged|def hash_files|def record_pass|def _pass)' && exit 1; .venv/Scripts/python -m pytest tests/conformance/test_mod_threats.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    },
+    {
+      "id": "budget",
+      "claim": "the hub is 2,180 lines and within its budget",
+      "run": "cat hub/*.py | wc -l && .venv/Scripts/python -m pytest tests/test_repo_rules.py -q -p no:cacheprovider",
+      "expect_output": "^\\s*2180"
+    }
+  ]
+}

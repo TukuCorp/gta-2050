@@ -5,10 +5,9 @@ import hashlib
 import json
 import os
 import stat
-from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, TypeVar, cast
+from typing import Any, cast
 
 import yaml
 from jsonschema import Draft202012Validator, SchemaError, ValidationError
@@ -58,7 +57,11 @@ class View(Part):
     """A report view mod (ADR 0031). The built-in view is part of the hub's own report."""
 
 
-PartT = TypeVar("PartT", bound=Part)
+@dataclass(frozen=True)
+class Parts:
+    adapters: dict[str, Adapter]
+    views: dict[str, View]
+    stubs: list[dict[str, str]]
 
 
 class _NoAliasLoader(yaml.SafeLoader):
@@ -264,55 +267,36 @@ def refusal(part: Part, checks: Path | None) -> str | None:
     return None
 
 
-def discover_parts(
-    data_root: Path, built_in: Path = BUILT_IN
-) -> tuple[dict[str, Adapter], list[dict[str, str]]]:
-    """The built-ins, then the mods in `<data root>/mods/` (ADR 0017)."""
-    return discover(built_in, data_root / "mods", checks=data_root)
-
-
-def discover_views(data_root: Path) -> tuple[dict[str, View], list[dict[str, str]]]:
-    """The report view mods in `<data root>/mods/` (ADR 0031)."""
-    return _discover((data_root / "mods",), data_root, load_view, "report-view")
-
-
-def discover(
-    *folders: Path, checks: Path | None = None
-) -> tuple[dict[str, Adapter], list[dict[str, str]]]:
-    """Every adapter folder under each of `folders` that exists, in order: the ones that load,
-    and stubs saying why not. The first folder found keeps a name. With `checks`, a mod needs
-    a pass recorded there for its current content hash, so an unchecked one takes no name."""
-    return _discover(folders, checks, load_adapter, "adapter")
-
-
 def _stub(folder: Path, kind: str, reason: str) -> dict[str, str]:
     return {"name": folder.name, "kind": kind, "origin": _origin(folder), "reason": reason}
 
 
-def _discover(
-    folders: tuple[Path, ...], checks: Path | None, load: Callable[[Path], PartT], kind: str
-) -> tuple[dict[str, PartT], list[dict[str, str]]]:
-    parts: dict[str, PartT] = {}
+def discover_parts(data_root: Path, built_in: Path = BUILT_IN) -> Parts:
+    """Built-ins, then mods (adapters and report views) in `<data root>/mods/` (ADR 0017, 0031)."""
+    adapters: dict[str, Adapter] = {}
+    views: dict[str, View] = {}
     stubs: list[dict[str, str]] = []
     subs: list[Path] = []
-    for folder in (f for f in folders if f.is_dir()):
+    for folder in (f for f in (built_in, data_root / "mods") if f.is_dir()):
         try:
             subs += sorted(p for p in folder.iterdir() if p.name not in SKIPPED)
         except OSError as exc:
-            if kind == "adapter":  # both kinds list mods/, so one of them reports it
-                stubs.append(_stub(folder, kind, str(exc)))
-    for sub in (p for p in subs if p.is_dir() and is_view(p) == (kind == "report-view")):
+            stubs.append(_stub(folder, "adapter", str(exc)))
+    for sub in (p for p in subs if p.is_dir()):
+        view = is_view(sub)
+        kind = "report-view" if view else "adapter"
         try:
-            part = load(sub)
+            part: Part = load_view(sub) if view else load_adapter(sub)
         except LoadError as exc:
             stubs.append(_stub(sub, kind, str(exc)))
             continue
         name = part.manifest["name"]
-        reason = refusal(part, checks) if checks is not None else None
-        if reason is None and name in parts:  # a later folder never replaces a found part
-            reason = f"{parts[name].folder.name} already provides the {kind} {name}"
+        found = cast(dict[str, Part], views if view else adapters)
+        reason = refusal(part, data_root)
+        if reason is None and name in found:  # a later folder never replaces a found part
+            reason = f"{found[name].folder.name} already provides the {kind} {name}"
         if reason is None:
-            parts[name] = part
-            continue
-        stubs.append(_stub(sub, kind, reason))
-    return parts, stubs
+            found[name] = part
+        else:
+            stubs.append(_stub(sub, kind, reason))
+    return Parts(adapters, views, stubs)
