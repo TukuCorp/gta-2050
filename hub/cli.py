@@ -6,6 +6,7 @@ from typing import Annotated
 
 import typer
 
+from hub import signing
 from hub.check import CheckError
 from hub.check import check as run_check
 from hub.doctor import doctor as run_doctor
@@ -18,6 +19,7 @@ from hub.loader import (
     load_adapter,
     load_view,
 )
+from hub.runs import InputError
 
 app = typer.Typer(no_args_is_help=True)
 DATA_ROOT = Path.home() / "gta"
@@ -81,6 +83,48 @@ def doctor(data_root: DataRoot = None) -> None:
         if not check["ok"]:
             typer.echo(f"      fix: {check['fix']}")
     if not report["ok"]:
+        raise typer.Exit(1)
+
+
+@app.command()
+def sign(
+    report: Path,
+    key: Annotated[Path, typer.Option(help="Your private SSH key, such as ~/.ssh/id_ed25519.")],
+) -> None:
+    """Sign a report and every file behind it with your own SSH key. The signature goes in the
+    report's .crate folder; it says whose key signed, not that the results are right."""
+    try:
+        signature = signing.sign(report.expanduser(), key.expanduser())
+    except (InputError, OSError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(f"signed; send the report with its {signature.parent.name} folder")
+
+
+@app.command()
+def verify(
+    report: Path,
+    signer: Annotated[
+        Path | None, typer.Option(help="The public key file you expect it to be signed with.")
+    ] = None,
+) -> None:
+    """Check a report's signature, and each file its crate names against the recorded sha256."""
+    report, signer = report.expanduser(), signer and signer.expanduser()
+    try:
+        data, files = signing.check(report)
+        for path, state in files:
+            typer.echo(f"{state:<10}{path}")
+        said = signing.verify_signature(report, data, signer)
+    except (InputError, OSError) as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    states = [state for _, state in files]
+    if absent := states.count(signing.ABSENT):
+        typer.echo(f"{absent} of {len(states)} files could not be checked")
+    typer.echo(said or "NOT SIGNED: anyone could have changed this report and its hashes")
+    if said and not signer:
+        typer.echo("This does not say whose key it is; pass --signer with the key you expect.")
+    if signing.CHANGED in states or (signer and not said):
         raise typer.Exit(1)
 
 

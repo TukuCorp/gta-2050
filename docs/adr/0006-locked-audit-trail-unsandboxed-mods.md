@@ -4,7 +4,7 @@ Date: 2026-11-14
 
 ## Status
 
-Accepted. Amended by 0009: reports compute the mod stamp from the lineage, naming mod runs and a mod report view but not playbooks. Amended by 0028: signing and an opt-in mod sandbox are allowed.
+Accepted. Amended by 0009: reports compute the mod stamp from the lineage, naming mod runs and a mod report view but not playbooks. Amended by 0028: signing and an opt-in mod sandbox are allowed. Amended by 0034: a user can sign a report.
 
 ## Context
 

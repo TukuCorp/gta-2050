@@ -47,6 +47,7 @@ All run data lives under one data root (default `~/gta`, set by the user, never 
 <data root>/runs/<run_id>/evidence.json   the Evidence record, written last by the hub
 <data root>/reports/report_<random>.html  each render_report page, named by the hub alone
 <data root>/reports/report_<random>.crate/ro-crate-metadata.json  its Process Run Crate (ADR 0016)
+<data root>/reports/report_<random>.crate/ro-crate-metadata.json.sig  the user's SSH signature over it, if `gta sign` made one (ADR 0034)
 ```
 
 - `raw_result.path` is relative to the run folder. `used[].path` is relative to the data root and must sit under `inputs/` or an earlier run's folder; the schema enforces those prefixes, and the hub checks that a referenced run exists and the file's hash matches.

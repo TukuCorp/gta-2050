@@ -1,0 +1,23 @@
+{
+  "task": "signed reports (#22)",
+  "claims": [
+    {
+      "id": "sign-and-verify",
+      "claim": "gta sign and gta verify work on a real run with a real SSH key, and an edited page, record, input or raw result, a forged crate or another key fails",
+      "run": ".venv/Scripts/python -m pytest tests/conformance/test_signed_reports.py -q -p no:cacheprovider",
+      "expect_output": "^28 passed"
+    },
+    {
+      "id": "hub-within-budget",
+      "claim": "the hub stays within the budget ADR 0034 sets, and the other repo rules and hub tests still pass",
+      "run": ".venv/Scripts/python -m pytest tests/test_repo_rules.py tests/test_readme.py tests/hub -q -p no:cacheprovider",
+      "expect_output": "passed"
+    },
+    {
+      "id": "no-contract-change",
+      "claim": "no schema and no dependency file changes, and no MCP tool is added",
+      "run": "git diff --quiet origin/main -- spec/adapter.schema.json spec/evidence.schema.json spec/run-output.schema.json hub/server.py requirements.txt requirements-test.txt requirements-dev.txt && ls spec/evidence.schema.json && echo unchanged",
+      "expect_output": "^unchanged"
+    }
+  ]
+}
