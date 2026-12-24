@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 import shutil
-import signal
 import subprocess
 import sys
 import threading
@@ -16,8 +15,9 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from hub import evidence, runs
+from hub.launch import basic_env, launch
 from hub.loader import Adapter, refusal, schema_error, spec_schema
-from hub.runs import InputError
+from hub.runs import InputError, RunError
 from hub.staging import stage_inputs
 
 LOCK = "requirements.lock"
@@ -26,17 +26,11 @@ STDERR_TAIL = 3000
 VERSION_TIMEOUT = 60
 # An engine version is a short label; more is noise (T14).
 VERSION_LIMIT = 200
-# The OS basics a child process needs; the hub sets PATH itself (spec/README.md).
-BASICS = ("SYSTEMROOT", "TEMP", "TMP", "HOME", "USERPROFILE")
 # Engines are CPU-bound and an agent rarely needs more in flight at once.
 WORKERS = 4
 # "nobody", where the invoking user cannot be mapped into the container (spec/README.md).
 NOBODY = "65534:65534"
 _ENV_LOCKS: dict[str, threading.Lock] = {}
-
-
-class RunError(Exception):
-    """The adapter's environment or runtime is unusable."""
 
 
 @dataclass(frozen=True)
@@ -180,39 +174,9 @@ def container_path(file: dict[str, str]) -> str:
     return f"/inputs/{file['sha256']}/{PurePosixPath(file['path']).name}"
 
 
-def launch(
-    argv: list[str], env: dict[str, str], cwd: Path, timeout: int, stdin: str | None = None
-) -> subprocess.CompletedProcess[str]:
-    """`argv` with an allowlisted environment and no shell (T1), fed `stdin` if given. On
-    timeout the whole process tree is killed and TimeoutExpired raised."""
-    with subprocess.Popen(
-        argv,
-        cwd=cwd,
-        env=env,
-        stdin=subprocess.DEVNULL if stdin is None else subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        encoding="utf-8",
-        errors="replace",
-        start_new_session=True,  # POSIX: its own process group, so _kill_tree reaches it all
-    ) as proc:
-        try:
-            stdout, stderr = proc.communicate(stdin, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            _kill_tree(proc)
-            proc.communicate()
-            raise
-    return subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
-
-
 def _secrets(adapter: Adapter) -> dict[str, str]:
     names = [secret["env"] for secret in adapter.manifest.get("secrets", [])]
     return {name: os.environ[name] for name in names if name in os.environ}
-
-
-def basic_env() -> dict[str, str]:
-    """The OS basics a child Python needs; never the hub's whole environment."""
-    return {key: os.environ[key] for key in BASICS if key in os.environ}
 
 
 def _child_env(secrets: dict[str, str], program: Path) -> dict[str, str]:
@@ -261,15 +225,6 @@ def _result_problem(
     if redact.found_in(data):
         return f"the adapter's raw result {raw['path']} contains a declared secret"
     return None
-
-
-def _kill_tree(proc: subprocess.Popen[str]) -> None:
-    """Kill the adapter and every process it started: one left holding the pipes would hang us."""
-    if sys.platform == "win32":
-        taskkill = Path(os.environ.get("SYSTEMROOT", r"C:\Windows")) / "System32" / "taskkill.exe"
-        subprocess.run([str(taskkill), "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
-    else:
-        os.killpg(proc.pid, signal.SIGKILL)
 
 
 @dataclass(frozen=True)

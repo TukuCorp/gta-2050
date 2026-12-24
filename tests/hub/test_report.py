@@ -10,7 +10,7 @@ import pytest
 
 from hub import evidence, report, runs
 from hub.report import render_report
-from hub.runner import RunError
+from hub.runs import RunError
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "spec" / "examples"

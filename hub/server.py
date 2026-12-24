@@ -17,8 +17,8 @@ from hub.chains import Chains
 from hub.doctor import doctor as run_doctor
 from hub.loader import PLAYBOOKS, Adapter, Part, View, discover_parts
 from hub.report import render_report as build_report
-from hub.runner import RunError, Runner, run_type_spec
-from hub.runs import InputError
+from hub.runner import Runner, run_type_spec
+from hub.runs import InputError, RunError
 
 
 @contextmanager

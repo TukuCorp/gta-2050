@@ -12,7 +12,8 @@ from typing import Any
 
 from hub import evidence
 from hub.loader import Adapter
-from hub.runner import RunError, engine_version
+from hub.runner import engine_version
+from hub.runs import RunError
 
 MIN_PYTHON = (3, 11)
 DOCKER_INSPECT_TIMEOUT = 15
