@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -11,7 +12,15 @@ import yaml
 from typer.testing import CliRunner
 
 from hub.cli import app
-from hub.loader import LoadError, content_hash, discover, discover_views, load_adapter
+from hub.loader import (
+    LoadError,
+    Parts,
+    content_hash,
+    discover_parts,
+    load_adapter,
+    load_view,
+    record_pass,
+)
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "spec" / "examples"
 ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca", "pandapower-n1"]
@@ -231,14 +240,17 @@ def test_gta_check_fails_with_the_reason(tmp_path: Path) -> None:
 
 
 def test_a_second_adapter_with_a_taken_name_is_a_stub_not_a_replacement(tmp_path: Path) -> None:
-    make_adapter(tmp_path, "pysam")
-    shutil.copytree(tmp_path / "pysam", tmp_path / "zz-copy")
+    mods = tmp_path / "mods"
+    mods.mkdir()
+    first = make_adapter(mods, "pysam")
+    shutil.copytree(first, mods / "zz-copy")
+    record_pass(load_adapter(first), tmp_path, {"name": "pysam"})
 
-    adapters, stubs = discover(tmp_path)
+    parts = discover_parts(tmp_path, built_in=tmp_path / "no-builtins")
 
-    assert adapters["pysam"].folder == tmp_path / "pysam"
-    assert [stub["name"] for stub in stubs] == ["zz-copy"]
-    assert "pysam" in stubs[0]["reason"]
+    assert parts.adapters["pysam"].folder == first
+    assert [stub["name"] for stub in parts.stubs] == ["zz-copy"]
+    assert "pysam" in parts.stubs[0]["reason"]
 
 
 @pytest.mark.skipif(
@@ -250,10 +262,60 @@ def test_a_folder_the_hub_cannot_search_is_one_stub(tmp_path: Path) -> None:
     folder = make_adapter(mods)
     folder.chmod(0o600)
     try:
-        adapters, stubs = discover(mods)
-        views, unloaded = discover_views(tmp_path)
+        parts = discover_parts(tmp_path, built_in=tmp_path / "no-builtins")
     finally:
         folder.chmod(0o700)
 
-    assert (adapters, views, unloaded) == ({}, {}, [])
-    assert [stub["name"] for stub in stubs] == ["pysam"]
+    assert (parts.adapters, parts.views) == ({}, {})
+    assert [stub["name"] for stub in parts.stubs] == ["pysam"]
+
+
+def test_discover_parts_loads_adapters_views_and_stubs_listing_mods_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    mods = tmp_path / "mods"
+    mods.mkdir()
+    good_adapter = make_adapter(mods, "pysam")
+    record_pass(load_adapter(good_adapter), tmp_path, {"name": "pysam"})
+
+    good_view = mods / "good-view"
+    good_view.mkdir()
+    (good_view / "view.yaml").write_text(
+        'schema_version: "0.1"\nname: good-view\nversion: 0.1.0\ndescription: Good view.\n',
+        encoding="utf-8",
+    )
+    (good_view / "view.py").write_text("print('{}')\n", encoding="utf-8")
+    record_pass(load_view(good_view), tmp_path, {"name": "good-view"})
+
+    bad_adapter = mods / "bad-adapter"
+    bad_adapter.mkdir()
+    (bad_adapter / "adapter.yaml").write_text("name: [", encoding="utf-8")
+
+    bad_view = mods / "bad-view"
+    bad_view.mkdir()
+    (bad_view / "view.yaml").write_text(
+        'schema_version: "0.1"\nname: bad-view\nversion: 0.1.0\ndescription: Missing view.py.\n',
+        encoding="utf-8",
+    )
+
+    real_iterdir = Path.iterdir
+    mods_listings = 0
+
+    def counting_iterdir(self: Path) -> Iterator[Path]:
+        nonlocal mods_listings
+        if self == mods:
+            mods_listings += 1
+        return real_iterdir(self)
+
+    monkeypatch.setattr(Path, "iterdir", counting_iterdir)
+
+    parts = discover_parts(tmp_path, built_in=tmp_path / "no-builtins")
+
+    assert isinstance(parts, Parts)
+    assert list(parts.adapters) == ["pysam"]
+    assert list(parts.views) == ["good-view"]
+    assert {(s["name"], s["kind"], s["origin"]) for s in parts.stubs} == {
+        ("bad-adapter", "adapter", "mod"),
+        ("bad-view", "report-view", "mod"),
+    }
+    assert mods_listings == 1

@@ -15,7 +15,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from hub import crate, evidence
 from hub.chains import Chains
 from hub.doctor import doctor as run_doctor
-from hub.loader import PLAYBOOKS, Adapter, Part, View, discover_parts, discover_views
+from hub.loader import PLAYBOOKS, Adapter, Part, View, discover_parts
 from hub.report import render_report as build_report
 from hub.runner import RunError, Runner, run_type_spec
 from hub.runs import InputError
@@ -32,11 +32,9 @@ def _tool_errors() -> Generator[None]:
 
 class Hub:
     def __init__(self, adapters_folder: Path, data_root: Path, inputs_folder: Path) -> None:
-        self.adapters, stubs = discover_parts(data_root, adapters_folder)
-        self.views, unloaded = discover_views(data_root)
-        self.stubs = [
-            stub | {"reason": evidence.without_home(stub["reason"])} for stub in stubs + unloaded
-        ]
+        parts = discover_parts(data_root, adapters_folder)
+        self.adapters, self.views = parts.adapters, parts.views
+        self.stubs = [s | {"reason": evidence.without_home(s["reason"])} for s in parts.stubs]
         self.runner = Runner(data_root, inputs_folder)
         self.chains = Chains(self.runner, self.adapter)
 

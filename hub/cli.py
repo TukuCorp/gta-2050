@@ -14,7 +14,6 @@ from hub.loader import (
     BUILT_IN,
     LoadError,
     discover_parts,
-    discover_views,
     is_view,
     load_adapter,
     load_view,
@@ -75,8 +74,8 @@ def doctor(data_root: DataRoot = None) -> None:
         "Checking; building an adapter environment the first time can take minutes.", err=True
     )
     data_root = (data_root or DATA_ROOT).absolute()
-    adapters, stubs = discover_parts(data_root)
-    report = run_doctor(adapters, stubs + discover_views(data_root)[1], data_root)
+    parts = discover_parts(data_root)
+    report = run_doctor(parts.adapters, parts.stubs, data_root)
     for check in report["checks"]:
         label = "ok" if check["ok"] else "warn" if check.get("warning") else "FAIL"
         typer.echo(f"{label:<6}{check['check']}: {check['detail']}")

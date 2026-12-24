@@ -748,3 +748,11 @@ Tung, 2026-12-24: "Proceed as suggested", to v0.4 as signed Evidence plus playbo
 Paused 2026-12-24 with both halves of v0.4 on `main`. The hub is at 2,199 of 2,200 lines, so the next hub change needs a cut or a budget ADR. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job.
 
 Next, not started: one discovery call for every part kind in `hub/loader.py`, which should free hub lines; then a shared adapter kit for the four Python adapters. Locally, `deptry .` also scans `.coop/`, and the pyright, vulture and pytest launchers in `.venv` do not start (`python -m` works); CI is not affected.
+
+## 2026-12-25 · After v0.4: the masterplan's open items
+
+- [x] S1 One discovery call (`refactor/7-discover-parts`)
+- [ ] S2 Launching gets its own hub module (`refactor/7-launch-module`)
+- [ ] S3 Shared adapter kit (`refactor/7-adapter-kit`)
+- [ ] S4 A playbook for grid N-1 security (`feat/9-n1-playbook`)
+- [ ] S5 Reuse engine environments between test runs (`test/7-shared-test-envs`)

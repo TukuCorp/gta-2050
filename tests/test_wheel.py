@@ -18,11 +18,11 @@ import hub
 from hub import evidence
 from hub.loader import PLAYBOOKS, discover_parts, spec_schema
 from hub.report import VIEW
-adapters, stubs = discover_parts(Path(sys.argv[1]))
+parts = discover_parts(Path(sys.argv[1]))
 print(json.dumps({
     "hub": hub.__file__,
-    "adapters": {name: a.origin for name, a in adapters.items()},
-    "stubs": stubs,
+    "adapters": {name: a.origin for name, a in parts.adapters.items()},
+    "stubs": parts.stubs,
     "schema": "properties" in spec_schema("run-output"),
     "playbooks": sorted(p.name for p in PLAYBOOKS.iterdir()),
     "version": evidence.version(),

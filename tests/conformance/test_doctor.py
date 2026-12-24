@@ -16,7 +16,7 @@ from typer.testing import CliRunner
 from hub import cli
 from hub import doctor as doctor_mod
 from hub.doctor import doctor
-from hub.loader import discover, load_adapter
+from hub.loader import Parts, discover_parts, load_adapter
 from hub.server import build_server
 from tests.conformance.conftest import DOCKER_IMAGE, copy_docker_echo
 from tests.conformance.echo_runs import ENCODED, SECRET
@@ -60,7 +60,8 @@ def test_doctor_gives_a_fix_for_an_unset_secret(
 ) -> None:
     monkeypatch.delenv(TOKEN, raising=False)
 
-    report = doctor(*discover(FIXTURES), data_root)
+    parts = discover_parts(data_root, FIXTURES)
+    report = doctor(parts.adapters, parts.stubs, data_root)
 
     secret = find(report, f"echo secret {TOKEN}")
     assert secret["ok"] is False
@@ -76,7 +77,7 @@ def test_gta_doctor_warns_on_an_unset_secret_and_exits_zero(
     monkeypatch: pytest.MonkeyPatch, data_root: Path
 ) -> None:
     monkeypatch.delenv(TOKEN, raising=False)
-    monkeypatch.setattr(cli, "discover_parts", lambda root: discover(FIXTURES))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+    monkeypatch.setattr(cli, "discover_parts", lambda root: discover_parts(root, FIXTURES))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
 
     result = CliRunner().invoke(cli.app, ["doctor", "--data-root", str(data_root)])
 
@@ -90,7 +91,8 @@ def test_doctor_flags_an_empty_secret_apart_from_a_missing_one(
 ) -> None:
     monkeypatch.setenv(TOKEN, "")
 
-    secret = find(doctor(*discover(FIXTURES), data_root), f"echo secret {TOKEN}")
+    parts = discover_parts(data_root, FIXTURES)
+    secret = find(doctor(parts.adapters, parts.stubs, data_root), f"echo secret {TOKEN}")
 
     assert secret["ok"] is False
     assert "is empty" in secret["detail"]
@@ -208,7 +210,7 @@ def test_gta_doctor_warns_on_missing_docker_image_and_exits_zero(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     adapter = load_adapter(copy_docker_echo(tmp_path / "echo"))
-    monkeypatch.setattr(cli, "discover_parts", lambda root: ({"echo": adapter}, []))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+    monkeypatch.setattr(cli, "discover_parts", lambda root: Parts({"echo": adapter}, {}, []))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
     monkeypatch.setattr(doctor_mod.shutil, "which", _which_docker)
     monkeypatch.setattr(
         doctor_mod.subprocess,
@@ -228,7 +230,8 @@ def test_doctor_names_an_adapter_that_did_not_load(tmp_path: Path) -> None:
     broken.mkdir(parents=True)
     (broken / "adapter.yaml").write_text("name: [", encoding="utf-8")
 
-    report = doctor(*discover(tmp_path / "adapters"), tmp_path / "data")
+    parts = discover_parts(tmp_path / "data", tmp_path / "adapters")
+    report = doctor(parts.adapters, parts.stubs, tmp_path / "data")
 
     stub = find(report, "broken adapter")
     assert stub["ok"] is False
