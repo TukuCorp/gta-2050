@@ -1,0 +1,18 @@
+{
+  "task": "shared adapter kit (#7)",
+  "claims": [
+    {
+      "id": "same-kit",
+      "claim": "every built-in Python adapter ships a byte-identical kit.py and still obeys the CLI envelope, and every adapter golden is unchanged",
+      "run": ".venv/Scripts/python -m pytest tests/adapters -q -p no:cacheprovider",
+      "expect_output": "passed",
+      "timeout": 1500
+    },
+    {
+      "id": "no-golden-touched",
+      "claim": "no golden, recorded example, hub or spec file changes",
+      "run": "test -z \"$(git status --porcelain -- tests/golden docs/examples hub spec)\" && echo untouched",
+      "expect_output": "^untouched"
+    }
+  ]
+}
