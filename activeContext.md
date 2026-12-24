@@ -745,4 +745,4 @@ Tung, 2026-12-24: "Proceed as suggested", to v0.4 as signed Evidence plus playbo
 - [x] PR #25 opened; code review found four small issues, all fixed
 - [ ] The other agent's review of PR #25; Tung merges
 
-Resumed 2026-12-24 after a pause for quota. The hub is at 2,198 of 2,200 lines, so a review fix that adds lines needs a cut elsewhere. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job once the PR is open.
+Resumed 2026-12-24 after a pause for quota. The hub is at 2,199 of 2,200 lines, so a review fix that adds lines needs a cut elsewhere. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job once the PR is open.

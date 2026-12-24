@@ -46,18 +46,19 @@ class Chains:
         return chain["run_ids"][0]
 
     def progress(self, run_id: str) -> Json:
-        """The chain a run belongs to, copied because its thread writes it; else nothing."""
+        """The chain a run belongs to, in one copy because its thread writes it; else nothing."""
         chain = self._by_run.get(run_id)
-        return {"playbook": chain | {"run_ids": list(chain["run_ids"])}} if chain else {}
+        return {"playbook": dict(chain)} if chain else {}
 
     def _check(self, step: Json, given: Json) -> None:
-        """Before any run: the step's input schema, with any value for the fields the chain sets."""
+        """Before any run: the step's input schema, with any value for what the run before gives."""
         adapter = self.adapter(step["adapter"])
         own: Json = step.get("fixed", {}) | step.get("from_previous", {})
         if clash := sorted(own.keys() & given.keys()):
             raise InputError(f"the chain sets {', '.join(clash)}")
         schema = adapter.schemas[run_type_spec(adapter, step["run_type"])["input_schema"]]
-        schema = schema | {"properties": schema["properties"] | dict.fromkeys(own, Json())}
+        later = dict.fromkeys(step.get("from_previous", {}), Json())
+        schema = schema | {"properties": schema["properties"] | later}
         stage_inputs(schema, given | own, self.runner.data_root, self.runner.inputs_folder)
 
     def _start(self, chain: Json, step: Json, given: Json) -> None:
@@ -69,7 +70,7 @@ class Chains:
             inputs |= {k: values[source] for k, source in step.get("from_previous", {}).items()}
         run_id = self.runner.start(self.adapter(step["adapter"]), step["run_type"], inputs, before)
         self._by_run[run_id] = chain  # before run_ids shows the id, so a poll finds the chain
-        chain["run_ids"].append(run_id)
+        chain["run_ids"] = [*chain["run_ids"], run_id]  # a new list, so progress's copy holds still
 
     def _follow(self, chain: Json, later: list[tuple[Json, Json]]) -> None:
         try:

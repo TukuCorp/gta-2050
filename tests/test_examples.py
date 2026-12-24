@@ -38,6 +38,7 @@ def test_the_examples_evidence_validates(example: Path) -> None:
 def test_the_reports_lineage_is_the_runs_the_transcript_started(example: Path) -> None:
     transcript = (example / "transcript.md").read_text(encoding="utf-8")
     run_ids: set[str] = set()
+    assert re.search(r"### Call `(?:mcp__gta__)?(?:start_run|run_playbook)`", transcript)
     for call in STARTED.split(transcript)[1:]:
         started = RUN_ID.findall(call.split("### Result", 1)[1].split("### ", 1)[0])
         assert started, call
