@@ -15,7 +15,7 @@ The agent chains a playbook by reading its text (ADR 0005). Two agents can pass 
 - `run_playbook(playbook, inputs)` runs a built-in playbook's steps in their fixed order, waits for each and stops at the first failure. `inputs` holds one object for each step.
 - `playbooks/<name>.chain.json` lists the steps. A step names its adapter and run type, its `fixed` inputs, and its `from_previous` inputs. Each of those takes the previous run's raw result file or one field of its result. There are no branches, loops, expressions or retries.
 - The agent cannot supply a field the chain sets, change the order or skip a step.
-- Every step's inputs are checked before the first run starts, so a wrong file name for step 2 does not cost a finished step 1. What a step takes from the run before is checked when that step starts.
+- Every step's inputs are checked before the first run starts, so a wrong file name for step 2 does not cost a finished step 1. What a step takes from the run before is checked when that step starts. A later step reads its files again when it starts, so an edit made meanwhile counts; its Evidence hashes the bytes it used.
 - The tool returns the first run's id at once. `get_run_status` on any run of the chain adds `playbook`: the chain's status, its step, its run ids so far, and the error that stopped it.
 - Each step is an ordinary run with its own Evidence and lineage. The Evidence schema does not change, and the agent still renders the report and writes its answer.
 - Only the hub's own playbooks have chains. A mod cannot add one (T9), and the hub code names no engine.

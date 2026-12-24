@@ -2,7 +2,7 @@
 
 Use this when someone asks what onsite solar (and storage) a site should host under a third-party PPA, and at what price the owner earns its target return. Run one step at a time with the gta tools; each run's Evidence links back to the runs it used, so the report shows the path you actually took.
 
-**As a fixed chain:** once you have the inputs, `run_playbook` with `onsite-ppa` runs steps 2 and 3 in this order. `inputs` is two objects: REopt's inputs, then PySAM's without the fields the chain sets (`system_capacity_kw`, `generation_profile`, `generation_pointer`, `generation_per_kw`, `installed_cost`, `ppa_price_per_kwh`, `analysis_period_years`), so usually only `target_irr`. Poll `get_run_status` with the returned run id until `playbook` is no longer `running`. If it stopped, tell the user its `error`; if REopt found no PV worth building, step 2 of the chain stops it. Go to step 4 with the `run_ids` it lists.
+**As a fixed chain:** once you have the inputs, `run_playbook` with `onsite-ppa` runs steps 2 and 3 in this order. `inputs` is two objects: REopt's inputs, then PySAM's without the fields the chain sets (`system_capacity_kw`, `generation_profile`, `generation_pointer`, `generation_per_kw`, `installed_cost`, `ppa_price_per_kwh`, `analysis_period_years`), so usually only `target_irr`. Poll `get_run_status` with the returned run id until `playbook` is no longer `running`. If it succeeded, go to step 4 with the `run_ids` it lists. If it stopped, tell the user its `error` and never report a failed run: at its `step` 2 REopt succeeded, so report the REopt run alone (REopt finding no PV worth building stops the chain there); at its `step` 1 there is nothing to report.
 
 ## 1. Ask for what the runs need
 - The site's latitude and longitude.

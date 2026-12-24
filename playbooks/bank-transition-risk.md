@@ -2,7 +2,7 @@
 
 Use this when a bank analyst asks how a corporate loan book compares against a climate transition scenario and what a late, sudden transition shock would do to probability of default and expected loss. Run one step at a time with the gta tools; each run's Evidence links back to the runs it used, so the report shows the path you actually took.
 
-**As a fixed chain:** once you have the inputs, `run_playbook` with `bank-transition-risk` runs steps 2 and 3 in this order. `inputs` is two objects: PACTA's inputs, then TRISK's without `pacta_result`, which the chain sets. Poll `get_run_status` with the returned run id until `playbook` is no longer `running`. If it stopped, explain its `error` as steps 2 and 3 say. Go to step 4 with the `run_ids` it lists.
+**As a fixed chain:** once you have the inputs, `run_playbook` with `bank-transition-risk` runs steps 2 and 3 in this order. `inputs` is two objects: PACTA's inputs, then TRISK's without `pacta_result`, which the chain sets. Poll `get_run_status` with the returned run id until `playbook` is no longer `running`. If it succeeded, go to step 4 with the `run_ids` it lists. If it stopped, explain its `error` as steps 2 and 3 say and never report a failed run: at its `step` 2 PACTA succeeded, so report the PACTA run alone; at its `step` 1 there is nothing to report.
 
 ## 1. Ask for what the runs need
 - Four PACTA CSV files in the user's inputs folder: `loanbook`, `asset_level_production`, `scenario` and `region_isos`, plus the `target_scenario` name to test against.

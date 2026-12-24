@@ -40,8 +40,7 @@ class Chains:
                 self._check(step, given)
             except InputError as exc:
                 raise InputError(f"step {number}: {exc}") from exc
-        chain: Json = {"name": name, "status": "running", "step": 1, "run_ids": []}
-        chain["steps"] = len(steps)
+        chain: Json = dict(name=name, status="running", step=1, steps=len(steps), run_ids=[])
         self._start(chain, *todo[0])
         threading.Thread(target=self._follow, args=(chain, todo[1:]), daemon=True).start()
         return chain["run_ids"][0]
@@ -69,8 +68,8 @@ class Chains:
             values["raw_result"] = f"{previous}/{entity['raw_result']['path']}"
             inputs |= {k: values[source] for k, source in step.get("from_previous", {}).items()}
         run_id = self.runner.start(self.adapter(step["adapter"]), step["run_type"], inputs, before)
+        self._by_run[run_id] = chain  # before run_ids shows the id, so a poll finds the chain
         chain["run_ids"].append(run_id)
-        self._by_run[run_id] = chain
 
     def _follow(self, chain: Json, later: list[tuple[Json, Json]]) -> None:
         try:
