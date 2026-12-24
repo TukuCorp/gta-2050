@@ -51,6 +51,16 @@ def test_built_in_python_adapters_are_discovered() -> None:
     assert PYTHON_ADAPTERS, "expected built-in Python or hosted-API adapters under adapters/"
 
 
+def test_every_python_adapter_ships_the_same_kit() -> None:
+    kits: dict[str, bytes] = {}
+    for adapter in PYTHON_ADAPTERS:
+        package = adapter.manifest["command"][-1]
+        kit_path = adapter.folder / package / "kit.py"
+        assert kit_path.is_file(), f"{adapter.manifest['name']} is missing {kit_path.name}"
+        kits[adapter.manifest["name"]] = kit_path.read_bytes()
+    assert len(set(kits.values())) == 1, "adapter kit.py copies diverged"
+
+
 @pytest.mark.parametrize("adapter", PYTHON_ADAPTERS, ids=lambda a: a.manifest["name"])
 def test_every_python_adapter_answers_version(
     adapter: Adapter, data_root: Path, tmp_path: Path

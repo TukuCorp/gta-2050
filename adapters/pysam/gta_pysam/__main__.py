@@ -1,18 +1,15 @@
 """`python -m gta_pysam run|version`, the adapter CLI contract in spec/README.md."""
 
-import argparse
 import csv
-import hashlib
 import json
 import math
 import re
 from pathlib import Path
 from typing import Any, cast
 
-from gta_pysam import single_owner
+from gta_pysam import kit, single_owner
 
 HOURS = 8760
-RAW_RESULT = "raw_result.json"
 INDEX = re.compile(r"0|[1-9][0-9]*")
 
 
@@ -69,46 +66,15 @@ def _finite(value: Any) -> Any:
     return value
 
 
-def _run(input_path: Path, out: Path) -> dict[str, Any]:
-    output: dict[str, Any] = {
-        "schema_version": "0.1",
-        "engine_version": single_owner.VERSION,
-        "assumptions": single_owner.ASSUMPTIONS,
-        "warnings": [],
-    }
-    try:
-        inputs = json.loads(input_path.read_text(encoding="utf-8"))
-        result, raw, warnings = single_owner.run(inputs, _generation(inputs))
-        data = json.dumps(_finite(raw), allow_nan=False).encode()
-        (out / RAW_RESULT).write_bytes(data)
-    except Exception as exc:  # PySAM raises a bare Exception for every engine error
-        message = (str(exc).strip() or type(exc).__name__)[:4000]
-        return output | {"status": "failed", "error": {"message": message}}
-    return output | {
-        "status": "succeeded",
-        "warnings": warnings,
-        "normalized_result": result,
-        "raw_result": {
-            "path": RAW_RESULT,
-            "sha256": hashlib.sha256(data).hexdigest(),
-            "media_type": "application/json",
-        },
-    }
+def _run(inputs: dict[str, Any]) -> kit.Outcome:
+    result, raw, warnings = single_owner.run(inputs, _generation(inputs))
+    return kit.Outcome(result, _finite(raw), warnings)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(prog="gta_pysam")
-    commands = parser.add_subparsers(dest="command", required=True)
-    run = commands.add_parser("run")
-    run.add_argument("--run-type", required=True, choices=["ppa_single_owner"])
-    run.add_argument("--input", required=True, type=Path)
-    run.add_argument("--out", required=True, type=Path)
-    commands.add_parser("version")
-    args = parser.parse_args()
-    if args.command == "version":
-        print(json.dumps({"engine_version": single_owner.VERSION}))
-    else:
-        print(json.dumps(_run(args.input, args.out)))
-
-
-main()
+kit.cli(
+    prog="gta_pysam",
+    run_types=["ppa_single_owner"],
+    engine_version=single_owner.VERSION,
+    assumptions=single_owner.ASSUMPTIONS,
+    run=_run,
+)

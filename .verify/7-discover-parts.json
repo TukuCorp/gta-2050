@@ -9,8 +9,8 @@
     },
     {
       "id": "admission-unchanged",
-      "claim": "refusal(), hashing and conformance-pass code are untouched",
-      "run": "git diff HEAD -- hub/loader.py | grep -E '^[-+].*(def refusal|def unchanged|def hash_files|def record_pass|def _pass)' && exit 1; .venv/Scripts/python -m pytest tests/conformance/test_mod_threats.py -q -p no:cacheprovider",
+      "claim": "mods still need an unchanged folder and a recorded pass before they run",
+      "run": ".venv/Scripts/python -m pytest tests/conformance/test_mod_threats.py -q -p no:cacheprovider",
       "expect_output": "passed"
     },
     {

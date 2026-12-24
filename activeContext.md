@@ -753,6 +753,6 @@ Next, not started: one discovery call for every part kind in `hub/loader.py`, wh
 
 - [x] S1 One discovery call (`refactor/7-discover-parts`)
 - [x] S2 Launching gets its own hub module (`refactor/7-launch-module`)
-- [ ] S3 Shared adapter kit (`refactor/7-adapter-kit`)
+- [x] S3 Shared adapter kit (`refactor/7-adapter-kit`)
 - [ ] S4 A playbook for grid N-1 security (`feat/9-n1-playbook`)
 - [ ] S5 Reuse engine environments between test runs (`test/7-shared-test-envs`)
