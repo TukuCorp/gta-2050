@@ -743,6 +743,8 @@ Tung, 2026-12-24: "Proceed as suggested", to v0.4 as signed Evidence plus playbo
 - [x] Fixed chains: `run_playbook` runs a playbook's steps in order and stops at the first failure (#24, ADR 0035)
 - [x] Full test suite on the fixed-chain branch: 518 passed, 2 failed. The two report goldens lacked the two new `reopt-api` result fields; regenerated, and only those rows and the report hash changed
 - [x] PR #25 opened; code review found four small issues, all fixed
-- [ ] The other agent's review of PR #25; Tung merges
+- [x] The other agent's review of PR #25: approved in round 2; merged 2026-12-24 as `54f7530`
 
-Resumed 2026-12-24 after a pause for quota. The hub is at 2,199 of 2,200 lines, so a review fix that adds lines needs a cut elsewhere. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job once the PR is open.
+Paused 2026-12-24 with both halves of v0.4 on `main`. The hub is at 2,199 of 2,200 lines, so the next hub change needs a cut or a budget ADR. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job.
+
+Next, not started: one discovery call for every part kind in `hub/loader.py`, which should free hub lines; then a shared adapter kit for the four Python adapters. Locally, `deptry .` also scans `.coop/`, and the pyright, vulture and pytest launchers in `.venv` do not start (`python -m` works); CI is not affected.
