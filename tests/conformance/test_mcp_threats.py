@@ -23,6 +23,7 @@ TOOLS = {
     "list_parts",
     "describe_run_type",
     "start_run",
+    "run_playbook",
     "get_run_status",
     "get_run_result",
     "render_report",

@@ -1,0 +1,29 @@
+{
+  "task": "fixed-chain playbooks (#24)",
+  "claims": [
+    {
+      "id": "chain-over-mcp",
+      "claim": "run_playbook runs the steps in order over a real MCP client, links their lineage, stops at the first failure and refuses bad inputs before any run",
+      "run": ".venv/Scripts/python -m pytest tests/conformance/test_playbook_chains.py tests/conformance/test_mcp_threats.py -q -p no:cacheprovider",
+      "expect_output": "^22 passed"
+    },
+    {
+      "id": "shipped-chains-match-playbooks",
+      "claim": "each built-in chain file gives the order and values its playbook's text gives, and REopt's recorded result fits PySAM's inputs",
+      "run": ".venv/Scripts/python -m pytest tests/test_playbooks.py tests/test_examples.py tests/adapters/test_reopt_api.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    },
+    {
+      "id": "real-engine-chain",
+      "claim": "a built-in chain runs a real engine through gta serve and ends in a report",
+      "run": ".venv/Scripts/python -X utf8 scripts/record_playbook_run.py grid-hosting-capacity --inputs tests/golden/opendss-hca --out .tmp/verify-grid && grep -c 'Call `run_playbook`' .tmp/verify-grid/transcript.md && ls .tmp/verify-grid/data/reports",
+      "expect_output": "report_[0-9a-f]{32}\\.html"
+    },
+    {
+      "id": "budget-and-contracts",
+      "claim": "the hub stays within the 2,200-line budget, and no schema in spec/ and no dependency file changes",
+      "run": ".venv/Scripts/python -m pytest tests/test_repo_rules.py -q -p no:cacheprovider && git diff --quiet origin/main -- spec/adapter.schema.json spec/evidence.schema.json spec/run-output.schema.json tests/test_repo_rules.py requirements.txt requirements-test.txt requirements-dev.txt && ls spec/evidence.schema.json && echo unchanged",
+      "expect_output": "^unchanged"
+    }
+  ]
+}

@@ -80,7 +80,7 @@ A mod is installed by copying its folder to `<data root>/mods/<name>/`; deleting
 
 ## Hub MCP tools
 
-Seven MCP tools, the same for every engine. Every run, short or long, goes through `start_run` (ADR 0003).
+Eight MCP tools, the same for every engine. Every run, short or long, starts in the background, through `start_run` (ADR 0003) or as a step of `run_playbook` (ADR 0035).
 
 | MCP tool | Takes | Returns |
 |---|---|---|
@@ -88,12 +88,13 @@ Seven MCP tools, the same for every engine. Every run, short or long, goes throu
 | `list_parts` | nothing | Every part found: name, kind, built-in or mod, wrap status, and for adapters their run types. Stubs appear with the reason they did not load |
 | `describe_run_type` | adapter, run type | The input and result schemas and the adapter's limitations |
 | `start_run` | adapter, run type, inputs, `derived_from` (run ids), idempotency key | `run_id` and status. Inputs are validated against the input schema before the engine starts; a repeated idempotency key returns the original run |
-| `get_run_status` | run id | `queued`, `running`, `succeeded` or `failed`, with progress when the engine reports it |
+| `run_playbook` | playbook, `inputs` (one object for each step) | The first run's `run_id` and status. The steps run in the fixed order of `playbooks/<name>.chain.json`, each on the result of the one before, and stop at the first failure. Every step's inputs are checked before the first run starts; a field the chain sets is refused |
+| `get_run_status` | run id | `queued`, `running`, `succeeded` or `failed`. For a run that `run_playbook` started, also `playbook`: the chain's `name`, `status` (`running`, `succeeded` or `stopped`), `step`, `steps`, `run_ids` so far, and the `error` that stopped it |
 | `get_run_result` | run id | The Evidence record |
 | `render_report` | run ids, `title`, `answer`, `view` (optional) | Paths of one offline HTML report built from those runs and everything in their lineage, and of the Process Run Crate beside it (ADR 0016). `title` (the question, 1 to 200 characters) and `answer` (the agent's conclusion, 1 to 4,000) are plain text from the agent, counted in code points as sent, then stripped and escaped like engine text and labelled as the agent's words; they never shape the report's path (ADR 0015). `view` names an installed, checked report view mod (ADR 0031) |
 
 - `gta serve` serves these tools over stdio. The data root and the inputs folder are its options (`--data-root`, `--inputs`), set in the MCP client's config, never MCP arguments. `start_run` checks and stages the inputs before it returns, so a rejected request is a tool error and starts no run; the engine then runs in the background. Idempotency keys last as long as the server process (ADR 0014).
 - `gta doctor` prints the `doctor` checks and exits non-zero on any problem except an unset or empty secret, a missing Docker, or an unpulled Docker image: each blocks only some adapters' runs, so the check carries `"warning": true` and names the adapters, the report lists it in `warnings`, and `ok` stays true. Both build any adapter environment not built yet and run its `version` command, so a missing wheel shows up before the first run.
-- Playbooks are the hub's own `playbooks/*.md` files, served as MCP prompts named after the file (`onsite-ppa`). A mod cannot add one, and the conformance tests pin the prompt set as they pin the tools (T9). Each ```json block headed `<adapter> <run_type>` is an example input that must pass that run type's input schema.
+- Playbooks are the hub's own `playbooks/*.md` files, served as MCP prompts named after the file (`onsite-ppa`). A mod cannot add one, and the conformance tests pin the prompt set as they pin the tools (T9). Each ```json block headed `<adapter> <run_type>` is an example input that must pass that run type's input schema. `playbooks/<name>.chain.json` holds the same steps for `run_playbook`: `adapter`, `run_type`, `fixed` (constants) and `from_previous` (each field takes `raw_result`, the previous run's file, or `result.<field>`). A test compares it with the text (ADR 0035).
 - Lineage comes from `derived_from` plus any earlier run whose output files appear in the inputs.
 - There is deliberately no MCP tool that installs, enables or edits a part, runs an arbitrary command, or writes outside a run folder (ADR 0006, DEC-023).

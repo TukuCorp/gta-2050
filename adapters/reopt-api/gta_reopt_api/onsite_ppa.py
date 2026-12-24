@@ -82,12 +82,14 @@ def result(response: dict[str, Any]) -> Result:
         engine_version=engine,
         normalized={
             "pv_kw": pv["size_kw"],
+            "pv_installed_cost": round(pv["size_kw"] * used["PV"]["installed_cost_per_kw"], 2),
             "storage_kw": storage["size_kw"],
             "storage_kwh": storage["size_kwh"],
             "year_one_pv_kwh": pv_kwh,
             "annual_payment_to_owner": payment,
             "implied_ppa_price_per_kwh": round(payment / pv_kwh, 4) if pv_kwh else None,
             "offtaker_npv": finance["npv"],
+            "analysis_years": terms["analysis_years"],
             "currency": "USD",
         },
         assumptions=[

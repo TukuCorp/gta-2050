@@ -1,9 +1,9 @@
 """Record a scripted run of one playbook over `gta serve`, for docs/examples/.
 
 Usage: python -X utf8 scripts/record_playbook_run.py PLAYBOOK --inputs FOLDER --out FOLDER
-A real MCP client starts the server over stdio, reads the playbook's prompt, starts its example
-inputs in order, passing each run's id on to the next, and renders one report. No AI agent takes
-part, so the transcript shows that the playbook's inputs and chain work, not how an agent reads it.
+A real MCP client starts the server over stdio, reads the playbook's prompt, runs its example
+inputs as one fixed chain (ADR 0035) and renders one report. No AI agent takes part, so the
+transcript shows that the playbook's inputs and chain work, not how an agent reads it.
 """
 
 import argparse
@@ -20,7 +20,6 @@ from mcp import Client, StdioServerParameters
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = re.compile(r"```json (\S+) (\S+)\n(.*?)```", re.S)
-PLACEHOLDER = re.compile(r"run_[0-9a-f]{32}")
 SHOWN = 2000  # characters of a result the transcript keeps
 POLL_SECONDS = 2
 
@@ -53,17 +52,16 @@ class Recorder:
         )
         return body
 
-    async def run(self, adapter: str, run_type: str, inputs: dict[str, Any]) -> dict[str, Any]:
-        """Start a run, wait for it and return its Evidence record."""
-        started = {"adapter": adapter, "run_type": run_type, "inputs": inputs}
-        run_id = {"run_id": (await self.call("start_run", started))["run_id"]}
-        while (await self.ask("get_run_status", run_id))["status"] in ("queued", "running"):
+    async def run(self, playbook: str, inputs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Run the playbook's chain, wait for it and return each run's Evidence record."""
+        started = await self.call("run_playbook", {"playbook": playbook, "inputs": inputs})
+        run_id = {"run_id": started["run_id"]}
+        while (await self.ask("get_run_status", run_id))["playbook"]["status"] == "running":
             await asyncio.sleep(POLL_SECONDS)
-        await self.call("get_run_status", run_id)
-        record = await self.call("get_run_result", run_id)
-        if record["activity"]["status"] != "succeeded":
-            raise RuntimeError(f"{adapter} {run_type} failed: {record['activity'].get('error')}")
-        return record
+        chain = (await self.call("get_run_status", run_id))["playbook"]
+        if chain["status"] != "succeeded":
+            raise RuntimeError(f"{playbook} stopped: {chain['error']}")
+        return [await self.call("get_run_result", {"run_id": r}) for r in chain["run_ids"]]
 
 
 def answer(playbook: str, records: list[dict[str, Any]]) -> str:
@@ -80,6 +78,16 @@ def answer(playbook: str, records: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def chain_inputs(playbook: str, text: str) -> list[dict[str, Any]]:
+    """The example inputs in the playbook's text, without the fields its chain sets."""
+    steps = json.loads((ROOT / "playbooks" / f"{playbook}.chain.json").read_text(encoding="utf-8"))
+    inputs: list[dict[str, Any]] = []
+    for step, (_, _, example) in zip(steps, EXAMPLE.findall(text), strict=True):
+        own = step.get("fixed", {}) | step.get("from_previous", {})
+        inputs.append({k: v for k, v in json.loads(example).items() if k not in own})
+    return inputs
+
+
 async def record(playbook: str, inputs: Path, data_root: Path) -> str:
     """Run the playbook in `data_root` and return the transcript."""
     serve = ["-X", "utf8", "-c", "from hub.cli import app; app()", "serve"]
@@ -89,11 +97,7 @@ async def record(playbook: str, inputs: Path, data_root: Path) -> str:
         recorder = Recorder(client, data_root)
         prompt = await client.get_prompt(playbook)
         text = "".join(getattr(message.content, "text", "") for message in prompt.messages)
-        records: list[dict[str, Any]] = []
-        for adapter, run_type, example in EXAMPLE.findall(text):
-            if records:  # the example names an earlier run by a placeholder id
-                example = PLACEHOLDER.sub(records[-1]["evidence_id"], example)
-            records.append(await recorder.run(adapter, run_type, json.loads(example)))
+        records = await recorder.run(playbook, chain_inputs(playbook, text))
         report = {
             "run_ids": [r["evidence_id"] for r in records],
             "title": text.splitlines()[0].removeprefix("# "),

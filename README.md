@@ -57,7 +57,7 @@ Copy the synthetic CC0 inputs for a playbook flat into `--inputs`, then ask the 
 | `bank-transition-risk` *(beta, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` |
 | `grid-hosting-capacity` | How much PV can a feeder host before a limit binds | None; uses the bundled feeder |
 
-Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent does the chaining; the hub has no workflow engine.
+Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent can take the steps one at a time, or run them as one fixed chain with the `run_playbook` tool, which passes each result on and stops at the first failure (ADR 0035). The hub has no general workflow engine.
 
 ## Sign a report
 

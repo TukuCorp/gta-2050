@@ -1,0 +1,21 @@
+[
+  {
+    "adapter": "reopt-api",
+    "run_type": "onsite_ppa"
+  },
+  {
+    "adapter": "pysam",
+    "run_type": "ppa_single_owner",
+    "fixed": {
+      "generation_pointer": "/outputs/PV/production_factor_series",
+      "generation_per_kw": true
+    },
+    "from_previous": {
+      "generation_profile": "raw_result",
+      "system_capacity_kw": "result.pv_kw",
+      "installed_cost": "result.pv_installed_cost",
+      "ppa_price_per_kwh": "result.implied_ppa_price_per_kwh",
+      "analysis_period_years": "result.analysis_years"
+    }
+  }
+]

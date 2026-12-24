@@ -13,6 +13,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from hub import crate, evidence
+from hub.chains import Chains
 from hub.doctor import doctor as run_doctor
 from hub.loader import PLAYBOOKS, Adapter, Part, View, discover_parts, discover_views
 from hub.report import render_report as build_report
@@ -37,6 +38,7 @@ class Hub:
             stub | {"reason": evidence.without_home(stub["reason"])} for stub in stubs + unloaded
         ]
         self.runner = Runner(data_root, inputs_folder)
+        self.chains = Chains(self.runner, self.adapter)
 
     def adapter(self, name: str) -> Adapter:
         if name not in self.adapters:
@@ -120,10 +122,21 @@ def build_server(adapters_folder: Path, data_root: Path, inputs_folder: Path) ->
             return {"run_id": run_id, "status": hub.runner.status(run_id)}
 
     @server.tool()
-    def get_run_status(run_id: str) -> dict[str, Any]:
-        """A run's status: queued, running, succeeded or failed."""
+    def run_playbook(playbook: str, inputs: list[dict[str, Any]]) -> dict[str, Any]:
+        """Run a playbook's steps in their fixed order and stop at the first failure. `inputs`
+        holds one object for each step, without the fields the chain sets; the prompt names them.
+        Returns the first run's id: poll get_run_status until its `playbook` stops running."""
         with _tool_errors():
+            run_id = hub.chains.start(playbook, inputs)
             return {"run_id": run_id, "status": hub.runner.status(run_id)}
+
+    @server.tool()
+    def get_run_status(run_id: str) -> dict[str, Any]:
+        """A run's status: queued, running, succeeded or failed. `playbook`, on a run_playbook run,
+        is the chain's own: running, succeeded or stopped, its run ids so far and any error."""
+        with _tool_errors():
+            status = {"run_id": run_id, "status": hub.runner.status(run_id)}
+            return status | hub.chains.progress(run_id)
 
     @server.tool()
     def get_run_result(run_id: str) -> dict[str, Any]:
