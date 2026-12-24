@@ -1,0 +1,24 @@
+{
+  "task": "process launching in its own hub module (#7)",
+  "claims": [
+    {
+      "id": "contract",
+      "claim": "hub.report cannot reach hub.runner, directly or indirectly",
+      "run": "PYTHONPATH=\"adapters/pysam;adapters/reopt-api;adapters/opendss-hca;adapters/pandapower-n1\" .venv/Scripts/lint-imports",
+      "expect_output": "the report never imports the runner KEPT"
+    },
+    {
+      "id": "behaviour",
+      "claim": "runs, timeouts, environment builds, report views and the doctor behave as before",
+      "run": ".venv/Scripts/python -m pytest tests/hub tests/conformance -q -p no:cacheprovider",
+      "expect_output": "passed",
+      "timeout": 1500
+    },
+    {
+      "id": "budget",
+      "claim": "the hub is 2,189 lines and within its budget",
+      "run": "cat hub/*.py | wc -l && .venv/Scripts/python -m pytest tests/test_repo_rules.py -q -p no:cacheprovider",
+      "expect_output": "^\\s*2189"
+    }
+  ]
+}

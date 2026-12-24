@@ -10,7 +10,7 @@ import pytest
 
 from hub import evidence, runner, runs, staging
 from hub.loader import Adapter, LoadError, load_adapter
-from hub.runs import InputError
+from hub.runs import InputError, RunError
 from tests.conformance.conftest import copy_echo, record_pass
 from tests.conformance.echo_runs import error, run_echo, status
 
@@ -24,7 +24,7 @@ def test_doctor_refuses_a_mod_edited_after_startup(tmp_path: Path) -> None:
     # Tamper with the mod after startup (its loaded content_hash no longer matches disk).
     (mod_folder / "tampered.txt").write_text("changed", encoding="utf-8")
 
-    with pytest.raises(runner.RunError, match="changed since it was loaded"):
+    with pytest.raises(RunError, match="changed since it was loaded"):
         runner.engine_version(mod, data_root)
 
 
@@ -56,7 +56,7 @@ def test_build_env_handles_venv_failure_without_type_error(tmp_path: Path) -> No
     # A plain file at envs/<name> is ignored by shutil.rmtree and makes `python -m venv` fail.
     (envs / adapter.manifest["name"]).write_text("blocker", encoding="utf-8")
 
-    with pytest.raises(runner.RunError, match="building its environment failed"):
+    with pytest.raises(RunError, match="building its environment failed"):
         runner.adapter_python(adapter, data_root)
 
 
@@ -165,7 +165,7 @@ def test_build_env_turns_bad_purelib_output_into_run_error(
 
     monkeypatch.setattr(runner, "_child_stdout", fake_child)
 
-    with pytest.raises(runner.RunError, match="building its environment failed"):
+    with pytest.raises(RunError, match="building its environment failed"):
         runner.adapter_python(adapter, tmp_path / "data")
 
 

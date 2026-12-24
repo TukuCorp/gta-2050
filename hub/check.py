@@ -13,8 +13,8 @@ from typing import Any, cast
 from hub import evidence
 from hub.loader import SPEC, Adapter, View, record_pass, unchanged
 from hub.report import draw
-from hub.runner import RunError, Runner
-from hub.runs import RECORD, InputError
+from hub.runner import Runner
+from hub.runs import RECORD, InputError, RunError
 
 EXAMPLES = "examples"
 

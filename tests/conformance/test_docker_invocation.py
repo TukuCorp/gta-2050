@@ -10,7 +10,8 @@ from pathlib import Path
 import pytest
 
 from hub.loader import Adapter, load_adapter
-from hub.runner import RunError, Runner, docker_argv
+from hub.runner import Runner, docker_argv
+from hub.runs import RunError
 from hub.staging import stage_inputs
 from tests.conformance.conftest import DOCKER_IMAGE, copy_docker_echo, record_pass
 

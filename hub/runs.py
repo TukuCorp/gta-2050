@@ -23,6 +23,10 @@ class InputError(ValueError):
     """A tool's inputs are rejected; the message says why. No run folder or report is written."""
 
 
+class RunError(Exception):
+    """The adapter's environment or runtime is unusable."""
+
+
 def new_run_id() -> str:
     """128 random bits, so another caller's run cannot be guessed (T3)."""
     return f"run_{secrets.token_hex(16)}"

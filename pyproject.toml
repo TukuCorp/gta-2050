@@ -76,3 +76,9 @@ allow_indirect_imports = true
 name = "adapters never import each other"
 type = "independence"
 modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1"]
+
+[[tool.importlinter.contracts]]
+name = "the report never imports the runner"
+type = "forbidden"
+source_modules = ["hub.report"]
+forbidden_modules = ["hub.runner"]
