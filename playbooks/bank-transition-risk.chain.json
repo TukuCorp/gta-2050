@@ -1,0 +1,13 @@
+[
+  {
+    "adapter": "pacta",
+    "run_type": "loanbook_alignment"
+  },
+  {
+    "adapter": "trisk",
+    "run_type": "transition_stress",
+    "from_previous": {
+      "pacta_result": "raw_result"
+    }
+  }
+]

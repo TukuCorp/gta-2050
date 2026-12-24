@@ -2,6 +2,8 @@
 
 Use this when someone asks how much rooftop PV or battery storage a distribution feeder can connect, node by node, before voltage or line limits are hit. Run one step at a time with the gta tools; the Evidence records the feeder, the limits and the engine, so the report shows what was actually tested.
 
+**As a fixed chain:** `run_playbook` with `grid-hosting-capacity` and `inputs` holding one object, the inputs of step 2, starts the same run.
+
 ## 1. Ask for what the run needs
 - The feeder. Only feeders bundled with the adapter can be used; today that is `synthetic_25bus`, a gta-generated 12.47 kV radial feeder that is not a real network. If the user wants their own utility feeder, explain that it is not supported yet and stop.
 - Optional: the step size (`step_kw`, default 50), the largest size to try (`max_kw`, default 5,000), the load levels (`pv_load_level`, default 0.3 of peak; `peak_load_level`, default 1.0), the voltage band (`voltage_min_pu` 0.95, `voltage_max_pu` 1.05) and the line limit (`thermal_limit_pct`, default 100).

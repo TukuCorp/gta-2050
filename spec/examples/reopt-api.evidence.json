@@ -4,12 +4,14 @@
   "entity": {
     "normalized_result": {
       "pv_kw": 941.2,
+      "pv_installed_cost": 1317680,
       "storage_kw": 203.8,
       "storage_kwh": 992.8,
       "year_one_pv_kwh": 1501287,
       "annual_payment_to_owner": 155571,
       "implied_ppa_price_per_kwh": 0.104,
       "offtaker_npv": 400227,
+      "analysis_years": 20,
       "currency": "USD"
     },
     "raw_result": {

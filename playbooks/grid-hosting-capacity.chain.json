@@ -1,0 +1,6 @@
+[
+  {
+    "adapter": "opendss-hca",
+    "run_type": "node_hosting_capacity"
+  }
+]

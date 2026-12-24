@@ -5,16 +5,23 @@
   "additionalProperties": false,
   "required": [
     "pv_kw",
+    "pv_installed_cost",
     "storage_kw",
     "storage_kwh",
     "year_one_pv_kwh",
     "annual_payment_to_owner",
     "implied_ppa_price_per_kwh",
     "offtaker_npv",
+    "analysis_years",
     "currency"
   ],
   "properties": {
     "pv_kw": { "description": "Optimal PV size, kW DC.", "type": "number", "minimum": 0 },
+    "pv_installed_cost": {
+      "description": "The PV size times the installed cost per kW REopt used, before incentives and without storage.",
+      "type": "number",
+      "minimum": 0
+    },
     "storage_kw": { "description": "Optimal battery power.", "type": "number", "minimum": 0 },
     "storage_kwh": { "description": "Optimal battery energy capacity.", "type": "number", "minimum": 0 },
     "year_one_pv_kwh": { "description": "PV energy produced in the first year.", "type": "number", "minimum": 0 },
@@ -29,6 +36,10 @@
     "offtaker_npv": {
       "description": "The offtaker's net present value over the analysis period, against keeping today's bill.",
       "type": "number"
+    },
+    "analysis_years": {
+      "description": "The years the payment and the net present value cover.",
+      "type": "integer"
     },
     "currency": { "const": "USD" }
   }

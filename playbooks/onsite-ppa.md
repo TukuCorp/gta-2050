@@ -2,6 +2,8 @@
 
 Use this when someone asks what onsite solar (and storage) a site should host under a third-party PPA, and at what price the owner earns its target return. Run one step at a time with the gta tools; each run's Evidence links back to the runs it used, so the report shows the path you actually took.
 
+**As a fixed chain:** once you have the inputs, `run_playbook` with `onsite-ppa` runs steps 2 and 3 in this order. `inputs` is two objects: REopt's inputs, then PySAM's without the fields the chain sets (`system_capacity_kw`, `generation_profile`, `generation_pointer`, `generation_per_kw`, `installed_cost`, `ppa_price_per_kwh`, `analysis_period_years`), so usually only `target_irr`. Poll `get_run_status` with the returned run id until `playbook` is no longer `running`. If it succeeded, go to step 4 with the `run_ids` it lists. If it stopped, tell the user its `error` and never report a failed run: at its `step` 2 REopt succeeded, so report the REopt run alone (REopt finding no PV worth building stops the chain there); at its `step` 1 there is nothing to report.
+
 ## 1. Ask for what the runs need
 - The site's latitude and longitude.
 - Two CSV files in the user's inputs folder, 8,760 hourly rows each: the site load in kW (column `load_kw`) and the time-of-use energy rate per kWh (column `rate_per_kwh`).
@@ -27,9 +29,9 @@ From `get_run_result`, note the run id, `pv_kw`, `storage_kw`, `storage_kwh`, `a
 Start `pysam` `ppa_single_owner` on REopt's generation, by naming REopt's raw result and the hourly series inside it:
 - `system_capacity_kw`: REopt's `pv_kw` (the series is per kW of that size).
 - `generation_profile`: `<REopt run id>/raw_result.json` (the run id already starts with `run_`), with `generation_pointer` `/outputs/PV/production_factor_series` and `generation_per_kw` true.
-- `installed_cost`: `pv_kw` times the `pv_installed_cost_per_kw` REopt used (the user's value, or the default in its input schema).
+- `installed_cost`: REopt's `pv_installed_cost`.
 - `ppa_price_per_kwh`: REopt's `implied_ppa_price_per_kwh`, the offer to test.
-- `target_irr`: the owner's target; `analysis_period_years`: the same years REopt used (20 by default).
+- `target_irr`: the owner's target; `analysis_period_years`: REopt's `analysis_years`.
 
 ```json pysam ppa_single_owner
 {

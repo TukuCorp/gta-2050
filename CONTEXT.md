@@ -45,7 +45,7 @@ The `adapter.yaml` file that declares what an adapter's engine needs, accepts an
 _Avoid_: config, spec file
 
 **Playbook**:
-A part that tells an agent how to chain runs to answer one practitioner question. The agent does the chaining; gta-2050 has no workflow engine.
+A part that tells an agent how to chain runs to answer one practitioner question. The agent does the chaining, or runs the playbook as one fixed chain with `run_playbook` (ADR 0035); gta-2050 has no general workflow engine.
 _Avoid_: workflow, pipeline, recipe
 
 **Report view**:

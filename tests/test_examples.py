@@ -15,7 +15,8 @@ EXAMPLES = sorted(
 )
 RUN_ID = re.compile(r"run_[0-9a-f]{32}")
 # Claude Code prefixes the server's name; the scripted client does not (#4).
-START_RUN = re.compile(r"### Call `(?:mcp__gta__)?start_run`")
+# A fixed chain's status lists the runs it started (ADR 0035).
+STARTED = re.compile(r"### Call `(?:mcp__gta__)?(?:start_run|get_run_status)`")
 
 
 def test_every_playbook_has_a_recorded_run() -> None:
@@ -37,10 +38,11 @@ def test_the_examples_evidence_validates(example: Path) -> None:
 def test_the_reports_lineage_is_the_runs_the_transcript_started(example: Path) -> None:
     transcript = (example / "transcript.md").read_text(encoding="utf-8")
     run_ids: set[str] = set()
-    for call in START_RUN.split(transcript)[1:]:
-        started = RUN_ID.search(call.split("### Result", 1)[1])
+    assert re.search(r"### Call `(?:mcp__gta__)?(?:start_run|run_playbook)`", transcript)
+    for call in STARTED.split(transcript)[1:]:
+        started = RUN_ID.findall(call.split("### Result", 1)[1].split("### ", 1)[0])
         assert started, call
-        run_ids.add(started[0])
+        run_ids |= set(started)
     assert run_ids, f"{example.name}'s transcript starts no runs"
     (crate,) = (example / "data" / "reports").glob("*.crate/ro-crate-metadata.json")
 

@@ -24,7 +24,7 @@ print(json.dumps({
     "adapters": {name: a.origin for name, a in adapters.items()},
     "stubs": stubs,
     "schema": "properties" in spec_schema("run-output"),
-    "playbooks": sorted(p.name for p in PLAYBOOKS.glob("*.md")),
+    "playbooks": sorted(p.name for p in PLAYBOOKS.iterdir()),
     "version": evidence.version(),
     "view": str(VIEW) if VIEW.is_file() else None,
 }))
@@ -65,6 +65,6 @@ def test_an_installed_wheel_loads_the_built_ins(tmp_path: Path) -> None:
     assert found["adapters"] == built_in
     assert found["stubs"] == []
     assert found["schema"] is True
-    assert found["playbooks"] == sorted(p.name for p in (ROOT / "playbooks").glob("*.md"))
+    assert found["playbooks"] == sorted(p.name for p in (ROOT / "playbooks").iterdir())
     assert found["version"] == "0.1.0a1"
     assert found["view"] is not None and Path(found["view"]).is_relative_to(site)

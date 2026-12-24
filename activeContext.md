@@ -739,5 +739,10 @@ Tung, 2026-12-24: "Proceed as suggested", to v0.4 as signed Evidence plus playbo
 - [x] Signing design: one signature over the crate, by the user's own SSH key through `ssh-keygen` (ADR 0034). No schema change, so it does not wait for the outside reviewer (V2-3)
 - [x] `gta sign` and `gta verify`, tested on a real run with real keys
 - [x] Hub budget about 2,200 lines (ADR 0034)
-- [ ] Review; Tung merges
-- [ ] Fixed chains: one MCP tool runs a playbook's steps in order and stops at the first failure (own issue and ADR)
+- [x] Review; Tung merged (PR #23)
+- [x] Fixed chains: `run_playbook` runs a playbook's steps in order and stops at the first failure (#24, ADR 0035)
+- [x] Full test suite on the fixed-chain branch: 518 passed, 2 failed. The two report goldens lacked the two new `reopt-api` result fields; regenerated, and only those rows and the report hash changed
+- [x] PR #25 opened; code review found four small issues, all fixed
+- [ ] The other agent's review of PR #25; Tung merges
+
+Resumed 2026-12-24 after a pause for quota. The hub is at 2,199 of 2,200 lines, so a review fix that adds lines needs a cut elsewhere. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job once the PR is open.
