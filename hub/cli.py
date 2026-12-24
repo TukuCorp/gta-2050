@@ -119,12 +119,15 @@ def verify(
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
     states = [state for _, state in files]
+    if changed := states.count(signing.CHANGED):
+        typer.echo(f"FAILED: {changed} of {len(states)} files changed since the report was made")
+        raise typer.Exit(1)
     if absent := states.count(signing.ABSENT):
         typer.echo(f"{absent} of {len(states)} files could not be checked")
     typer.echo(said or "NOT SIGNED: anyone could have changed this report and its hashes")
     if said and not signer:
         typer.echo("This does not say whose key it is; pass --signer with the key you expect.")
-    if signing.CHANGED in states or (signer and not said):
+    if signer and not said:
         raise typer.Exit(1)
 
 

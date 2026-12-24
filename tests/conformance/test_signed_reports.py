@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -86,10 +87,14 @@ def test_an_edited_file_fails(report: Path, key: Path, edited: str) -> None:
     (path,) = root.glob(edited)
     rewrite(path, path.read_text(encoding="utf-8") + " ")
 
-    done = gta("verify", report, "--signer", public(key))
+    for signer in ([], ["--signer", public(key)]):
+        done = gta("verify", report, *signer)
 
-    assert done.exit_code == 1
-    assert f"CHANGED   {path.relative_to(root).as_posix()}" in done.output
+        assert done.exit_code == 1
+        assert f"CHANGED   {path.relative_to(root).as_posix()}" in done.output
+        # The last line is what a reader sees, so it must not be about a sound signature.
+        assert done.output.splitlines()[-1].startswith("FAILED: 1 of 5 files changed")
+        assert "signed by" not in done.output and "Good" not in done.output
 
 
 def test_a_forged_crate_fails_even_when_its_hashes_match(report: Path, key: Path) -> None:
@@ -185,6 +190,20 @@ def test_a_broken_crate_is_a_plain_error(report: Path, content: bytes) -> None:
 
     assert done.exit_code == 1
     assert "is not one gta wrote" in done.output
+
+
+def test_a_linked_crate_folder_is_refused(report: Path, key: Path, tmp_path: Path) -> None:
+    folder = crate.folder(report)
+    target = Path(shutil.move(folder, tmp_path / "elsewhere"))
+    if os.name == "nt":  # a junction, which any Windows account can make
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(folder), str(target)], check=True)
+    else:
+        folder.symlink_to(target, target_is_directory=True)
+
+    for done in (gta("verify", report), gta("sign", report, "--key", key)):
+        assert done.exit_code == 1
+        assert "is a link" in done.output
+    assert not list(target.glob("*.sig"))
 
 
 def test_a_private_key_is_not_taken_as_the_signer(report: Path, key: Path) -> None:

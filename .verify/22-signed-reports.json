@@ -5,7 +5,7 @@
       "id": "sign-and-verify",
       "claim": "gta sign and gta verify work on a real run with a real SSH key, and an edited page, record, input or raw result, a forged crate or another key fails",
       "run": ".venv/Scripts/python -m pytest tests/conformance/test_signed_reports.py -q -p no:cacheprovider",
-      "expect_output": "^28 passed"
+      "expect_output": "^29 passed"
     },
     {
       "id": "hub-within-budget",

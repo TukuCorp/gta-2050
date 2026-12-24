@@ -14,7 +14,7 @@ from typing import Any
 
 from hub import crate, runs
 from hub.evidence import visible
-from hub.loader import schema_error, spec_schema, write_whole
+from hub.loader import is_link, schema_error, spec_schema, write_whole
 from hub.runs import InputError
 
 NAMESPACE = "gta-report"  # ssh-keygen refuses a signature made for any other purpose
@@ -59,6 +59,8 @@ def _line(value: Any) -> str:
 
 def check(report: Path) -> tuple[bytes, list[tuple[str, str]]]:
     """The crate's bytes, and each file it names with its state against the crate's sha256."""
+    if is_link(crate.folder(report)):
+        raise InputError("the report's .crate folder is a link, which is not allowed")
     data = runs.read_file("crate", _metadata(report))
     root = report.resolve().parent.parent
     page = hashlib.sha256(runs.read_file("report", report)).hexdigest()
