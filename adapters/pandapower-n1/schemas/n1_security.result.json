@@ -20,7 +20,7 @@
       "items": { "enum": ["thermal", "overvoltage", "undervoltage", "islanded", "not_converged"] }
     },
     "state": {
-      "description": "One power flow. The worst values are null when it did not converge.",
+      "description": "One power flow. The worst values are null when it did not converge, and the loading is also null when no line is left in service.",
       "type": "object",
       "additionalProperties": false,
       "required": [

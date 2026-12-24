@@ -59,6 +59,17 @@ Copy the synthetic CC0 inputs for a playbook flat into `--inputs`, then ask the 
 
 Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent does the chaining; the hub has no workflow engine.
 
+## Sign a report
+
+`gta sign` signs a report, and every file behind it, with your own SSH key. `gta verify` tells a reader whether anything changed since.
+
+```bash
+gta sign ~/gta/reports/report_<id>.html --key ~/.ssh/id_ed25519
+gta verify ~/gta/reports/report_<id>.html --signer their-key.pub
+```
+
+Send the report together with the `.crate` folder beside it, and give your public key by a route the reader trusts. A signature shows which key signed. It does not show that the results are right (ADR 0034).
+
 ## User mods
 
 Wrap another CLI tool as a local mod by copying the example mod into your data root, editing it, running `gta check` and restarting `gta serve`:

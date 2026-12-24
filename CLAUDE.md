@@ -22,7 +22,7 @@ Install once: `uv venv .venv` then `uv pip install --python .venv --require-hash
 - Tool versions are hash-pinned in `requirements-dev.txt` (ADR 0008). A new tool, runtime dependency or test dependency needs an ADR.
 
 ## Budgets (revised only by ADR)
-- v0.2 hub: about 2,000 lines of `hub/*.py`, tests excluded, enforced by `tests/test_repo_rules.py` (ADR 0029; was 1,800 in ADR 0020).
+- v0.4 hub: about 2,200 lines of `hub/*.py`, tests excluded, enforced by `tests/test_repo_rules.py` (ADR 0034; was 2,000 in ADR 0029).
 - A PR: about 400 changed lines. Over that, the summary says why, or the PR is split.
 - A code file: 1,000 lines at most (enforced by `tests/test_repo_rules.py`).
 
