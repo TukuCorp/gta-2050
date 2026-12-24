@@ -741,7 +741,7 @@ Tung, 2026-12-24: "Proceed as suggested", to v0.4 as signed Evidence plus playbo
 - [x] Hub budget about 2,200 lines (ADR 0034)
 - [x] Review; Tung merged (PR #23)
 - [x] Fixed chains: `run_playbook` runs a playbook's steps in order and stops at the first failure (#24, ADR 0035)
-- [ ] Full test suite on the fixed-chain branch: not run yet, only the related tests
+- [x] Full test suite on the fixed-chain branch: 518 passed, 2 failed. The two report goldens lacked the two new `reopt-api` result fields; regenerated, and only those rows and the report hash changed
 - [ ] Open the fixed-chain PR from `feat/24-fixed-chains`, then code review and the other agent's review; Tung merges
 
-Paused 2026-12-24 with the branch pushed and no PR. The hub is at 2,199 of 2,200 lines, so a review fix that adds lines needs a cut elsewhere. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job once the PR is open.
+Resumed 2026-12-24 after a pause for quota. The hub is at 2,199 of 2,200 lines, so a review fix that adds lines needs a cut elsewhere. The `onsite-ppa` chain is checked against REopt's recorded result, not run live; the bank chain runs in CI's Docker job once the PR is open.
