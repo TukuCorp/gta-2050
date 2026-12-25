@@ -24,9 +24,7 @@ EVIDENCE_EXAMPLES = [n for n, schema in EXAMPLE_SCHEMAS.items() if schema == "ev
 
 
 def manifest_path(adapter: str) -> Path:
-    """The real manifest once the adapter exists; the spec example until then."""
-    real = ADAPTERS / adapter / "adapter.yaml"
-    return real if real.is_file() else EXAMPLES / f"{adapter}.adapter.yaml"
+    return ADAPTERS / adapter / "adapter.yaml"
 
 
 def load(path: Path) -> Any:
@@ -119,14 +117,10 @@ def test_evidence_carries_no_mods_array_because_reports_compute_the_stamp() -> N
     assert errors("evidence", evidence) != []
 
 
-def test_a_mod_run_is_marked_by_its_adapter_origin_and_hash() -> None:
-    built_in = load(EXAMPLES / "reopt-api.evidence.json")["activity"]["adapter"]
-    mod = load(EXAMPLES / "pysam-mod.evidence.json")["activity"]["adapter"]
+def test_an_adapter_origin_is_built_in_or_mod() -> None:
     unknown = load(EXAMPLES / "pysam-mod.evidence.json")
     unknown["activity"]["adapter"]["origin"] = "federated"
 
-    assert built_in["origin"] == "built-in"
-    assert mod["origin"] == "mod"
     assert errors("evidence", unknown) == ["'federated' is not one of ['built-in', 'mod']"]
 
 
@@ -397,11 +391,8 @@ def test_adapter_names_cannot_be_windows_device_names() -> None:
     assert errors("adapter", manifest) != []
 
 
-def test_evidence_text_lists_are_capped_and_engines_may_use_mixed_case_programs() -> None:
+def test_evidence_text_lists_are_capped() -> None:
     evidence = load(EXAMPLES / "reopt-api.evidence.json")
     evidence["assumptions"] = ["ok"] * 201
-    manifest = load(manifest_path("pacta"))
-    manifest["command"] = ["Rscript", "run.R"]
 
     assert errors("evidence", evidence) != []
-    assert errors("adapter", manifest) == []

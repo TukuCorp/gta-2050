@@ -6,7 +6,6 @@ browser does with the page was checked by hand in Chrome; here the page is parse
 
 import json
 import shutil
-from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +21,7 @@ from hub.runs import InputError
 from tests.conformance.conftest import copy_echo
 from tests.conformance.test_check import gta_check
 from tests.conformance.test_mod_threats import drive, part
-from tests.conformance.test_report_threats import DISGUISE, invisible
+from tests.conformance.test_report_threats import DISGUISE, invisible, tags
 from tests.hub.test_report import ANSWER, MOD, PYSAM, TITLE, example, graph, seed, stamp
 from tests.mcp_calls import call, error
 
@@ -65,31 +64,24 @@ def checked(data_root: Path) -> Path:
     return folder
 
 
-class Page(HTMLParser):
-    """The page's own tags. A frame's content is one attribute, so it adds none."""
-
-    def __init__(self, html: str) -> None:
-        super().__init__()
-        self.tags: list[tuple[str, dict[str, str | None]]] = []
-        self.feed(html)
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.tags.append((tag, dict(attrs)))
-
-
 def test_a_hostile_view_stays_in_a_frame_with_no_permissions(
     data_root: Path, checked: Path
 ) -> None:
     html = render_report([PYSAM], TITLE, ANSWER, data_root, load_view(checked)).read_text("utf-8")
 
-    tags = Page(html).tags
-    [frame] = [attrs for tag, attrs in tags if tag == "iframe"]
+    found = tags(html)  # the page's own: a frame's content is one attribute, so it adds none
+    [frame] = [dict(attrs) for tag, attrs in found if tag == "iframe"]
     assert frame["sandbox"] in (None, "")  # present and empty: every permission off
     assert "src" not in frame
     inner = frame["srcdoc"] or ""
     assert BREAKOUT in inner and CSP in inner
-    own = [tag for tag, _ in tags]
+    own = [tag for tag, _ in found]
     assert "script" not in own and "img" not in own
+    assert not [c for c in html if invisible(c)]
+    # The answer is the agent's own words (ADR 0015), so the label must not call it gta's.
+    label = _section(html, "view").split("<iframe", 1)[0]
+    assert "The runs below are gta's own record" in label
+    assert "answer" not in label
 
 
 def _section(html: str, name: str) -> str:
@@ -107,21 +99,6 @@ def test_outside_the_frame_and_the_stamp_the_page_is_the_one_without_a_view(
 
     html = html.replace(_section(html, "view"), "").replace(_section(html, "mods"), "")
     assert html == plain.replace(_section(plain, "mods"), "")
-
-
-def test_the_label_vouches_for_the_runs_only(data_root: Path, checked: Path) -> None:
-    """The answer is the agent's own words (ADR 0015), so the label must not call it gta's."""
-    html = render_report([PYSAM], TITLE, ANSWER, data_root, load_view(checked)).read_text("utf-8")
-
-    label = _section(html, "view").split("<iframe", 1)[0]
-    assert "The runs below are gta's own record" in label
-    assert "answer" not in label
-
-
-def test_a_views_hidden_characters_are_stripped(data_root: Path, checked: Path) -> None:
-    html = render_report([PYSAM], TITLE, ANSWER, data_root, load_view(checked)).read_text("utf-8")
-
-    assert not [c for c in html if invisible(c)]
 
 
 @pytest.mark.parametrize(

@@ -176,13 +176,3 @@ def test_only_a_known_playbook_runs(
         assert "the playbooks are demo" in said
 
     drive(data_root, inputs_folder, body)
-
-
-def test_a_single_run_reports_no_playbook(data_root: Path, inputs_folder: Path) -> None:
-    async def body(client: Client) -> None:
-        asked: dict[str, Any] = {"adapter": "echo", "run_type": "echo", "inputs": {}}
-        started = await call(client, "start_run", asked)
-        status = await call(client, "get_run_status", {"run_id": started["run_id"]})
-        assert set(status) == {"run_id", "status"}
-
-    drive(data_root, inputs_folder, body)

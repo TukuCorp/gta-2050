@@ -33,9 +33,14 @@ TOOLS = {
 PROMPTS = {"onsite-ppa", "bank-transition-risk", "grid-hosting-capacity", "grid-n1-security"}
 
 
-def drive(data_root: Path, inputs_folder: Path, body: Callable[[Client], Awaitable[None]]) -> None:
+def drive(
+    data_root: Path,
+    inputs_folder: Path,
+    body: Callable[[Client], Awaitable[None]],
+    adapters: Path = FIXTURES,
+) -> None:
     async def main() -> None:
-        async with Client(build_server(FIXTURES, data_root, inputs_folder)) as client:
+        async with Client(build_server(adapters, data_root, inputs_folder)) as client:
             await body(client)
 
     asyncio.run(main())
@@ -97,7 +102,9 @@ def test_start_status_and_result_on_a_real_run(data_root: Path, inputs_folder: P
             {"adapter": "echo", "run_type": "echo", "inputs": {"file": "profile.csv"}},
         )
         assert started["status"] in ("queued", "running")
-        assert (await finished(client, started["run_id"]))["status"] == "succeeded"
+        # Exactly these: a single run names no playbook.
+        done = {"run_id": started["run_id"], "status": "succeeded"}
+        assert await finished(client, started["run_id"]) == done
         evidence = await call(client, "get_run_result", {"run_id": started["run_id"]})
         assert evidence["evidence_id"] == started["run_id"]
         assert schema_error(spec_schema("evidence"), evidence) is None
@@ -135,6 +142,7 @@ def test_rejected_requests_are_tool_errors_that_start_no_run(
         assert "unexpected" in await error(
             client, "start_run", start | {"inputs": {"unexpected": 1}}
         )
+        assert "file" in await error(client, "start_run", start | {"inputs": {"file": 5}})
         assert "outside" in await error(client, "start_run", start | {"inputs": {"file": "../x"}})
         assert "nope" in await error(client, "start_run", start | {"adapter": "nope", "inputs": {}})
         assert "nope" in await error(
