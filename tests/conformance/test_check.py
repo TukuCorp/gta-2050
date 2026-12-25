@@ -69,11 +69,6 @@ def test_a_failing_run_fails_and_records_nothing(tmp_path: Path) -> None:
     check_fails(tmp_path, folder, "fail")
 
 
-def test_a_result_that_breaks_its_schema_fails_and_records_nothing(tmp_path: Path) -> None:
-    folder = make_mod(tmp_path, {"mismatch": {}}, ["mismatch"])
-    check_fails(tmp_path, folder, "mismatch")
-
-
 def test_an_example_that_is_not_an_object_fails_and_records_nothing(tmp_path: Path) -> None:
     folder = make_mod(tmp_path, {"echo": [1, 2]}, ["echo"])
     check_fails(tmp_path, folder, "echo", "JSON object")

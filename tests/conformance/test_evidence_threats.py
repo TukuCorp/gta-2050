@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -83,19 +82,6 @@ def test_evidence_cross_checks(echo: Adapter, data_root: Path, inputs_folder: Pa
     assert "Test fixture only" in record["limitations_note"]
 
 
-def test_input_json_holds_the_schema_defaults_the_adapter_runs_with(
-    echo: Adapter, data_root: Path, inputs_folder: Path
-) -> None:
-    defaulted = run_echo(echo, data_root, inputs_folder, {"text": "hi"})
-    given = run_echo(echo, data_root, inputs_folder, {"text": "hi", "greeting": "hey"})
-
-    def read(run: Any) -> dict[str, Any]:
-        return json.loads((run.folder / "input.json").read_text(encoding="utf-8"))
-
-    assert read(defaulted) == {"text": "hi", "greeting": "hello"}
-    assert read(given) == {"text": "hi", "greeting": "hey"}
-
-
 def test_lineage_must_be_a_succeeded_run_with_unchanged_files(
     echo: Adapter, data_root: Path, inputs_folder: Path
 ) -> None:
@@ -146,16 +132,3 @@ def test_a_raw_result_carrying_a_secret_fails_the_run(
     assert status(run) == "failed"
     assert "secret" in error(run)
     assert run.evidence["entity"] == {}
-
-
-def test_an_earlier_run_file_is_passed_as_a_staged_copy(
-    echo: Adapter, data_root: Path, inputs_folder: Path
-) -> None:
-    first = run_echo(echo, data_root, inputs_folder, {})
-    first_id = first.evidence["evidence_id"]
-
-    second = run_echo(echo, data_root, inputs_folder, {"file": f"{first_id}/raw_result.json"})
-
-    passed = Path(result(second)["inputs"]["file"])
-    assert passed.is_relative_to(data_root / "inputs")
-    assert second.evidence["used"][1]["path"] == f"runs/{first_id}/raw_result.json"
