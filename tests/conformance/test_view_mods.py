@@ -14,8 +14,9 @@ import pytest
 from mcp import Client
 from typer.testing import CliRunner
 
+from hub import cli
 from hub.cli import app
-from hub.loader import SPEC, LoadError, load_adapter, load_view
+from hub.loader import SPEC, LoadError, discover_parts, load_adapter, load_view
 from hub.report import CSP, render_report
 from hub.runs import InputError
 from tests.conformance.conftest import copy_echo
@@ -240,7 +241,13 @@ def test_an_agent_can_name_only_a_checked_view(data_root: Path, inputs_folder: P
     drive(data_root, inputs_folder, checked)
 
 
-def test_doctor_reports_only_a_view_that_does_not_load(data_root: Path, checked: Path) -> None:
+def test_doctor_reports_only_a_view_that_does_not_load(
+    data_root: Path, checked: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # No built-ins: this is about the view, and doctor would build every engine's environment.
+    no_built_ins = data_root / "no-built-ins"
+    monkeypatch.setattr(cli, "discover_parts", lambda root: discover_parts(root, no_built_ins))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+
     def views() -> list[str]:
         output = CliRunner().invoke(app, ["doctor", "--data-root", str(data_root)]).output
         return [line for line in output.splitlines() if "hostile" in line]

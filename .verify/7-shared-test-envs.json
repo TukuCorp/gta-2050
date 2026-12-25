@@ -1,0 +1,17 @@
+{
+  "task": "engine environments reused between local test sessions (#7)",
+  "claims": [
+    {
+      "id": "reuse",
+      "claim": "a second session reuses a real installed engine environment, keeps nothing else, and gets no shared root while another session holds it",
+      "run": ".venv/Scripts/python -m pytest tests/adapters/test_shared_environments.py -q -p no:cacheprovider",
+      "expect_output": "3 passed"
+    },
+    {
+      "id": "doctor",
+      "claim": "the doctor test for a broken view still passes without building the built-in engines",
+      "run": ".venv/Scripts/python -m pytest tests/conformance/test_view_mods.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    }
+  ]
+}
