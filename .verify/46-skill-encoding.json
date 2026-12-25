@@ -1,0 +1,25 @@
+{
+  "task": "gta --skill prints the guide when its output is captured on Windows (#46)",
+  "claims": [
+    {
+      "id": "captured",
+      "claim": "captured output in a code page without the arrow no longer crashes, and holds the guide byte for byte",
+      "run": "python -m pytest -q -p no:cacheprovider tests/hub/test_skill.py -k captured",
+      "expect_output": "1 passed",
+      "fails_on_base": true,
+      "base_fail_pattern": "UnicodeEncodeError"
+    },
+    {
+      "id": "skill",
+      "claim": "the other guide tests pass unchanged",
+      "run": "python -m pytest -q -p no:cacheprovider tests/hub/test_skill.py",
+      "expect_output": "5 passed"
+    },
+    {
+      "id": "static",
+      "claim": "ruff and pyright are clean",
+      "run": "python -m ruff check hub tests && python -m ruff format --check hub tests && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\"",
+      "timeout": 300
+    }
+  ]
+}
