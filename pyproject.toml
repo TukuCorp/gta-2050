@@ -53,7 +53,7 @@ extraPaths = ["adapters/reopt-api"]
 
 [tool.deptry]
 # Each adapter pins its own engine in its folder's requirements.lock (ADR 0011).
-exclude = ['^adapters/','\.venv', '\.git', '\.claude', '\.tmp', 'research', 'reports']
+exclude = ['^adapters/','\.venv', '\.git', '\.claude', '\.coop', '\.tmp', 'research', 'reports']
 package_module_name_map = { PyYAML = "yaml" }
 # The REopt adapter's package, imported by its golden tests and the re-recording script.
 known_first_party = ["gta_reopt_api"]
