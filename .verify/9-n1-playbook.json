@@ -1,0 +1,18 @@
+{
+  "task": "a playbook for grid N-1 security (#9)",
+  "claims": [
+    {
+      "id": "real-run",
+      "claim": "run_playbook runs the grid-n1-security chain on real pandapower over MCP, matches the golden result and renders a report",
+      "run": ".venv/Scripts/python -m pytest tests/adapters/test_n1_playbook.py -q -p no:cacheprovider",
+      "expect_output": "1 passed",
+      "timeout": 900
+    },
+    {
+      "id": "consistent",
+      "claim": "the playbook, recorded example, README, prompt list and certified catalog row agree",
+      "run": ".venv/Scripts/python -m pytest tests/test_playbooks.py tests/test_examples.py tests/test_readme.py tests/scripts/test_catalog.py tests/conformance/test_mcp_threats.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    }
+  ]
+}

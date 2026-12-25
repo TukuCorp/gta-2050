@@ -1,0 +1,6 @@
+[
+  {
+    "adapter": "pandapower-n1",
+    "run_type": "n1_security"
+  }
+]

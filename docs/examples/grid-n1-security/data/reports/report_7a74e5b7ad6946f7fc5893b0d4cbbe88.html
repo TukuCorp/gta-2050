@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grid N-1 security: whether a meshed grid survives losing any one line</title><style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#1b1b1b}
+h1{font-size:1.5rem}h2{margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse;width:100%;margin:.5rem 0;table-layout:fixed}
+th,td{border:1px solid #ddd;padding:.25rem .5rem;text-align:left;vertical-align:top}
+th,td,code,pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0}
+#answer{border-left:4px solid #b26b00;padding-left:1rem}
+#mods,.limits{background:#f6f6f6;padding:.5rem 1rem}
+</style></head><body><header><h1>Grid N-1 security: whether a meshed grid survives losing any one line</h1></header><main><section id="answer"><h2>Answer</h2><p><small>Written by the AI agent that asked for this report. It is not a result of gta or of any engine; check it against the runs below.</small></p><pre>A script, not an AI agent, ran the grid-n1-security playbook on its example inputs.
+pandapower-n1 n1_security: n1_secure = False, buses = 7, outages_tested = 8, outages_secure = 2, violation_counts.islanded = 1, violation_counts.thermal = 2, violation_counts.undervoltage = 5, intact_grid.max_loading_pct = 68.2282, intact_grid.max_loading_line = north-hill, intact_grid.min_voltage_pu = 0.956191, intact_grid.max_voltage_pu = 1.0, intact_grid.lost_load_mw = 0.0</pre></section><section id="mods"><h2>Mods</h2><p>No mods: every run here used a built-in adapter.</p></section><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision.</p><section><h2>Run <code>run_ad399aabe9dc74ac635c8400d97210d3</code></h2><table><tbody><tr><td>Status</td><td>succeeded</td></tr><tr><td>Run type</td><td>n1_security</td></tr><tr><td>Adapter</td><td>pandapower-n1 0.1.0 (built-in)</td></tr><tr><td>Adapter content hash</td><td>05a512399987a620307d10592e4018a4930c648385c48238ee77a560f5b428fc</td></tr><tr><td>Engine</td><td>pandapower 3.5.6</td></tr><tr><td>Started</td><td>2026-12-24T23:47:05.862Z</td></tr><tr><td>Ended</td><td>2026-12-24T23:50:35.842Z</td></tr><tr><td>Derived from</td><td>nothing</td></tr></tbody></table><h3>Result</h3><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>n1_secure</td><td>false</td></tr><tr><td>buses</td><td>7</td></tr><tr><td>outages_tested</td><td>8</td></tr><tr><td>outages_secure</td><td>2</td></tr><tr><td>violation_counts</td><td><pre>{
+ &quot;islanded&quot;: 1,
+ &quot;thermal&quot;: 2,
+ &quot;undervoltage&quot;: 5
+}</pre></td></tr><tr><td>intact_grid</td><td><pre>{
+ &quot;violations&quot;: [],
+ &quot;max_loading_pct&quot;: 68.2282,
+ &quot;max_loading_line&quot;: &quot;north-hill&quot;,
+ &quot;min_voltage_pu&quot;: 0.956191,
+ &quot;max_voltage_pu&quot;: 1.0,
+ &quot;cut_off_buses&quot;: [],
+ &quot;lost_load_mw&quot;: 0.0
+}</pre></td></tr><tr><td>insecure_outages</td><td><pre>[
+ {
+  &quot;outage&quot;: &quot;north-hill&quot;,
+  &quot;violations&quot;: [
+   &quot;thermal&quot;,
+   &quot;undervoltage&quot;
+  ],
+  &quot;max_loading_pct&quot;: 128.3845,
+  &quot;max_loading_line&quot;: &quot;north-dale&quot;,
+  &quot;min_voltage_pu&quot;: 0.854045,
+  &quot;max_voltage_pu&quot;: 1.0,
+  &quot;cut_off_buses&quot;: [],
+  &quot;lost_load_mw&quot;: 0.0
+ },
+ {
+  &quot;outage&quot;: &quot;hill-mill&quot;,
+  &quot;violations&quot;: [
+   &quot;undervoltage&quot;
+  ],
+  &quot;max_loading_pct&quot;: 99.2833,
+  &quot;max_loading_line&quot;: &quot;port-quay&quot;,
+  &quot;min_voltage_pu&quot;: 0.916304,
+  &quot;max_voltage_pu&quot;: 1.0,
+  &quot;cut_off_buses&quot;: [],
+  &quot;lost_load_mw&quot;: 0.0
+ },
+ {
+  &quot;outage&quot;: &quot;port-quay&quot;,
+  &quot;violations&quot;: [
+   &quot;undervoltage&quot;
+  ],
+  &quot;max_loading_pct&quot;: 80.7244,
+  &quot;max_loading_line&quot;: &quot;north-hill&quot;,
+  &quot;min_voltage_pu&quot;: 0.922946,
+  &quot;max_voltage_pu&quot;: 1.0,
+  &quot;cut_off_buses&quot;: [],
+  &quot;lost_load_mw&quot;: 0.0
+ },
+ {
+  &quot;outage&quot;: &quot;quay-dale&quot;,
+  &quot;violations&quot;: [
+   &quot;undervoltage&quot;
+  ],
+  &quot;max_loading_pct&quot;: 96.6216,
+  &quot;max_loading_line&quot;: &quot;north-hill&quot;,
+  &quot;min_voltage_pu&quot;: 0.932939,
+  &quot;max_voltage_pu&quot;: 1.0,
+  &quot;cut_off_buses&quot;: [],
+  &quot;lost_load_mw&quot;: 0.0
+ },
+ {
+  &quot;outage&quot;: &quot;north-dale&quot;,
+  &quot;violations&quot;: [
+   &quot;thermal&quot;,
+   &quot;undervoltage&quot;
+  ],
+  &quot;max_loading_pct&quot;: 121.3056,
+  &quot;max_loading_line&quot;: &quot;north-hill&quot;,
+  &quot;min_voltage_pu&quot;: 0.909361,
+  &quot;max_voltage_pu&quot;: 1.0,
+  &quot;cut_off_buses&quot;: [],
+  &quot;lost_load_mw&quot;: 0.0
+ },
+ {
+  &quot;outage&quot;: &quot;mill-farm&quot;,
+  &quot;violations&quot;: [
+   &quot;islanded&quot;
+  ],
+  &quot;max_loading_pct&quot;: 64.5983,
+  &quot;max_loading_line&quot;: &quot;north-hill&quot;,
+  &quot;min_voltage_pu&quot;: 0.959247,
+  &quot;max_voltage_pu&quot;: 1.0,
+  &quot;cut_off_buses&quot;: [
+   &quot;farm&quot;
+  ],
+  &quot;lost_load_mw&quot;: 6.0
+ }
+]</pre></td></tr></tbody></table><p>Raw result: <code>raw_result.json</code>, sha256 b629c79439c8a50c65a59e3e5a15557380c33f68bcb83dbacce3677160c2ae06</p><h3>Inputs used</h3><table><thead><tr><th>Role</th><th>Path</th><th>sha256</th><th>Licence</th></tr></thead><tbody><tr><td>inputs</td><td>runs/run_ad399aabe9dc74ac635c8400d97210d3/input.json</td><td>1736fa2a07a9cc7e2a5856fe6cec1dd7de3bffba7e94df60f32c7e5fada4f731</td><td></td></tr><tr><td>buses</td><td>inputs/69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210/buses.csv</td><td>69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210</td><td></td></tr><tr><td>lines</td><td>inputs/b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5/lines.csv</td><td>b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5</td><td></td></tr></tbody></table><h3>Assumptions</h3><ul><li>Loads stay at constant power at every voltage</li><li>Generation is fixed, at unity power factor; the slack bus covers any surplus or shortfall</li><li>The same limits apply with every line in service and after an outage</li><li>A bus with no path to the slack bus loses its load and generation; no island runs alone</li></ul><h3>Warnings</h3><p>None.</p><h3>Methodology</h3><ul><li>Deterministic N-1 contingency analysis with Newton-Raphson AC power flow</li></ul><p class="limits">These numbers are model estimates, not investment, financial or engineering advice. They depend on the engine and the inputs shown, and must be validated before any decision. One snapshot of load and generation; other hours can be less secure. Lines only, at one voltage level and balanced three-phase; transformers, switches and generator outages are not modelled. Steady state only; protection, short-circuit, transient stability and operator actions after an outage are not checked.</p></section></main><footer><small>Built offline by gta-2050 0.1.0a1 from the Evidence records named above.</small></footer></body></html>
