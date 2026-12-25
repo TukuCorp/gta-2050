@@ -777,7 +777,7 @@ Tung, 2026-12-25: audit the whole repo for code and tests that earn nothing, una
 - [ ] Let a release bump move `mcpb/manifest.json` too (PR #32, for Tung: it changes two existing tests)
 
 ### Results
-- The six PRs together: 318 lines added, 1,091 removed. Every golden is unchanged.
+- The six PRs together: 375 lines added, 1,098 removed, check files included. Every golden is unchanged.
 - Full suite: 541 passed and 15 skipped before; 513 passed and 13 skipped with all six applied.
 - 17 deliberate breaks of the hub were all caught by the conformance and hub tests that stay.
 - The hub is 2,175 of 2,200 lines once PR #31 merges. Larger hub rewrites saved a line or two each and read worse, so they were dropped.
