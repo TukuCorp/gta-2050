@@ -732,7 +732,7 @@ Tung, 2026-12-24: "Proceed as u may toward v0.4". No plan defines v0.4 yet, and 
 - [x] `adapters/pandapower-n1`: N-1 security of a user-supplied grid, two CSV files in, checked against a closed-form two-bus solution (ADR 0033)
 - [x] Catalog row is `wrapped`; no `hub/` or `spec/` change
 - [x] Review, then merge (PR #21)
-- [ ] Later: a playbook that uses it, which would make it certified
+- [x] A playbook that uses it, which makes it certified (2026-12-25, #9)
 
 ## 2026-12-24 · v0.4: signed reports, then fixed chains (#22)
 Tung, 2026-12-24: "Proceed as suggested", to v0.4 as signed Evidence plus playbooks that run as one fixed chain, started ahead of its signal. PRs here touch `hub/`, so Tung merges them.

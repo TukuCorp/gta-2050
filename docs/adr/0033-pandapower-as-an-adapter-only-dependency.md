@@ -26,4 +26,4 @@ pandapower needs pandas, scipy, networkx and pandera. It can also load whole net
 - The adapter environment is large, about 350 MB, and its first build took about three minutes on the maintainer's Windows machine. CI's test job installs it on every run.
 - `max_i_ka` is one rating per line; a separate emergency rating after an outage would need a schema change.
 - An engine bump is its own PR: recompile the lock, rerun the golden test and explain any change in `tests/golden/pandapower-n1/`.
-- No playbook uses the adapter yet, so the catalog lists it as wrapped and not certified.
+- No playbook used the adapter at first, so the catalog listed it as wrapped. The `grid-n1-security` playbook (#9, 2026-12-25) made it certified.

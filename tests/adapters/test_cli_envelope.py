@@ -1,8 +1,9 @@
 """Every built-in Python/hosted-API adapter obeys the CLI envelope in spec/README.md (#141 item 6).
 
-Adapters stay self-contained and never share code (DEC-018), so one test module pins the CLI
-envelope (`version`, unknown `--run-type`, and schema-valid `failed` output on bad input) across
-every built-in Python adapter, sharing `tests/adapters/conftest.py`'s session `data_root`.
+Adapters never import each other (DEC-018); each Python one carries its own identical copy of
+`kit.py`. One test module pins that and the CLI envelope (`version`, unknown `--run-type`, and
+schema-valid `failed` output on bad input) across every built-in Python adapter, sharing
+`tests/adapters/conftest.py`'s session `data_root`.
 """
 
 import json
