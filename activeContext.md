@@ -850,7 +850,7 @@ Clean clone, empty home folder and empty caches, on one busy Windows laptop.
 | Engines on disk | two copies, 1.5 GB | one copy, 780 MB |
 
 - The old client config named another data root, so the server built every engine a second time. The `pandapower-n1` run is one with a wrong bus name: the error took 155 s to come back.
-- `pandapower-n1` and `pysam` gave the recorded results. The test suite passed without `PYTHONUTF8`: 519 passed, 17 skipped.
+- `pandapower-n1` and `pysam` gave the recorded results. The test suite passed without `PYTHONUTF8`: 519 passed, 15 skipped.
 - CSV files saved from Excel work. Other common mistakes in them give an error that names the problem.
 - Not measured: `reopt-api` (needs a key), `pacta` and `trisk` (need Docker).
 - Left for Tung: the first `gta doctor` builds the engines one after another, in `hub/`.
