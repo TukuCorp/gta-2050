@@ -209,8 +209,7 @@ def _result_problem(
     redact: evidence.Redactor,
 ) -> str | None:
     """Why a succeeded run's result cannot be recorded, or None (T14)."""
-    error = schema_error(adapter.schemas[spec["result_schema"]], output["normalized_result"])
-    if error is not None:
+    if error := schema_error(adapter.schemas[spec["result_schema"]], output["normalized_result"]):
         return f"the adapter's result does not match its result schema: {error}"
     if redact.in_key(output["normalized_result"]):
         return "the adapter's result has a declared secret in a field name"
@@ -297,8 +296,7 @@ def _complete(pending: Pending) -> Run:
         output = json.loads(proc.stdout)
     except ValueError:
         return ended(None, f"the adapter printed no run output: {stderr}")
-    error = schema_error(spec_schema("run-output"), output)
-    if error is not None:
+    if error := schema_error(spec_schema("run-output"), output):
         return ended(None, f"the adapter's run output is invalid: {error}")
     if output["status"] == "failed":
         return ended(output, output["error"]["message"])

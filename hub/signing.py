@@ -23,10 +23,6 @@ KEY_TYPES = ("ssh-", "ecdsa-", "sk-")
 OK, CHANGED, ABSENT = "ok", "CHANGED", "not here"
 
 
-def _metadata(report: Path) -> Path:
-    return crate.folder(report) / crate.METADATA
-
-
 def _signature(report: Path) -> Path:
     return crate.folder(report) / f"{crate.METADATA}.sig"
 
@@ -61,7 +57,7 @@ def check(report: Path) -> tuple[bytes, list[tuple[str, str]]]:
     """The crate's bytes, and each file it names with its state against the crate's sha256."""
     if is_link(crate.folder(report)):
         raise InputError("the report's .crate folder is a link, which is not allowed")
-    data = runs.read_file("crate", _metadata(report))
+    data = runs.read_file("crate", crate.folder(report) / crate.METADATA)
     root = report.resolve().parent.parent
     page = hashlib.sha256(runs.read_file("report", report)).hexdigest()
     # Text from the crate is kept to one line, so it cannot pass for a line gta printed.
