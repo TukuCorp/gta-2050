@@ -165,6 +165,23 @@ def test_a_short_profile_is_a_failed_run_not_a_crash(engine_python: Path, tmp_pa
     assert "8760" in output["error"]["message"]
 
 
+@pytest.mark.parametrize(
+    ("text", "pointer"),
+    [("generation_kw\n" + "1.0\n" * 100, {}), ("[1.0]", {"generation_pointer": ""})],
+    ids=["csv", "json"],
+)
+def test_a_profile_with_a_byte_order_mark_is_read(
+    engine_python: Path, tmp_path: Path, text: str, pointer: dict[str, str]
+) -> None:
+    short = tmp_path / "short"
+    short.write_text(text, encoding="utf-8-sig")  # as Excel's CSV UTF-8 and some editors save it
+    inputs = golden_inputs() | pointer | {"generation_profile": str(short)}
+
+    output = run_adapter(engine_python, tmp_path / "run", inputs)
+
+    assert "8760" in output["error"]["message"]
+
+
 def test_version_prints_the_engine_version(engine_python: Path) -> None:
     proc = subprocess.run(
         [str(engine_python), "-I", "-m", "gta_pysam", "version"],
