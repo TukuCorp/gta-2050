@@ -57,6 +57,17 @@ def test_the_engine_refuses_shell_commands(engine_python: Path) -> None:
     assert said.startswith("refused") and "DOScmd is disabled" in said
 
 
+def test_every_power_delivery_element_in_a_bundled_feeder_is_a_line(engine_python: Path) -> None:
+    # The thermal check reads them all at once, but the method only rates lines.
+    probe = (
+        "from gta_opendss_hca import hca\n"
+        "for path in hca.FEEDERS.glob('*.dss'):\n"
+        "    c = hca.open_feeder(path.stem)\n"
+        "    print(c.PDElements.Count - c.Lines.Count, c.Lines.Count > 0)\n"
+    )
+    assert set(run_probe(engine_python, probe).splitlines()) == {"0 True"}
+
+
 def test_the_last_step_tests_max_kw_itself(engine_python: Path) -> None:
     probe = (
         "from gta_opendss_hca import hca\n"
