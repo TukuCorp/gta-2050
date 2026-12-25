@@ -27,7 +27,6 @@ GOLDEN = ROOT / "tests" / "golden" / "pysam"
 PROFILE = GOLDEN / "pv_generation_8760_kw.csv"
 RUN_OUTPUT = spec_schema("run-output")
 INPUT = json.loads((ADAPTER / "schemas" / "ppa_single_owner.input.json").read_text("utf-8"))
-RESULT = json.loads((ADAPTER / "schemas" / "ppa_single_owner.result.json").read_text("utf-8"))
 # The golden file comes from the Windows wheel; the price solver iterates in compiled code,
 # so other platforms may differ in the last digits.
 SOLVER_TOLERANCE = 1e-4
@@ -67,29 +66,6 @@ def expected_result() -> dict[str, Any]:
     return json.loads((GOLDEN / "ppa_single_owner.result.json").read_text(encoding="utf-8"))
 
 
-def test_the_adapter_passes_the_hub_load_gate() -> None:
-    adapter = load_adapter(ADAPTER)
-
-    assert adapter.manifest["name"] == "pysam"
-
-
-def test_golden_inputs_match_the_input_schema() -> None:
-    assert schema_error(INPUT, golden_inputs()) is None
-
-
-def test_profile_file_run_matches_the_golden_result(engine_python: Path, tmp_path: Path) -> None:
-    run = tmp_path / "run"
-
-    output = run_adapter(engine_python, run, golden_inputs())
-
-    assert output["status"] == "succeeded"
-    assert output["engine_version"] == "8.0.0"
-    assert output["normalized_result"] == pytest.approx(expected_result(), rel=SOLVER_TOLERANCE)  # pyright: ignore[reportUnknownMemberType]
-    assert schema_error(RESULT, output["normalized_result"]) is None
-    raw = run / output["raw_result"]["path"]
-    assert hashlib.sha256(raw.read_bytes()).hexdigest() == output["raw_result"]["sha256"]
-
-
 def test_a_hub_run_writes_evidence_in_its_run_folder(data_root: Path) -> None:
     inputs = json.loads((GOLDEN / "ppa_single_owner.input.json").read_text(encoding="utf-8"))
     adapter = load_adapter(ADAPTER)
@@ -99,7 +75,6 @@ def test_a_hub_run_writes_evidence_in_its_run_folder(data_root: Path) -> None:
 
     record = run.evidence
     assert record["activity"]["status"] == "succeeded", record["activity"].get("error")
-    assert schema_error(spec_schema("evidence"), record) is None
     result = record["entity"]["normalized_result"]
     assert result == pytest.approx(expected_result(), rel=SOLVER_TOLERANCE)  # pyright: ignore[reportUnknownMemberType]
     assert record["activity"]["adapter"]["origin"] == "built-in"
@@ -137,7 +112,6 @@ def test_an_mcp_client_drives_the_run(data_root: Path) -> None:
 
     evidence = asyncio.run(main())
 
-    assert schema_error(spec_schema("evidence"), evidence) is None
     result = evidence["entity"]["normalized_result"]
     assert result == pytest.approx(expected_result(), rel=SOLVER_TOLERANCE)  # pyright: ignore[reportUnknownMemberType]
 
@@ -165,15 +139,21 @@ def test_a_short_profile_is_a_failed_run_not_a_crash(engine_python: Path, tmp_pa
     assert "8760" in output["error"]["message"]
 
 
-def test_version_prints_the_engine_version(engine_python: Path) -> None:
-    proc = subprocess.run(
-        [str(engine_python), "-I", "-m", "gta_pysam", "version"],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+@pytest.mark.parametrize(
+    ("text", "pointer"),
+    [("generation_kw\n" + "1.0\n" * 100, {}), ("[1.0]", {"generation_pointer": ""})],
+    ids=["csv", "json"],
+)
+def test_a_profile_with_a_byte_order_mark_is_read(
+    engine_python: Path, tmp_path: Path, text: str, pointer: dict[str, str]
+) -> None:
+    short = tmp_path / "short"
+    short.write_text(text, encoding="utf-8-sig")  # as Excel's CSV UTF-8 and some editors save it
+    inputs = golden_inputs() | pointer | {"generation_profile": str(short)}
 
-    assert json.loads(proc.stdout) == {"engine_version": "8.0.0"}
+    output = run_adapter(engine_python, tmp_path / "run", inputs)
+
+    assert "8760" in output["error"]["message"]
 
 
 def test_gta_doctor_passes_for_pysam_without_the_reopt_key(

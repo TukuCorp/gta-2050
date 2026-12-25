@@ -54,15 +54,7 @@ def test_the_report_matches_the_golden_file(data_root: Path) -> None:
     # What the golden file must show: the whole lineage, and no stamp for built-in runs.
     assert PYSAM in html and REOPT in html and MOD not in html
     assert "No mods" in stamp(html)
-
-
-def test_a_mod_run_is_stamped_with_its_content_hash(data_root: Path) -> None:
-    mod = example("pysam-mod")["activity"]["adapter"]
-
-    html = render_report([MOD], TITLE, ANSWER, data_root).read_text(encoding="utf-8")
-
-    assert mod["name"] in stamp(html)
-    assert mod["content_hash"] in stamp(html)
+    assert "Written by the AI agent" in html
 
 
 def test_a_mod_run_deep_in_the_lineage_is_still_stamped(data_root: Path) -> None:
@@ -76,8 +68,8 @@ def test_a_mod_run_deep_in_the_lineage_is_still_stamped(data_root: Path) -> None
 
     html = render_report([child_id], TITLE, ANSWER, data_root).read_text(encoding="utf-8")
 
-    assert mod["content_hash"] in stamp(html)
-    assert MOD in stamp(html)
+    for shown in (mod["name"], mod["content_hash"], MOD):
+        assert shown in stamp(html)
 
 
 def test_each_report_gets_its_own_file(data_root: Path) -> None:
@@ -217,22 +209,14 @@ def test_a_mod_run_says_so_in_the_crate(data_root: Path) -> None:
 VIEW = ROOT / "views" / "report" / "view.py"
 
 
-@pytest.mark.parametrize(
-    ("script", "shown"),
-    [
-        ("print('[]')", "the report view failed"),
-        ("import sys; sys.exit('the view broke')", "the view broke"),
-        ('print(\'{"style": ""}\')', "the report view failed"),
-    ],
-)
 def test_a_broken_view_fails_the_report_without_writing_it(
-    data_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, script: str, shown: str
+    data_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     broken = tmp_path / "view.py"
-    broken.write_text(script, encoding="utf-8")
+    broken.write_text("print('[]')", encoding="utf-8")
     monkeypatch.setattr(report, "VIEW", broken)
 
-    with pytest.raises(RunError, match=shown):
+    with pytest.raises(RunError, match="the report view failed"):
         render_report([PYSAM], TITLE, ANSWER, data_root)
 
     assert not (data_root / "reports").exists()

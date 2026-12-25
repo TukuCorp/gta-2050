@@ -48,10 +48,6 @@ def _invoke(
     )
 
 
-def test_built_in_python_adapters_are_discovered() -> None:
-    assert PYTHON_ADAPTERS, "expected built-in Python or hosted-API adapters under adapters/"
-
-
 def test_every_python_adapter_ships_the_same_kit() -> None:
     kits: dict[str, bytes] = {}
     for adapter in PYTHON_ADAPTERS:

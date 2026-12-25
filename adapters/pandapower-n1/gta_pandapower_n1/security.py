@@ -63,28 +63,30 @@ def build(inputs: dict[str, Any]) -> Any:
     lines = _rows(inputs["lines"], "lines", LINE_COLUMNS + LINE_NUMBERS)
     if not 1 <= len(lines) <= MAX_LINES:
         raise ValueError(f"lines needs 1 to {MAX_LINES} rows, got {len(lines)}")
-    net = ENGINE.create_empty_network(f_hz=inputs["frequency_hz"])
-    index: dict[str, int] = {}
-    for row in buses:
-        name = row["bus"]
-        load, reactive, generation = (_number(row, column, name) for column in BUS_COLUMNS[1:])
-        index[name] = ENGINE.create_bus(net, vn_kv=inputs["nominal_kv"], name=name)
-        ENGINE.create_load(net, index[name], p_mw=load, q_mvar=reactive)
-        ENGINE.create_sgen(net, index[name], p_mw=generation)
+    power = [[_number(row, column, row["bus"]) for column in BUS_COLUMNS[1:]] for row in buses]
+    index = {row["bus"]: position for position, row in enumerate(buses)}
     if inputs["slack_bus"] not in index:
         raise ValueError(f"slack_bus {inputs['slack_bus']} is not in the buses file")
-    ENGINE.create_ext_grid(net, index[inputs["slack_bus"]], vm_pu=inputs["slack_voltage_pu"])
+    numbers: list[list[float]] = []
     for row in lines:
         name, ends = row["line"], (row["from_bus"], row["to_bus"])
         if ends[0] == ends[1] or not index.keys() >= set(ends):
             raise ValueError(f"{name}: from_bus and to_bus must be two buses in the buses file")
-        ENGINE.create_line_from_parameters(
-            net,
-            index[ends[0]],
-            index[ends[1]],
-            name=name,
-            **{column: _number(row, column, name) for column in LINE_NUMBERS},
-        )
+        numbers.append([_number(row, column, name) for column in LINE_NUMBERS])
+    # One call per table: adding rows one at a time copies the whole table for each row.
+    net = ENGINE.create_empty_network(f_hz=inputs["frequency_hz"])
+    ENGINE.create_buses(net, len(index), vn_kv=inputs["nominal_kv"], name=list(index))
+    load, reactive, generation = zip(*power, strict=True)
+    ENGINE.create_loads(net, net.bus.index, p_mw=load, q_mvar=reactive)
+    ENGINE.create_sgens(net, net.bus.index, p_mw=generation)
+    ENGINE.create_ext_grid(net, index[inputs["slack_bus"]], vm_pu=inputs["slack_voltage_pu"])
+    ENGINE.create_lines_from_parameters(
+        net,
+        [index[row["from_bus"]] for row in lines],
+        [index[row["to_bus"]] for row in lines],
+        name=[row["line"] for row in lines],
+        **dict(zip(LINE_NUMBERS, zip(*numbers, strict=True), strict=True)),
+    )
     return net
 
 
@@ -104,7 +106,14 @@ def solve(net: Any, inputs: dict[str, Any]) -> dict[str, Any]:
         "lost_load_mw": round(float(lost), 6),
     }
     try:
-        ENGINE.runpp(net, numba=False, tolerance_mva=TOLERANCE_MVA, max_iteration=MAX_ITERATIONS)
+        ENGINE.runpp(
+            net,
+            numba=False,
+            tolerance_mva=TOLERANCE_MVA,
+            max_iteration=MAX_ITERATIONS,
+            # The start value pandapower would look up again in its tables for every solve.
+            init_vm_pu=inputs["slack_voltage_pu"],
+        )
     except ENGINE.LoadflowNotConverged:
         violations.append("not_converged")
         return state

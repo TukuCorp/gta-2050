@@ -74,16 +74,6 @@ def test_report_escapes_engine_text(echo: Adapter, data_root: Path, inputs_folde
     assert "default-src 'none'" in html
 
 
-def test_report_marks_the_answer_as_the_agents_words(
-    echo: Adapter, data_root: Path, inputs_folder: Path
-) -> None:
-    html = echo_report(echo, data_root, inputs_folder, "x", "A question", "A conclusion")
-
-    answer = html.split('<section id="answer">', 1)[1].split("</section>", 1)[0]
-    assert "A conclusion" in answer
-    assert "Written by the AI agent" in answer
-
-
 def test_report_strips_bidi(echo: Adapter, data_root: Path, inputs_folder: Path) -> None:
     html = echo_report(echo, data_root, inputs_folder, DISGUISE, DISGUISE, DISGUISE)
 

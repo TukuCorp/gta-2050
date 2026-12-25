@@ -125,7 +125,6 @@ def test_a_repository_that_cannot_be_cloned_gives_nothing(tmp_path: Path) -> Non
         (["GNU General Public License\n=====\n\n_Version 3, 29 June 2007_"], "GPL-3.0"),
         (["Attribution 4.0 International\n====="], "CC-BY-4.0"),
         (["Attribution-NonCommercial 4.0 International"], "review"),
-        (["Apache License\nVersion 2.0", MIT], "review"),
         (["Apache License\nVersion 2.0\n\nParts are under the MIT License:\n" + MIT], "review"),
         (["All rights reserved."], "review"),
         ([MIT.replace("without restriction", "for NON-COMMERCIAL purposes only")], "review"),

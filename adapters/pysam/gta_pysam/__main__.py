@@ -15,7 +15,7 @@ INDEX = re.compile(r"0|[1-9][0-9]*")
 
 def _pointed(path: str, pointer: str) -> list[float]:
     try:
-        value: Any = json.loads(Path(path).read_text(encoding="utf-8"))
+        value: Any = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
         raise ValueError(f"generation_profile is not a JSON file: {exc}") from None
     for token in pointer.split("/")[1:]:
@@ -41,7 +41,7 @@ def _generation(inputs: dict[str, Any]) -> list[float]:
     elif "generation_pointer" in inputs:
         series = _pointed(inputs["generation_profile"], inputs["generation_pointer"])
     else:
-        with open(inputs["generation_profile"], encoding="utf-8", newline="") as f:
+        with open(inputs["generation_profile"], encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
             if reader.fieldnames != ["generation_kw"]:
                 raise ValueError("generation_profile needs one column named generation_kw")

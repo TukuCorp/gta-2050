@@ -55,24 +55,6 @@ def test_doctor_over_mcp_says_a_set_secret_is_set_and_never_shows_it(
     assert all("fix" not in check for check in report["checks"])
 
 
-def test_doctor_gives_a_fix_for_an_unset_secret(
-    monkeypatch: pytest.MonkeyPatch, data_root: Path
-) -> None:
-    monkeypatch.delenv(TOKEN, raising=False)
-
-    parts = discover_parts(data_root, FIXTURES)
-    report = doctor(parts.adapters, parts.stubs, data_root)
-
-    secret = find(report, f"echo secret {TOKEN}")
-    assert secret["ok"] is False
-    assert "not set" in secret["detail"]
-    assert TOKEN in secret["fix"]
-    assert secret["warning"] is True  # it blocks only echo's runs, not the install (#83)
-    assert "echo" in secret["detail"]
-    assert report["ok"] is True
-    assert report["warnings"] == [f"echo secret {TOKEN}"]
-
-
 def test_gta_doctor_warns_on_an_unset_secret_and_exits_zero(
     monkeypatch: pytest.MonkeyPatch, data_root: Path
 ) -> None:
@@ -83,6 +65,8 @@ def test_gta_doctor_warns_on_an_unset_secret_and_exits_zero(
 
     assert result.exit_code == 0, result.output
     assert f"warn  echo secret {TOKEN}" in result.output
+    assert f"{TOKEN} is not set" in result.output
+    assert "echo runs fail" in result.output  # it blocks only echo's runs, not the install (#83)
     assert f"fix: set {TOKEN}" in result.output
 
 
@@ -92,10 +76,12 @@ def test_doctor_flags_an_empty_secret_apart_from_a_missing_one(
     monkeypatch.setenv(TOKEN, "")
 
     parts = discover_parts(data_root, FIXTURES)
-    secret = find(doctor(parts.adapters, parts.stubs, data_root), f"echo secret {TOKEN}")
+    report = doctor(parts.adapters, parts.stubs, data_root)
 
+    secret = find(report, f"echo secret {TOKEN}")
     assert secret["ok"] is False
     assert "is empty" in secret["detail"]
+    assert report["ok"] is True and report["warnings"] == [f"echo secret {TOKEN}"]
 
 
 def test_doctor_warns_when_docker_is_missing_since_only_docker_adapters_need_it(
@@ -113,52 +99,41 @@ def test_doctor_warns_when_docker_is_missing_since_only_docker_adapters_need_it(
     assert [c for c in report["checks"] if c["check"].endswith(" image")] == []
 
 
-def _which_docker(name: str) -> str | None:
-    return "/usr/bin/docker" if name == "docker" else None
-
-
-def test_doctor_reports_local_docker_image_ok_without_pulling(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    folder = copy_docker_echo(tmp_path / "echo")
+def fake_docker(
+    monkeypatch: pytest.MonkeyPatch, returncode: int = 0, exc: Exception | None = None
+) -> list[list[str]]:
+    """A docker on the PATH that answers `returncode` or raises `exc`. Returns the calls to it."""
     calls: list[list[str]] = []
 
-    def fake_run(argv: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
+    def which(name: str) -> str | None:
+        return "/usr/bin/docker" if name == "docker" else None
+
+    def run(argv: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
         calls.append(argv)
-        return subprocess.CompletedProcess(argv, 0, "", "")
+        if exc is not None:
+            raise exc
+        return subprocess.CompletedProcess(argv, returncode, "", "")
 
     monkeypatch.setenv(TOKEN, SECRET)
-    monkeypatch.setattr(doctor_mod.shutil, "which", _which_docker)
-    monkeypatch.setattr(doctor_mod.subprocess, "run", fake_run)
-
-    report = doctor({"echo": load_adapter(folder)}, [], tmp_path / "data")
-
-    image = find(report, "echo image")
-    assert image["ok"] is True
-    assert "warning" not in image
-    assert DOCKER_IMAGE in image["detail"]
-    assert calls == [["/usr/bin/docker", "image", "inspect", DOCKER_IMAGE]]
-    assert report["ok"] is True and report["warnings"] == []
+    monkeypatch.setattr(doctor_mod.shutil, "which", which)
+    monkeypatch.setattr(doctor_mod.subprocess, "run", run)
+    return calls
 
 
-def test_doctor_warns_when_docker_image_is_not_local(
+def test_doctor_looks_once_for_a_local_image_two_adapters_share_and_never_pulls(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    folder = copy_docker_echo(tmp_path / "echo")
+    adapters = {n: load_adapter(copy_docker_echo(tmp_path / n)) for n in ("echo", "echo2")}
+    calls = fake_docker(monkeypatch)
 
-    def fake_run(argv: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
-        return subprocess.CompletedProcess(argv, 1, "", "Error: No such image")
+    report = doctor(adapters, [], tmp_path / "data")
 
-    monkeypatch.setenv(TOKEN, SECRET)
-    monkeypatch.setattr(doctor_mod.shutil, "which", _which_docker)
-    monkeypatch.setattr(doctor_mod.subprocess, "run", fake_run)
-
-    report = doctor({"echo": load_adapter(folder)}, [], tmp_path / "data")
-
-    image = find(report, "echo image")
-    assert image["ok"] is False and image.get("warning") is True
-    assert f"docker pull {DOCKER_IMAGE}" in image["fix"]
-    assert report["ok"] is True and "echo image" in report["warnings"]
+    for image in (find(report, "echo image"), find(report, "echo2 image")):
+        assert image["ok"] is True
+        assert "warning" not in image
+        assert DOCKER_IMAGE in image["detail"]
+    assert calls == [["/usr/bin/docker", "image", "inspect", DOCKER_IMAGE]]
+    assert report["ok"] is True and report["warnings"] == []
 
 
 @pytest.mark.parametrize(
@@ -169,13 +144,7 @@ def test_doctor_warns_when_docker_image_inspect_fails(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, exc: Exception
 ) -> None:
     folder = copy_docker_echo(tmp_path / "echo")
-
-    def fake_run(argv: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
-        raise exc
-
-    monkeypatch.setenv(TOKEN, SECRET)
-    monkeypatch.setattr(doctor_mod.shutil, "which", _which_docker)
-    monkeypatch.setattr(doctor_mod.subprocess, "run", fake_run)
+    fake_docker(monkeypatch, exc=exc)
 
     report = doctor({"echo": load_adapter(folder)}, [], tmp_path / "data")
 
@@ -184,39 +153,12 @@ def test_doctor_warns_when_docker_image_inspect_fails(
     assert report["ok"] is True and "echo image" in report["warnings"]
 
 
-def test_doctor_caches_image_inspect_across_adapters_sharing_one_image(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    first = load_adapter(copy_docker_echo(tmp_path / "echo"))
-    second = load_adapter(copy_docker_echo(tmp_path / "echo2"))
-    calls: list[list[str]] = []
-
-    def fake_run(argv: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
-        calls.append(argv)
-        return subprocess.CompletedProcess(argv, 0, "", "")
-
-    monkeypatch.setenv(TOKEN, SECRET)
-    monkeypatch.setattr(doctor_mod.shutil, "which", _which_docker)
-    monkeypatch.setattr(doctor_mod.subprocess, "run", fake_run)
-
-    report = doctor({"echo": first, "echo2": second}, [], tmp_path / "data")
-
-    assert len(calls) == 1
-    assert find(report, "echo image")["ok"] is True
-    assert find(report, "echo2 image")["ok"] is True
-
-
 def test_gta_doctor_warns_on_missing_docker_image_and_exits_zero(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     adapter = load_adapter(copy_docker_echo(tmp_path / "echo"))
     monkeypatch.setattr(cli, "discover_parts", lambda root: Parts({"echo": adapter}, {}, []))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
-    monkeypatch.setattr(doctor_mod.shutil, "which", _which_docker)
-    monkeypatch.setattr(
-        doctor_mod.subprocess,
-        "run",
-        lambda argv, **_kwargs: subprocess.CompletedProcess(argv, 1, "", "No such image"),  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
-    )
+    fake_docker(monkeypatch, returncode=1)
 
     result = CliRunner().invoke(cli.app, ["doctor", "--data-root", str(tmp_path / "data")])
 

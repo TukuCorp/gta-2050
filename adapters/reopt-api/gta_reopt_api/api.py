@@ -4,6 +4,7 @@ The key travels only in the `X-Api-Key` header to developer.nlr.gov, never in a 
 redirects are refused so it cannot follow one to another host (threat model T5).
 """
 
+import http.client
 import json
 import time
 import urllib.error
@@ -70,8 +71,13 @@ def _call(url: str, key: str, body: dict[str, Any] | None = None) -> dict[str, A
         detail = exc.read(2000).decode("utf-8", "replace")
         wait = _retry_after(exc.headers.get("Retry-After")) if exc.code == 429 else None
         raise ApiError(f"the REopt API returned HTTP {exc.code}: {detail}", wait) from None
-    except (urllib.error.URLError, TimeoutError) as exc:
-        raise ApiError(f"cannot reach developer.nlr.gov: {exc}") from None
+    except (
+        OSError,
+        http.client.HTTPException,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+    ) as exc:
+        raise ApiError(f"no usable answer from developer.nlr.gov: {exc}") from None
 
 
 def solve(body: dict[str, Any], key: str, deadline_seconds: float) -> dict[str, Any]:

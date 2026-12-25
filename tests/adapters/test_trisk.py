@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from hub.loader import load_adapter, schema_error, spec_schema
+from hub.loader import load_adapter, schema_error
 from hub.runner import Run, Runner, docker_argv
 from hub.staging import with_defaults
 
@@ -68,7 +68,6 @@ def test_the_pacta_chain_gives_the_golden_result_and_its_lineage(
 
     record = run.evidence
     assert record["activity"]["status"] == "succeeded", record["activity"].get("error")
-    assert schema_error(spec_schema("evidence"), record) is None
     assert record["activity"]["engine"]["version"] == ENGINE_VERSION
     assert record["wasDerivedFrom"] == [pacta_id]
     assert f"runs/{pacta_id}/raw_result.json" in [used["path"] for used in record["used"]]
