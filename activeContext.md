@@ -783,3 +783,24 @@ Tung, 2026-12-25: audit the whole repo for code and tests that earn nothing, una
 - The hub is 2,175 of 2,200 lines once PR #31 merges. Larger hub rewrites saved a line or two each and read worse, so they were dropped.
 - `kit.py` stays copied in each Python adapter: that is a decision, not a repeat.
 - Left for later: a smaller citation checker, and one test that every workflow action is pinned (`ci.yml` and `live-reopt.yml` have none).
+
+## 2026-12-25 · A faster local check loop (#35)
+Tung, 2026-12-25: find what costs the most time in the local checks and fix the top items, unattended. Each change is timed before and after, three runs each.
+- [x] Keep `deptry .` out of the ignored `.coop/` folder (PR #36)
+- [x] Start pandapower three at a time in the refused-grid tests (PR #38)
+- [ ] Build an environment without pip when its lock file is empty (PR #37, for Tung: it touches `hub/`)
+
+### Results
+One Windows machine, shared with other work, so each "after" ran straight after its "before".
+
+| Command | Before | After |
+|---|---|---|
+| Tests that build an empty environment (PR #37) | 123, 129, 103 s | 23, 25, 26 s |
+| `test_pandapower_n1.py` (PR #38) | 90, 97, 94 s | 89, 70, 65 s |
+| Full suite, all three changes | 407, 324, 453 s | 276, 325, 210 s |
+
+- The second full-suite pair shows no gain: tests that no change touches ran about 2.5 times slower in its "after" run.
+- No test was dropped: 516 passed before, 517 with the new one in PR #37.
+- `deptry .` failed locally before and passes now.
+- Tried and dropped: the suite as three processes at once (235 s, for a new script and three times the memory), and a long-lived engine process.
+- Left for later: the other pandapower tests could share starts too, for about 15 s.
