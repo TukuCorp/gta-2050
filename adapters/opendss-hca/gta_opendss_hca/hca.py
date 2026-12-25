@@ -53,13 +53,9 @@ def _violation(circuit: Any, limits: dict[str, Any]) -> str | None:
         return "overvoltage"
     if min(volts) < limits["voltage_min_pu"]:
         return "undervoltage"
-    rating = limits["thermal_limit_pct"] / 100
-    line = circuit.Lines.First
-    while line:
-        amps: list[float] = list(circuit.ActiveCktElement.CurrentsMagAng)[0:6:2]
-        if max(amps) > rating * circuit.Lines.NormAmps:
-            return "thermal"
-        line = circuit.Lines.Next
+    # Each line's highest phase current, as a percentage of its normal rating, in one call.
+    if circuit.PDElements.AllPctNorm(False).max() > limits["thermal_limit_pct"]:
+        return "thermal"
     return None
 
 
