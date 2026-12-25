@@ -5,13 +5,13 @@
       "id": "gallery",
       "claim": "one card and byte-exact copy per recorded report, answers as recorded, markup escaped, mod stamp shown, changed files refused, foreign folders left alone",
       "run": ".venv/Scripts/python -m pytest tests/scripts/test_report_gallery.py -q -p no:cacheprovider",
-      "expect_output": "^8 passed|8 passed"
+      "expect_output": "9 passed"
     },
     {
       "id": "script-builds",
       "claim": "the command in the README builds the gallery from the real examples",
-      "run": "PYTHONPATH=. .venv/Scripts/python -X utf8 scripts/report_gallery.py && ls .tmp/gallery/index.html && grep -o \"<article\" .tmp/gallery/index.html | wc -l",
-      "expect_output": "^\\s*3$"
+      "run": ".venv/Scripts/python -X utf8 scripts/report_gallery.py && ls .tmp/gallery/index.html && grep -o \"<article\" .tmp/gallery/index.html | wc -l",
+      "expect_output": "(?m)^\\s*4$"
     }
   ]
 }

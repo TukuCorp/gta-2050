@@ -58,7 +58,7 @@ Copy the synthetic CC0 inputs for a playbook flat into `--inputs`, then ask the 
 | `grid-hosting-capacity` | How much PV can a feeder host before a limit binds | None; uses the bundled feeder |
 | `grid-n1-security` | Does a meshed grid stay within voltage and line limits when any one line is lost | `buses.csv`, `lines.csv` from `tests/golden/pandapower-n1/` |
 
-To browse the recorded example runs, build the static gallery with `python -X utf8 scripts/report_gallery.py` and open `.tmp/gallery/index.html`.
+To browse the recorded example runs, build the static gallery with `.venv/Scripts/python -X utf8 scripts/report_gallery.py` and open `.tmp/gallery/index.html`.
 
 Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent can take the steps one at a time, or run them as one fixed chain with the `run_playbook` tool, which passes each result on and stops at the first failure (ADR 0035). The hub has no general workflow engine.
 
