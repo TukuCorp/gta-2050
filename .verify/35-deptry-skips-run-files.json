@@ -1,0 +1,19 @@
+{
+  "task": "keep deptry out of the ignored .coop folder (#35)",
+  "claims": [
+    {
+      "id": "skips-coop",
+      "claim": "deptry . ignores scripts under .coop/",
+      "run": "mkdir -p .coop/verify && echo 'import not_a_real_module' > .coop/verify/probe.py; python -m deptry .; code=$?; rm -r .coop/verify; exit $code",
+      "fails_on_base": true,
+      "base_fail_pattern": "not_a_real_module"
+    },
+    {
+      "id": "still-checks",
+      "claim": "deptry . still reports a missing dependency in the hub",
+      "run": "echo 'import not_a_real_module' > hub/verify_probe.py; python -m deptry .; code=$?; rm hub/verify_probe.py; exit $code",
+      "expect_exit": 1,
+      "expect_output": "not_a_real_module"
+    }
+  ]
+}
