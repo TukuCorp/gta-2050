@@ -123,22 +123,12 @@ def _csv_bytes(folder: Path) -> dict[str, bytes]:
     }
 
 
-def test_script_is_deterministic_and_matches_golden_fixtures(tmp_path: Path) -> None:
-    run1 = tmp_path / "run1"
-    run2 = tmp_path / "run2"
-    run1.mkdir()
-    run2.mkdir()
+def test_script_reproduces_the_golden_fixtures(tmp_path: Path) -> None:
+    subprocess.run([sys.executable, str(SCRIPT), str(tmp_path)], check=True)
 
-    subprocess.run([sys.executable, str(SCRIPT), str(run1)], check=True)
-    subprocess.run([sys.executable, str(SCRIPT), str(run2)], check=True)
-
-    first = _csv_bytes(run1)
-    second = _csv_bytes(run2)
-    golden = _csv_bytes(GOLDEN)
-
-    assert set(first) == set(EXPECTED_HEADERS)
-    assert first == second
-    assert first == golden
+    made = _csv_bytes(tmp_path)
+    assert set(made) == set(EXPECTED_HEADERS)
+    assert made == _csv_bytes(GOLDEN)
 
 
 def test_golden_csvs_match_pinned_r_column_headers() -> None:

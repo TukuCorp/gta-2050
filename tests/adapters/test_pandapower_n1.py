@@ -190,7 +190,6 @@ def test_a_hub_run_matches_the_golden_result(data_root: Path) -> None:
     record = runner.wait(runner.start(load_adapter(ADAPTER), "n1_security", inputs)).evidence
 
     assert record["activity"]["status"] == "succeeded", record["activity"].get("error")
-    assert schema_error(spec_schema("evidence"), record) is None
     expected = json.loads((GOLDEN / "n1_security.result.json").read_text("utf-8"))
     assert record["entity"]["normalized_result"] == expected
     assert record["activity"]["engine"] == {"name": "pandapower", "version": "3.5.6"}

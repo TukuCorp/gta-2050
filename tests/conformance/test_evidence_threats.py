@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from hub import runs
 from hub.loader import Adapter, schema_error, spec_schema
 from hub.runs import InputError
 from tests.conformance.echo_runs import ENCODED, SECRET, error, result, run_echo, status
@@ -80,6 +81,19 @@ def test_evidence_cross_checks(echo: Adapter, data_root: Path, inputs_folder: Pa
     assert record["activity"]["adapter"]["origin"] == "mod"
     assert record["used"][0]["path"] == f"runs/{record['evidence_id']}/input.json"
     assert "Test fixture only" in record["limitations_note"]
+
+
+def test_the_hub_refuses_to_write_an_invalid_record(
+    echo: Adapter, data_root: Path, inputs_folder: Path, tmp_path: Path
+) -> None:
+    record = run_echo(echo, data_root, inputs_folder, {}).evidence
+    late = record["activity"] | {"ended_at": "2000-01-01T00:00:00Z"}
+    itself = [record["evidence_id"]]
+
+    for change in ({"methodology": 1}, {"wasDerivedFrom": itself}, {"activity": late}):
+        with pytest.raises(ValueError, match="the hub built an invalid record"):
+            runs.write_record(tmp_path, record | change)
+    assert not (tmp_path / runs.RECORD).exists()
 
 
 def test_lineage_must_be_a_succeeded_run_with_unchanged_files(
