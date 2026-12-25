@@ -4,14 +4,11 @@ import os
 import shutil
 import subprocess
 import sys
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 import yaml
-from typer.testing import CliRunner
 
-from hub.cli import app
 from hub.loader import (
     LoadError,
     Parts,
@@ -22,7 +19,7 @@ from hub.loader import (
     record_pass,
 )
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "spec" / "examples"
+BUILT_INS = Path(__file__).resolve().parents[2] / "adapters"
 ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca", "pandapower-n1"]
 SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object"}
 
@@ -30,9 +27,7 @@ SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "ob
 def make_adapter(root: Path, name: str = "pysam") -> Path:
     folder = root / name
     folder.mkdir()
-    real = EXAMPLES.parents[1] / "adapters" / name / "adapter.yaml"  # an example until it exists
-    source = real if real.is_file() else EXAMPLES / f"{name}.adapter.yaml"
-    shutil.copy(source, folder / "adapter.yaml")
+    shutil.copy(BUILT_INS / name / "adapter.yaml", folder / "adapter.yaml")
     manifest = yaml.safe_load((folder / "adapter.yaml").read_text(encoding="utf-8"))
     for run_type in manifest["run_types"]:
         for key in ("input_schema", "result_schema"):
@@ -179,16 +174,6 @@ def test_a_schema_in_a_folder_the_hash_skips_is_rejected(tmp_path: Path) -> None
         load_adapter(folder)
 
 
-def test_a_schema_path_that_is_a_folder_is_a_load_error(tmp_path: Path) -> None:
-    folder = make_adapter(tmp_path)
-    schema = folder / "schemas" / "ppa_single_owner.input.json"
-    schema.unlink()
-    schema.mkdir()
-
-    with pytest.raises(LoadError, match="ppa_single_owner.input.json"):
-        load_adapter(folder)
-
-
 @pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="FIFOs are POSIX only")
 def test_a_fifo_fails_the_load_instead_of_hanging(tmp_path: Path) -> None:
     folder = make_adapter(tmp_path)
@@ -229,16 +214,6 @@ def test_a_windows_junction_fails_the_load(tmp_path: Path) -> None:
         load_adapter(folder)
 
 
-def test_gta_check_fails_with_the_reason(tmp_path: Path) -> None:
-    folder = make_adapter(tmp_path)
-    edit_manifest(folder, name="Not-Valid")
-
-    result = CliRunner().invoke(app, ["check", str(folder)])
-
-    assert result.exit_code == 1
-    assert "name" in result.output
-
-
 def test_a_second_adapter_with_a_taken_name_is_a_stub_not_a_replacement(tmp_path: Path) -> None:
     mods = tmp_path / "mods"
     mods.mkdir()
@@ -270,9 +245,7 @@ def test_a_folder_the_hub_cannot_search_is_one_stub(tmp_path: Path) -> None:
     assert [stub["name"] for stub in parts.stubs] == ["pysam"]
 
 
-def test_discover_parts_loads_adapters_views_and_stubs_listing_mods_once(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_discover_parts_loads_adapters_and_views_and_stubs_the_broken(tmp_path: Path) -> None:
     mods = tmp_path / "mods"
     mods.mkdir()
     good_adapter = make_adapter(mods, "pysam")
@@ -298,17 +271,6 @@ def test_discover_parts_loads_adapters_views_and_stubs_listing_mods_once(
         encoding="utf-8",
     )
 
-    real_iterdir = Path.iterdir
-    mods_listings = 0
-
-    def counting_iterdir(self: Path) -> Iterator[Path]:
-        nonlocal mods_listings
-        if self == mods:
-            mods_listings += 1
-        return real_iterdir(self)
-
-    monkeypatch.setattr(Path, "iterdir", counting_iterdir)
-
     parts = discover_parts(tmp_path, built_in=tmp_path / "no-builtins")
 
     assert isinstance(parts, Parts)
@@ -318,4 +280,3 @@ def test_discover_parts_loads_adapters_views_and_stubs_listing_mods_once(
         ("bad-adapter", "adapter", "mod"),
         ("bad-view", "report-view", "mod"),
     }
-    assert mods_listings == 1

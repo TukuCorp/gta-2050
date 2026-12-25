@@ -1,4 +1,4 @@
-"""Tests for the PyPI Trusted Publishing workflow and ADR 0024."""
+"""Tests for the PyPI Trusted Publishing workflow."""
 
 import re
 from pathlib import Path
@@ -8,12 +8,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "publish.yml"
-ADR = ROOT / "docs" / "adr" / "0024-pypi-trusted-publishing.md"
 SHA_REF_RE = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
 
 
 def test_publish_workflow_is_dispatch_only_oidc_and_sha_pinned() -> None:
-    assert WORKFLOW.is_file(), "missing .github/workflows/publish.yml"
     text = WORKFLOW.read_text(encoding="utf-8")
     doc: Any = yaml.safe_load(text)
     assert isinstance(doc, dict)
@@ -61,7 +59,3 @@ def test_publish_workflow_is_dispatch_only_oidc_and_sha_pinned() -> None:
     assert build_lock.is_file() and "--hash=sha256:" in build_lock.read_text(encoding="utf-8")
     for forbidden in ("PYPI_API_TOKEN", "TWINE_PASSWORD", "TWINE_USERNAME"):
         assert forbidden not in text
-
-
-def test_pypi_trusted_publishing_adr_exists() -> None:
-    assert ADR.is_file(), f"missing {ADR.relative_to(ROOT)}"

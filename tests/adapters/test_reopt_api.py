@@ -110,6 +110,26 @@ def test_a_hub_run_without_a_key_fails_and_says_which_key(
     assert "set NLR_DEVELOPER_API_KEY" in run.evidence["activity"]["error"]
 
 
+def test_a_key_pasted_with_a_line_break_never_reaches_the_record(
+    data_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NLR_DEVELOPER_API_KEY", "not-a-real-key\n")
+    runner = Runner(data_root, GOLDEN)
+
+    adapter, inputs = load_adapter(ADAPTER), golden("onsite_ppa.input.json")
+    run = runner.wait(runner.start(adapter, "onsite_ppa", inputs))
+
+    assert "not-a-real-key" not in json.dumps(run.evidence)
+    assert "no spaces or line breaks" in run.evidence["activity"]["error"]
+
+
+def test_a_profile_saved_by_excel_is_read(tmp_path: Path) -> None:
+    (tmp_path / "load.csv").write_text("load_kw\n" + "1\n" * 8760, encoding="utf-8-sig")
+    inputs = golden_inputs() | {"load_profile": str(tmp_path / "load.csv")}
+
+    assert onsite_ppa.request(inputs)["ElectricLoad"]["loads_kw"] == [1.0] * 8760
+
+
 class _Replay(http.server.BaseHTTPRequestHandler):
     """The REopt API as recorded, except the first results polls are rate limited (#76)."""
 
@@ -166,6 +186,31 @@ def test_rate_limited_polls_wait_instead_of_failing_the_job(replay: type[_Replay
     replay.limited = api.POLL_FAILURES + 1  # past the gateway-blip allowance
 
     assert api.solve({}, "key", DEADLINE) == golden("response.json")
+
+
+@pytest.mark.parametrize("blip", [None, b"<html>Bad gateway</html>"], ids=["hang-up", "html"])
+def test_a_broken_poll_is_tried_again(
+    replay: type[_Replay], monkeypatch: pytest.MonkeyPatch, blip: bytes | None
+) -> None:
+    answer = replay.do_GET
+    broken = api.POLL_FAILURES - 1  # polls still to break
+
+    def do_get(self: _Replay) -> None:
+        nonlocal broken
+        if not broken:
+            return answer(self)
+        broken -= 1
+        if blip is not None:
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(blip)
+
+    monkeypatch.setattr(replay, "do_GET", do_get)
+    assert api.solve({}, "key", DEADLINE) == golden("response.json")
+
+    broken = api.POLL_FAILURES
+    with pytest.raises(api.ApiError, match=r"no usable answer from developer\.nlr\.gov"):
+        api.solve({}, "key", DEADLINE)
 
 
 @pytest.mark.parametrize("submit", [False, True], ids=["poll", "submit"])

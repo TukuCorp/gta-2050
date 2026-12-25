@@ -1,0 +1,28 @@
+{
+  "task": "same N-1 and hosting-capacity answers in less time",
+  "claims": [
+    {
+      "id": "adapters",
+      "claim": "both adapters still give their golden results and refuse the same bad inputs",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_pandapower_n1.py tests/adapters/test_opendss_hca.py",
+      "expect_output": "\\d+ passed",
+      "timeout": 900
+    },
+    {
+      "id": "answers-untouched",
+      "claim": "no golden, recorded example, schema or manifest changed",
+      "run": "git diff --exit-code --stat origin/main...HEAD -- tests/golden docs/examples spec adapters/*/schemas adapters/*/adapter.yaml"
+    },
+    {
+      "id": "hub-untouched",
+      "claim": "nothing in hub/ changed",
+      "run": "git diff --exit-code --stat origin/main...HEAD -- hub"
+    },
+    {
+      "id": "static",
+      "claim": "ruff and pyright are clean",
+      "run": "python -m ruff check adapters tests && python -m ruff format --check adapters tests && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\"",
+      "timeout": 300
+    }
+  ]
+}

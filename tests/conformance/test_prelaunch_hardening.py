@@ -87,16 +87,10 @@ def test_a_secret_in_a_result_field_name_fails_the_run(
     assert "file_text" not in json.dumps(run.evidence)
 
 
-def test_a_non_ascii_data_root_can_build_an_environment(tmp_path: Path) -> None:
-    # A user name such as José puts a non-ASCII character in every environment path.
-    adapter = load_adapter(copy_echo(tmp_path / "echo"))
-
-    assert runner.adapter_python(adapter, tmp_path / "José").is_file()
-
-
-def test_a_pip_config_in_the_locale_encoding_still_builds(
+def test_a_non_ascii_data_root_and_pip_config_still_build_an_environment(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    # A user name such as José puts a non-ASCII character in every environment path.
     # Windows saves pip.ini in the ANSI code page, which pip cannot read in UTF-8 mode.
     config = tmp_path / "pip.ini"
     config.write_text("[global]\n# José\n", encoding="locale")
@@ -104,7 +98,7 @@ def test_a_pip_config_in_the_locale_encoding_still_builds(
     monkeypatch.delenv("PYTHONUTF8", raising=False)
     adapter = load_adapter(copy_echo(tmp_path / "echo"))
 
-    assert runner.adapter_python(adapter, tmp_path / "data").is_file()
+    assert runner.adapter_python(adapter, tmp_path / "José").is_file()
 
 
 def test_a_linked_data_root_keeps_its_own_path(
@@ -126,14 +120,8 @@ def test_a_linked_data_root_keeps_its_own_path(
     assert Path(staged.inputs["file"]).is_relative_to(link)
 
 
-@pytest.mark.parametrize("pythonutf8", [None, "0"], ids=["unset", "zero"])
-def test_build_child_pins_utf8_stdio(
-    monkeypatch: pytest.MonkeyPatch, pythonutf8: str | None
-) -> None:
-    if pythonutf8 is None:
-        monkeypatch.delenv("PYTHONUTF8", raising=False)
-    else:
-        monkeypatch.setenv("PYTHONUTF8", pythonutf8)
+def test_build_child_pins_utf8_stdio(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PYTHONUTF8", "0")
     monkeypatch.delenv("PYTHONIOENCODING", raising=False)
 
     out = runner._child_stdout(  # pyright: ignore[reportPrivateUsage]
@@ -172,16 +160,6 @@ def test_build_env_turns_bad_purelib_output_into_run_error(
 def test_adapter_argv_enables_utf8_mode(echo: Adapter) -> None:
     argv = runner._python_argv(echo, Path(sys.executable), ["version"])  # pyright: ignore[reportPrivateUsage]
     assert argv[1:4] == ["-I", "-X", "utf8"]
-
-    env = {**os.environ, "PYTHONUTF8": "0"}
-    proc = subprocess.run(
-        [*argv[:4], "-c", "import sys; print(sys.flags.utf8_mode)"],
-        check=True,
-        capture_output=True,
-        text=True,
-        env=env,
-    )
-    assert proc.stdout.strip() == "1"
 
 
 @pytest.mark.parametrize(

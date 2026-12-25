@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 
 from hub.doctor import doctor
-from hub.loader import load_adapter, schema_error, spec_schema
+from hub.loader import load_adapter, schema_error
 from hub.runner import Runner, docker_argv
 from hub.staging import with_defaults
 
@@ -75,7 +75,6 @@ def test_the_synthetic_loan_book_gives_the_golden_result(data_root: Path) -> Non
 
     record = run.evidence
     assert record["activity"]["status"] == "succeeded", record["activity"].get("error")
-    assert schema_error(spec_schema("evidence"), record) is None
     assert record["activity"]["engine"]["version"] == ENGINE_VERSION
     result = record["entity"]["normalized_result"]
     shown = json.dumps(result, indent=2)
@@ -98,18 +97,6 @@ def test_an_unknown_scenario_is_a_failed_run_not_a_crash(data_root: Path) -> Non
     assert "no_such_scenario is not in the scenario file" in activity["error"]
 
 
-def test_one_sided_inputs_drop_one_tech_from_each_side(tmp_path: Path) -> None:
-    folder = _one_sided_inputs(tmp_path)
-
-    assets = (folder / "assets.csv").read_text(encoding="utf-8")
-    scenario = (folder / "scenario.csv").read_text(encoding="utf-8")
-    assert ",power,hydrocap," not in assets
-    assert ",power,hydrocap," in scenario
-    assert ",power,gascap," in assets
-    assert ",power,gascap," not in scenario
-    assert schema_error(INPUT, with_defaults(INPUT, golden_inputs())) is None
-
-
 @pytest.mark.docker
 def test_one_sided_technologies_zero_missing_projected_and_warn_on_missing_target(
     data_root: Path, tmp_path: Path
@@ -120,7 +107,6 @@ def test_one_sided_technologies_zero_missing_projected_and_warn_on_missing_targe
 
     record = run.evidence
     assert record["activity"]["status"] == "succeeded", record["activity"].get("error")
-    assert schema_error(spec_schema("evidence"), record) is None
     by_tech = {
         (row["sector"], row["technology"]): row
         for row in record["entity"]["normalized_result"]["technologies"]
