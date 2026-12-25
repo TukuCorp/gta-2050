@@ -764,5 +764,22 @@ Next, not started: one discovery call for every part kind in `hub/loader.py`, wh
 - The Python adapters carry one identical `kit.py`; every golden is unchanged.
 - `grid-n1-security` runs on real pandapower over MCP. pandapower moves from wrapped to certified.
 - Local adapter tests: 556 s with nothing installed, 240 s on the next run (one Windows machine). CI still starts empty.
-- The branches are stacked in the order above, with S6 and S7 before S5, and wait for a push and Tung's review.
+- The branches were stacked in the order above, with S6 and S7 before S5, and merged as PR #26 on 2026-12-25.
 - Not started, because each needs a decision from Tung: a sandbox for mods, federation, MCP Tasks.
+
+## 2026-12-25 · Code audit: less code, same behaviour (#27)
+Tung, 2026-12-25: audit the whole repo for code and tests that earn nothing, unattended; ship the low-risk part. Every finding went to a second agent whose job was to show the code is needed.
+- [x] Fix the adapter bugs found on the way: REopt polls that break, byte order marks, an API key with a line break reaching the record (PR #28)
+- [x] Merge or drop repeated conformance and hub tests (PR #29)
+- [x] Drop repeated adapter and script tests, and test the hub's refusal to write an invalid record (PR #33)
+- [ ] Remove the finished launch script and its tests (PR #30, for Tung: it deletes test files)
+- [ ] Remove unreachable branches from the hub's report table (PR #31, for Tung: it touches `hub/`)
+- [ ] Let a release bump move `mcpb/manifest.json` too (PR #32, for Tung: it changes two existing tests)
+
+### Results
+- The six PRs together: 318 lines added, 1,091 removed. Every golden is unchanged.
+- Full suite: 541 passed and 15 skipped before; 513 passed and 13 skipped with all six applied.
+- 17 deliberate breaks of the hub were all caught by the conformance and hub tests that stay.
+- The hub is 2,175 of 2,200 lines once PR #31 merges. Larger hub rewrites saved a line or two each and read worse, so they were dropped.
+- `kit.py` stays copied in each Python adapter: that is a decision, not a repeat.
+- Left for later: a smaller citation checker, and one test that every workflow action is pinned (`ci.yml` and `live-reopt.yml` have none).
