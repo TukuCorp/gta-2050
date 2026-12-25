@@ -130,6 +130,7 @@ def test_path_confinement_passes_an_earlier_run_file_by_id_and_name(
     )
 
     assert result(second)["file_text"] == "{}"
+    assert Path(result(second)["inputs"]["file"]).is_relative_to(data_root / "inputs")
     assert second.evidence["wasDerivedFrom"] == [first_id]
     assert second.evidence["used"][1]["path"] == f"runs/{first_id}/raw_result.json"
     with pytest.raises(InputError):
@@ -167,28 +168,15 @@ def test_isolated_interpreter(
     assert seen["env"]["GTA_ECHO_TOKEN"] == "[redacted]"
 
 
-def test_a_timeout_or_a_crash_is_a_failed_run(
-    echo: Adapter, data_root: Path, inputs_folder: Path
-) -> None:
+def test_a_timeout_is_a_failed_run(echo: Adapter, data_root: Path, inputs_folder: Path) -> None:
     start = time.monotonic()
     hung = run_echo(echo, data_root, inputs_folder, {}, run_type="hang")
     hung_seconds = time.monotonic() - start
-    crashed = run_echo(echo, data_root, inputs_folder, {}, run_type="crash")
 
     # The hang starts a grandchild that holds the output pipes; the hub must kill it too.
     assert hung_seconds < 30
-    assert (status(hung), status(crashed)) == ("failed", "failed")
+    assert status(hung) == "failed"
     assert "1 s timeout" in error(hung)
-    assert "crashed on purpose" in error(crashed)
-
-
-def test_inputs_that_break_the_input_schema_start_no_run(
-    echo: Adapter, data_root: Path, inputs_folder: Path
-) -> None:
-    with pytest.raises(InputError, match="unexpected"):
-        run_echo(echo, data_root, inputs_folder, {"unexpected": 1})
-    with pytest.raises(InputError, match="file"):
-        run_echo(echo, data_root, inputs_folder, {"file": 5})
 
 
 def test_a_copy_left_half_staged_does_not_block_later_runs(

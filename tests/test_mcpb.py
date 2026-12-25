@@ -23,7 +23,6 @@ def _pep440_to_semver(version: str) -> str:
 
 
 def test_mcpb_manifest_declares_uvx_gta_2050_serve_and_matches_pyproject() -> None:
-    assert MANIFEST.is_file(), "missing mcpb/manifest.json"
     doc: dict[str, Any] = json.loads(MANIFEST.read_text(encoding="utf-8"))
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     project = cast(dict[str, Any], pyproject["project"])

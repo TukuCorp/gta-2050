@@ -13,7 +13,7 @@ ECHOED = {"api_key", "user_uuid"}
 
 
 def _series(path: str, column: str) -> list[float]:
-    with open(path, encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != [column]:
             raise ValueError(f"{Path(path).name} needs one column named {column}")

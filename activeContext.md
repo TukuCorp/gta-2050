@@ -764,5 +764,43 @@ Next, not started: one discovery call for every part kind in `hub/loader.py`, wh
 - The Python adapters carry one identical `kit.py`; every golden is unchanged.
 - `grid-n1-security` runs on real pandapower over MCP. pandapower moves from wrapped to certified.
 - Local adapter tests: 556 s with nothing installed, 240 s on the next run (one Windows machine). CI still starts empty.
-- The branches are stacked in the order above, with S6 and S7 before S5, and wait for a push and Tung's review.
+- The branches were stacked in the order above, with S6 and S7 before S5, and merged as PR #26 on 2026-12-25.
 - Not started, because each needs a decision from Tung: a sandbox for mods, federation, MCP Tasks.
+
+## 2026-12-25 · Code audit: less code, same behaviour (#27)
+Tung, 2026-12-25: audit the whole repo for code and tests that earn nothing, unattended; ship the low-risk part. Every finding went to a second agent whose job was to show the code is needed.
+- [x] Fix the adapter bugs found on the way: REopt polls that break, byte order marks, an API key with a line break reaching the record (PR #28)
+- [x] Merge or drop repeated conformance and hub tests (PR #29)
+- [x] Drop repeated adapter and script tests, and test the hub's refusal to write an invalid record (PR #33)
+- [ ] Remove the finished launch script and its tests (PR #30, for Tung: it deletes test files)
+- [ ] Remove unreachable branches from the hub's report table (PR #31, for Tung: it touches `hub/`)
+- [ ] Let a release bump move `mcpb/manifest.json` too (PR #32, for Tung: it changes two existing tests)
+
+### Results
+- The six PRs together: 375 lines added, 1,098 removed, check files included. Every golden is unchanged.
+- Full suite: 541 passed and 15 skipped before; 513 passed and 13 skipped with all six applied.
+- 17 deliberate breaks of the hub were all caught by the conformance and hub tests that stay.
+- The hub is 2,175 of 2,200 lines once PR #31 merges. Larger hub rewrites saved a line or two each and read worse, so they were dropped.
+- `kit.py` stays copied in each Python adapter: that is a decision, not a repeat.
+- Left for later: a smaller citation checker, and one test that every workflow action is pinned (`ci.yml` and `live-reopt.yml` have none).
+
+## 2026-12-25 · A faster local check loop (#35)
+Tung, 2026-12-25: find what costs the most time in the local checks and fix the top items, unattended. Each change is timed before and after, three runs each.
+- [x] Keep `deptry .` out of the ignored `.coop/` folder (PR #36)
+- [x] Start pandapower three at a time in the refused-grid tests (PR #38)
+- [ ] Build an environment without pip when its lock file is empty (PR #37, for Tung: it touches `hub/`)
+
+### Results
+One Windows machine, shared with other work, so each "after" ran straight after its "before".
+
+| Command | Before | After |
+|---|---|---|
+| Tests that build an empty environment (PR #37) | 123, 129, 103 s | 23, 25, 26 s |
+| `test_pandapower_n1.py` (PR #38) | 90, 97, 94 s | 89, 70, 65 s |
+| Full suite, all three changes | 407, 324, 453 s | 276, 325, 210 s |
+
+- The second full-suite pair shows no gain: tests that no change touches ran about 2.5 times slower in its "after" run.
+- No test was dropped: 516 passed before, 517 with the new one in PR #37.
+- `deptry .` failed locally before and passes now.
+- Tried and dropped: the suite as three processes at once (235 s, for a new script and three times the memory), and a long-lived engine process.
+- Left for later: the other pandapower tests could share starts too, for about 15 s.

@@ -24,20 +24,16 @@ def engine_python(data_root: Path) -> Path:
     return adapter_python(load_adapter(ADAPTER), data_root)
 
 
+def run_probe(python: Path, code: str) -> str:
+    proc = subprocess.run(
+        [str(python), "-I", "-c", code], capture_output=True, text=True, timeout=120
+    )
+    assert proc.returncode == 0, proc.stderr + proc.stdout
+    return proc.stdout
+
+
 def golden_inputs() -> dict[str, Any]:
     return json.loads((GOLDEN / "node_hosting_capacity.input.json").read_text(encoding="utf-8"))
-
-
-def test_the_adapter_passes_the_hub_load_gate() -> None:
-    assert load_adapter(ADAPTER).manifest["name"] == "opendss-hca"
-
-
-@pytest.mark.parametrize("case", ["node_hosting_capacity", "half_peak"])
-def test_golden_files_match_their_schemas(case: str) -> None:
-    inputs = json.loads((GOLDEN / f"{case}.input.json").read_text(encoding="utf-8"))
-    expected = json.loads((GOLDEN / f"{case}.result.json").read_text("utf-8"))
-    assert schema_error(INPUT, with_defaults(INPUT, inputs)) is None
-    assert schema_error(RESULT, expected) is None
 
 
 def test_only_bundled_feeders_can_be_named() -> None:
@@ -57,14 +53,19 @@ def test_the_engine_refuses_shell_commands(engine_python: Path) -> None:
         "except Exception as exc:\n"
         "    print('refused', exc)\n"
     )
-    proc = subprocess.run(
-        [str(engine_python), "-I", "-c", probe],
-        capture_output=True,
-        text=True,
-        timeout=120,
+    said = run_probe(engine_python, probe)
+    assert said.startswith("refused") and "DOScmd is disabled" in said
+
+
+def test_every_power_delivery_element_in_a_bundled_feeder_is_a_line(engine_python: Path) -> None:
+    # The thermal check reads them all at once, but the method only rates lines.
+    probe = (
+        "from gta_opendss_hca import hca\n"
+        "for path in hca.FEEDERS.glob('*.dss'):\n"
+        "    c = hca.open_feeder(path.stem)\n"
+        "    print(c.PDElements.Count - c.Lines.Count, c.Lines.Count > 0)\n"
     )
-    assert proc.returncode == 0, proc.stderr
-    assert proc.stdout.startswith("refused") and "DOScmd is disabled" in proc.stdout
+    assert set(run_probe(engine_python, probe).splitlines()) == {"0 True"}
 
 
 def test_the_last_step_tests_max_kw_itself(engine_python: Path) -> None:
@@ -73,11 +74,7 @@ def test_the_last_step_tests_max_kw_itself(engine_python: Path) -> None:
         "print([hca._size(hca._steps(x), x) for x in"
         " ({'max_kw': 5075, 'step_kw': 50}, {'max_kw': 5000, 'step_kw': 50})])\n"
     )
-    proc = subprocess.run(
-        [str(engine_python), "-I", "-c", probe], capture_output=True, text=True, timeout=120
-    )
-    assert proc.returncode == 0, proc.stderr
-    assert proc.stdout.strip() == "[5075, 5000]"
+    assert run_probe(engine_python, probe).strip() == "[5075, 5000]"
 
 
 def test_the_run_type_description_names_every_binding_limit() -> None:
@@ -101,11 +98,7 @@ def test_storage_test_load_is_not_scaled_by_peak_load_level(engine_python: Path)
         "{'min': 3000, 'median': 4500.0, 'max': 5000}, res\n"
         "print('ok', res['storage_hosting_capacity_kw'])\n"
     )
-    proc = subprocess.run(
-        [str(engine_python), "-I", "-c", probe], capture_output=True, text=True, timeout=120
-    )
-    assert proc.returncode == 0, proc.stderr + proc.stdout
-    assert proc.stdout.startswith("ok ")
+    assert run_probe(engine_python, probe).startswith("ok ")
 
 
 def test_loads_stay_constant_power_across_the_voltage_band(engine_python: Path) -> None:
@@ -129,11 +122,7 @@ def test_loads_stay_constant_power_across_the_voltage_band(engine_python: Path) 
         "assert c.Generators.Vminpu == 0.0 and c.Generators.Vmaxpu == 2.0\n"
         "print('ok')\n"
     )
-    proc = subprocess.run(
-        [str(engine_python), "-I", "-c", probe], capture_output=True, text=True, timeout=120
-    )
-    assert proc.returncode == 0, proc.stderr + proc.stdout
-    assert proc.stdout.strip() == "ok"
+    assert run_probe(engine_python, probe).strip() == "ok"
 
 
 @pytest.mark.parametrize(
@@ -174,7 +163,6 @@ def test_a_hub_run_matches_the_golden_result(data_root: Path, case: str) -> None
 
     record = run.evidence
     assert record["activity"]["status"] == "succeeded", record["activity"].get("error")
-    assert schema_error(spec_schema("evidence"), record) is None
     expected = json.loads((GOLDEN / f"{case}.result.json").read_text("utf-8"))
     assert record["entity"]["normalized_result"] == expected
     assert record["activity"]["engine"] == {"name": "OpenDSS (DSS-Python)", "version": "0.15.7"}

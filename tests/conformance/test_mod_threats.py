@@ -3,8 +3,7 @@
 A mod in `<data root>/mods/` runs only when `gta check` recorded a pass for its current content.
 """
 
-import asyncio
-from collections.abc import Awaitable, Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +11,7 @@ import pytest
 from mcp import Client
 
 from hub.loader import BUILT_IN, load_adapter
-from hub.server import build_server
+from tests.conformance import test_mcp_threats
 from tests.conformance.conftest import copy_echo, record_pass
 from tests.mcp_calls import call, error, finished
 
@@ -21,12 +20,7 @@ def install(data_root: Path, name: str = "echo") -> Path:
     return copy_echo(data_root / "mods" / name)
 
 
-def drive(data_root: Path, inputs: Path, body: Callable[[Client], Awaitable[None]]) -> None:
-    async def main() -> None:
-        async with Client(build_server(BUILT_IN, data_root, inputs)) as client:
-            await body(client)
-
-    asyncio.run(main())
+drive = partial(test_mcp_threats.drive, adapters=BUILT_IN)
 
 
 async def part(client: Client, name: str) -> dict[str, str]:

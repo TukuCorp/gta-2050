@@ -12,8 +12,12 @@ DEADLINE_SECONDS = 1380
 
 
 def _require_key() -> None:
-    if not os.environ.get(KEY):
-        raise ValueError(f"set {KEY} to your own NLR developer key (developer.nlr.gov/signup)")
+    key = os.environ.get(KEY, "")
+    if key.split() != [key]:  # http.client's error would quote a key with a line break in it
+        raise ValueError(
+            f"set {KEY} to your own NLR developer key, with no spaces or line breaks "
+            "(developer.nlr.gov/signup)"
+        )
 
 
 def _run(inputs: dict[str, Any]) -> kit.Outcome:

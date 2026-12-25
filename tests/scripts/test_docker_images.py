@@ -1,4 +1,4 @@
-"""Tests for scripts/docker_images.py and the CI pull step."""
+"""Tests for scripts/docker_images.py."""
 
 import subprocess
 import sys
@@ -9,13 +9,11 @@ import pytest
 from scripts.docker_images import docker_images
 
 ROOT = Path(__file__).resolve().parents[2]
-CI_WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
 
 
-def test_real_adapters_return_deduplicated_pinned_images() -> None:
+def test_real_adapters_return_pinned_images() -> None:
     images = docker_images(ROOT / "adapters")
 
-    assert len(images) == len(set(images))
     assert any(img.startswith("ghcr.io/tukucorp/gta-r-engines@sha256:") for img in images)
 
 
@@ -74,10 +72,3 @@ def test_cli_prints_one_image_per_line(tmp_path: Path) -> None:
 
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout.splitlines() == ["ghcr.io/example/one@sha256:111"]
-
-
-def test_ci_workflow_uses_yaml_script_not_grep() -> None:
-    text = CI_WORKFLOW.read_text(encoding="utf-8")
-
-    assert "scripts/docker_images.py" in text
-    assert "grep -ho 'image:" not in text

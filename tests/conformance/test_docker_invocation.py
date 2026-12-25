@@ -48,7 +48,6 @@ def test_the_docker_line_is_fixed_and_ends_its_options_before_the_image(
     end = argv.index("--")
     options = argv[2:end]
     assert argv[:2] == ["docker", "run"]
-    assert options[: len(FIXED)] == FIXED
     user = options[options.index("--user") + 1]
     assert user != "0" and not user.startswith("0:") and not user.startswith("root")
     if sys.platform != "linux":
@@ -56,13 +55,11 @@ def test_the_docker_line_is_fixed_and_ends_its_options_before_the_image(
     mounts = [options[i + 1] for i, flag in enumerate(options) if flag == "--mount"]
     digest = staged.used[0]["sha256"]
     copy = data_root / "inputs" / digest / "profile.csv"
-    adapter_mount = f"type=bind,source={docker_echo.folder.resolve()},target=/adapter,readonly"
     assert mounts == [
         f"type=bind,source={folder},target=/run",
-        adapter_mount,
+        f"type=bind,source={docker_echo.folder.resolve()},target=/adapter,readonly",
         f"type=bind,source={copy},target=/inputs/{digest}/profile.csv,readonly",
     ]
-    assert mounts.count(adapter_mount) == 1
     assert options == [
         *FIXED,
         "--user",

@@ -7,7 +7,6 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 DIGEST_REF_RE = re.compile(r"^[a-z0-9][^\s@]*@sha256:[0-9a-f]{64}$")
 SYNTAX_RE = re.compile(r"^\s*#\s*syntax\s*=\s*(\S+)\s*$", re.IGNORECASE | re.MULTILINE)
@@ -42,9 +41,7 @@ def _dockerfiles() -> list[Path]:
 
 
 def test_docker_manifests_pin_images_by_digest() -> None:
-    manifests = sorted(ROOT.glob("adapters/*/adapter.yaml")) + sorted(
-        FIXTURES.glob("*/adapter.yaml")
-    )
+    manifests = sorted(ROOT.glob("adapters/*/adapter.yaml"))
     assert manifests
     for path in manifests:
         doc: Any = yaml.safe_load(path.read_text(encoding="utf-8"))

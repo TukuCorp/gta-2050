@@ -22,7 +22,6 @@ def test_readme_names_every_builtin_adapter_and_playbook() -> None:
         assert name in text, f"README.md does not mention adapter {name!r}"
     for name in playbooks:
         assert name in text, f"README.md does not mention playbook {name!r}"
-    assert "The hub runs PySAM and the REopt API; the other engines arrive" not in text
 
 
 def test_readme_documents_cli_commands_and_citation() -> None:
@@ -52,7 +51,6 @@ def test_readme_has_valid_mcp_client_config_json() -> None:
 
 def test_readme_lists_exact_flat_playbook_input_files() -> None:
     text = README.read_text(encoding="utf-8")
-    assert "from `tests/golden/` into your `--inputs` folder" not in text
 
     playbook_csvs: set[str] = set()
     for playbook in sorted((ROOT / "playbooks").glob("*.md")):
