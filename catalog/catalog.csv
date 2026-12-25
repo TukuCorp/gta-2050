@@ -1,6 +1,6 @@
 name,url,category,status,adapter,score,licence,last_commit,authors_12_months
 PySAM,https://github.com/NatLabRockies/pysam,Energy Systems / Energy System Modeling Frameworks,certified,pysam,12,BSD-3-Clause,2026-09-27,9
-pandapower,https://github.com/e2nIEE/pandapower,Energy Systems / Energy System Modeling Frameworks,wrapped,pandapower-n1,12,BSD-3-Clause,2026-12-07,44
+pandapower,https://github.com/e2nIEE/pandapower,Energy Systems / Energy System Modeling Frameworks,certified,pandapower-n1,12,BSD-3-Clause,2026-12-07,44
 REopt.jl,https://github.com/NatLabRockies/REopt.jl,Energy Systems / Energy System Modeling Frameworks,certified,reopt-api,11,Apache-2.0,2026-11-30,16
 pvlib-python,https://github.com/pvlib/pvlib-python,Renewable Energy / Photovoltaics and Solar Energy,listed,,11,BSD-3-Clause,2026-12-22,57
 Calliope,https://github.com/calliope-project/calliope,Energy Systems / Energy System Modeling Frameworks,listed,,10,Apache-2.0,2026-12-21,14

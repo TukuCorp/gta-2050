@@ -56,6 +56,7 @@ Copy the synthetic CC0 inputs for a playbook flat into `--inputs`, then ask the 
 | `onsite-ppa` | Size PV and storage against a synthetic time-of-use tariff | `load_8760_kw.csv`, `tou_rates_8760.csv` from `tests/golden/reopt-api/` |
 | `bank-transition-risk` *(beta, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` |
 | `grid-hosting-capacity` | How much PV can a feeder host before a limit binds | None; uses the bundled feeder |
+| `grid-n1-security` | Does a meshed grid stay within voltage and line limits when any one line is lost | `buses.csv`, `lines.csv` from `tests/golden/pandapower-n1/` |
 
 Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent can take the steps one at a time, or run them as one fixed chain with the `run_playbook` tool, which passes each result on and stops at the first failure (ADR 0035). The hub has no general workflow engine.
 

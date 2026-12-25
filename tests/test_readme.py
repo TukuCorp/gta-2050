@@ -64,7 +64,11 @@ def test_readme_lists_exact_flat_playbook_input_files() -> None:
                         playbook_csvs.add(val)
 
     assert playbook_csvs, "expected CSV inputs in playbook JSON examples"
-    golden_dirs = [ROOT / "tests" / "golden" / "reopt-api", ROOT / "tests" / "golden" / "pacta"]
+    golden_dirs = [
+        ROOT / "tests" / "golden" / "reopt-api",
+        ROOT / "tests" / "golden" / "pacta",
+        ROOT / "tests" / "golden" / "pandapower-n1",
+    ]
     for name in sorted(playbook_csvs):
         assert name in text, f"README.md missing playbook input CSV {name!r}"
         assert any((folder / name).is_file() for folder in golden_dirs), (

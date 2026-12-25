@@ -1,0 +1,150 @@
+{
+ "@context": [
+  "https://w3id.org/ro/crate/1.3/context",
+  "https://w3id.org/ro/terms/workflow-run/context"
+ ],
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   },
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.3"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Grid N-1 security: whether a meshed grid survives losing any one line",
+   "description": "How gta-2050 0.1.0a1 made report_7a74e5b7ad6946f7fc5893b0d4cbbe88.html: each run in its lineage, its engine, and the files it used and made. A file's localPath is its path from the gta data root; the files are not copied into this crate.",
+   "datePublished": "2026-12-24T23:50:36.805Z",
+   "license": "gta grants no licence for these results; an input's licence, if known, is on its file.",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/wfrun/process/0.6"
+   },
+   "mainEntity": {
+    "@id": "#reports/report_7a74e5b7ad6946f7fc5893b0d4cbbe88.html"
+   },
+   "mentions": [
+    {
+     "@id": "#run_ad399aabe9dc74ac635c8400d97210d3"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "#reports/report_7a74e5b7ad6946f7fc5893b0d4cbbe88.html"
+    },
+    {
+     "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/input.json"
+    },
+    {
+     "@id": "#inputs/69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210/buses.csv"
+    },
+    {
+     "@id": "#inputs/b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5/lines.csv"
+    },
+    {
+     "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/evidence.json"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.6",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.6"
+  },
+  {
+   "@id": "#reports/report_7a74e5b7ad6946f7fc5893b0d4cbbe88.html",
+   "@type": "File",
+   "name": "report_7a74e5b7ad6946f7fc5893b0d4cbbe88.html",
+   "sha256": "6e622db5bc0c8bdc920544c45e6af021aa04b8fc67d403e8b861a6ff0838a540",
+   "encodingFormat": "text/html",
+   "localPath": "reports/report_7a74e5b7ad6946f7fc5893b0d4cbbe88.html"
+  },
+  {
+   "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "1736fa2a07a9cc7e2a5856fe6cec1dd7de3bffba7e94df60f32c7e5fada4f731",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_ad399aabe9dc74ac635c8400d97210d3/input.json"
+  },
+  {
+   "@id": "#inputs/69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210/buses.csv",
+   "@type": "File",
+   "name": "buses.csv",
+   "sha256": "69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210/buses.csv"
+  },
+  {
+   "@id": "#inputs/b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5/lines.csv",
+   "@type": "File",
+   "name": "lines.csv",
+   "sha256": "b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5",
+   "encodingFormat": "text/csv",
+   "localPath": "inputs/b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5/lines.csv"
+  },
+  {
+   "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "b629c79439c8a50c65a59e3e5a15557380c33f68bcb83dbacce3677160c2ae06",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_ad399aabe9dc74ac635c8400d97210d3/raw_result.json"
+  },
+  {
+   "@id": "#engine-pandapower%203.5.6",
+   "@type": "SoftwareApplication",
+   "name": "pandapower",
+   "softwareVersion": "3.5.6"
+  },
+  {
+   "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "46fc0b12e89aca24f05904b13375768b7ad931338f7178d072db0ad0ca66fffe",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_ad399aabe9dc74ac635c8400d97210d3/evidence.json"
+  },
+  {
+   "@id": "#run_ad399aabe9dc74ac635c8400d97210d3",
+   "@type": "CreateAction",
+   "name": "pandapower-n1 n1_security (run_ad399aabe9dc74ac635c8400d97210d3)",
+   "description": "Run by the pandapower-n1 0.1.0 adapter (built in), content hash 05a512399987a620307d10592e4018a4930c648385c48238ee77a560f5b428fc. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-pandapower%203.5.6"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/input.json"
+    },
+    {
+     "@id": "#inputs/69599773244c476d34f51622177720a7914018cd38c8d46317a7bcc1d4b6c210/buses.csv"
+    },
+    {
+     "@id": "#inputs/b723f4d1bac50afa1929dcd88ee320be190c7a67d542bcb0f6423420a4be47b5/lines.csv"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/raw_result.json"
+    }
+   ],
+   "startTime": "2026-12-24T23:47:05.862Z",
+   "endTime": "2026-12-24T23:50:35.842Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_ad399aabe9dc74ac635c8400d97210d3/evidence.json"
+   }
+  }
+ ]
+}
