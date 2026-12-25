@@ -1,0 +1,47 @@
+{
+  "task": "adapter bugs found by the code audit (#27)",
+  "claims": [
+    {
+      "id": "broken-poll-retried",
+      "claim": "a REopt results poll that hangs up or answers with something other than JSON is tried again, and fails with a clear error after three in a row",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_reopt_api.py -k broken_poll",
+      "fails_on_base": true,
+      "base_fail_pattern": "FAILED .*test_a_broken_poll_is_tried_again"
+    },
+    {
+      "id": "key-not-leaked",
+      "claim": "an API key pasted with a line break is refused and never reaches the Evidence record",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_reopt_api.py -k line_break",
+      "fails_on_base": true,
+      "base_fail_pattern": "FAILED .*never_reaches_the_record"
+    },
+    {
+      "id": "reopt-bom",
+      "claim": "the REopt adapter reads a CSV profile that starts with a byte order mark",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_reopt_api.py -k saved_by_excel",
+      "fails_on_base": true,
+      "base_fail_pattern": "needs one column named load_kw"
+    },
+    {
+      "id": "pysam-bom",
+      "claim": "the PySAM adapter reads CSV and JSON profiles that start with a byte order mark",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_pysam.py -k byte_order_mark",
+      "fails_on_base": true,
+      "base_fail_pattern": "2 failed",
+      "timeout": 900
+    },
+    {
+      "id": "both-adapters-green",
+      "claim": "every other test of the two adapters still passes, goldens included",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_reopt_api.py tests/adapters/test_pysam.py",
+      "expect_output": "passed",
+      "timeout": 1500
+    },
+    {
+      "id": "lint-and-types",
+      "claim": "ruff and pyright pass",
+      "run": "python -m ruff check hub adapters scripts tests views && python -m ruff format --check hub adapters scripts tests views && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\"",
+      "expect_output": "0 errors"
+    }
+  ]
+}
