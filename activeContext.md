@@ -804,3 +804,23 @@ One Windows machine, shared with other work, so each "after" ran straight after 
 - `deptry .` failed locally before and passes now.
 - Tried and dropped: the suite as three processes at once (235 s, for a new script and three times the memory), and a long-lived engine process.
 - Left for later: the other pandapower tests could share starts too, for about 15 s.
+
+## 2026-12-26 · Faster engine runs, and pull requests ready to merge (#40)
+Tung, 2026-12-26: keep the open pull requests ready to merge, then find the largest measured saving for someone who uses the adapters, outside `hub/`, unattended.
+- [x] Bring PRs #30, #31, #32 and #37 up to date with `main`, checked and reviewed again
+- [x] `pandapower-n1`: build the grid with one call per table, and give each solve its start voltage (PR #41)
+- [x] `opendss-hca`: read every line's loading in one call (PR #41)
+
+### Results
+Whole adapter command, before and after in turns, on one busy Windows laptop. The output was byte-identical in all 15 pairs and on 200 random inputs.
+
+| Run | Before | After |
+|---|---|---|
+| N-1, 1,000 lines | 230, 154, 147 s | 108, 110, 127 s |
+| N-1, 300 lines | 39, 37, 37 s | 19, 23, 29 s |
+| Hosting capacity, 5 kW steps | 32, 18, 26 s | 15, 11, 14 s |
+
+- Merge order for the open pull requests: #37 first, because it saves the most, then #31, then #30 and #32. Together on `main` they passed the full suite: 514 passed, 13 skipped.
+- Tried and dropped because the answers changed: bisecting the hosting-capacity steps, and starting each outage from the last one's voltages.
+- For Tung to decide: `insecure_outages` has no limit. With all 100 outages failing on a 100-line grid it is about 20,000 characters, so 1,000 would be about 200,000, too much for an agent to read. A limit would change what the record holds.
+- Not measured: REopt polls once a minute, so a finished job waits 30 s on average. Timing that needs the live API.
