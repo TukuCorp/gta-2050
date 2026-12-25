@@ -23,13 +23,13 @@ uv pip install --python .venv --require-hashes -r requirements-test.txt
 uv pip install --python .venv --no-deps -e .
 ```
 
-Check the machine:
+Activate the environment, so that your shell finds `gta`: `source .venv/bin/activate` on Linux and macOS, `.venv\Scripts\activate` in PowerShell, `source .venv/Scripts/activate` in Git Bash. Then check the machine:
 
 ```bash
-.venv/Scripts/gta doctor     # .venv/bin/gta on Linux and macOS
+gta doctor
 ```
 
-`gta doctor` checks Python, builds each adapter's isolated environment and reports whether Docker, the Docker images and `NLR_DEVELOPER_API_KEY` are available. Missing Docker or an unset key is a warning, not a failure, because only some adapters need them.
+`gta doctor` checks Python, builds each adapter's isolated environment (about 800 MB, several minutes the first time) and reports whether Docker, the Docker images and `NLR_DEVELOPER_API_KEY` are available. Missing Docker or an unset key is a warning, not a failure, because only some adapters need them.
 
 Connect an MCP client:
 
@@ -38,7 +38,7 @@ Connect an MCP client:
   "mcpServers": {
     "gta": {
       "command": "/path/to/gta/.venv/bin/gta",
-      "args": ["serve", "--data-root", "/path/to/gta-data", "--inputs", "/path/to/my-inputs"],
+      "args": ["serve"],
       "env": { "NLR_DEVELOPER_API_KEY": "YOUR_KEY_FOR_REOPT" }
     }
   }
@@ -47,18 +47,22 @@ Connect an MCP client:
 
 On Windows the command is `C:\\path\\to\\gta\\.venv\\Scripts\\gta.exe`. Omit `env` if you do not run the REopt adapter.
 
+gta keeps its engines, runs and reports in `~/gta` and reads input files from `~/gta/my-inputs`. To use another folder, pass the same `--data-root` to `gta doctor`, `gta check` and `gta serve`: each data root builds its own copy of the engines.
+
 ## Built-in playbooks
 
-Copy the synthetic CC0 inputs for a playbook flat into `--inputs`, then ask the agent to run that playbook.
+Copy the synthetic CC0 inputs for a playbook into `~/gta/my-inputs` (`mkdir -p` it first), without subfolders, then ask the agent to run that playbook. `grid-hosting-capacity` and `grid-n1-security` need no key and no Docker.
 
 | Playbook | Question | Inputs |
 |---|---|---|
 | `onsite-ppa` | Size PV and storage against a synthetic time-of-use tariff | `load_8760_kw.csv`, `tou_rates_8760.csv` from `tests/golden/reopt-api/` |
-| `bank-transition-risk` *(beta, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` |
+| `bank-transition-risk` *(beta, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` from `tests/golden/pacta/` |
 | `grid-hosting-capacity` | How much PV can a feeder host before a limit binds | None; uses the bundled feeder |
 | `grid-n1-security` | Does a meshed grid stay within voltage and line limits when any one line is lost | `buses.csv`, `lines.csv` from `tests/golden/pandapower-n1/` |
 
-To browse the recorded example runs, build the static gallery with `.venv/Scripts/python -X utf8 scripts/report_gallery.py` and open `.tmp/gallery/index.html`.
+`pysam` also runs on its own without a key: copy `pv_generation_8760_kw.csv` from `tests/golden/pysam/` and ask the agent for a `ppa_single_owner` run with the values in `ppa_single_owner.input.json` beside it.
+
+To browse the recorded example runs, build the static gallery with `python -X utf8 scripts/report_gallery.py` and open `.tmp/gallery/index.html`.
 
 Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent can take the steps one at a time, or run them as one fixed chain with the `run_playbook` tool, which passes each result on and stops at the first failure (ADR 0035). The hub has no general workflow engine.
 
@@ -78,6 +82,7 @@ Send the report together with the `.crate` folder beside it, and give your publi
 Wrap another CLI tool as a local mod by copying the example mod into your data root, editing it, running `gta check` and restarting `gta serve`:
 
 ```bash
+mkdir -p ~/gta/mods
 cp -r docs/examples/mods/lcoe ~/gta/mods/my-tool
 gta check ~/gta/mods/my-tool
 ```
@@ -105,12 +110,13 @@ A mod can also be a report view, which adds its own drawing of the runs to a rep
 The repository uses a two-tier workflow: a Claude Code orchestrator and Codex workers, one branch per issue, Conventional Commits, and squash merges. `AGENTS.md` holds the data and git rules; `CLAUDE.md` holds the orchestrator checks and budgets. Changes land through a branch and a pull request, not an unreviewed push to `main`.
 
 ```bash
-.venv/Scripts/python -m pytest tests -q
-.venv/Scripts/ruff check hub adapters scripts tests
-.venv/Scripts/pyright --pythonpath .venv/Scripts/python.exe
+uv pip install --python .venv --require-hashes -r requirements-test.txt -r requirements-dev.txt
+python -m pytest tests -q
+ruff check hub adapters scripts tests views
+pyright
 ```
 
-`gta --skill` prints the machine-readable guide that an agent reads when it drives the hub, including the tool list, input rules and evidence expectations.
+`gta --skill` prints the guide an agent follows to wrap a climate tool as a mod.
 
 ## Citation and licence
 
