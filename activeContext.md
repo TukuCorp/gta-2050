@@ -823,4 +823,13 @@ Whole adapter command, before and after in turns, on one busy Windows laptop. Th
 - Merge order for the open pull requests: #37 first, because it saves the most, then #31, then #30 and #32. Together on `main` they passed the full suite: 514 passed, 13 skipped.
 - Tried and dropped because the answers changed: bisecting the hosting-capacity steps, and starting each outage from the last one's voltages.
 - For Tung to decide: `insecure_outages` has no limit. With all 100 outages failing on a 100-line grid it is about 20,000 characters, so 1,000 would be about 200,000, too much for an agent to read. A limit would change what the record holds.
-- Not measured: REopt polls once a minute, so a finished job waits 30 s on average. Timing that needs the live API.
+
+## 2026-12-26 · Second hunt: finished REopt jobs picked up sooner (#43)
+Tung, 2026-12-26: one more hunting round outside `hub/`, unattended.
+- [x] `reopt-api`: look for the result every 20 s with the user's own key; `DEMO_KEY` keeps 60 s, and so does the wait after a broken poll
+- [x] Try splitting large N-1 runs over processes, and drop it
+
+### Results
+- Against a local server on a real clock, a 189 s job (the length of the one real job on record) comes back after 202 s instead of 242 s. A job saves 40, 20 or 0 s depending on when in a minute it ends, 20 s on average. The live API was not called.
+- Four jobs at once on one key make about 720 requests an hour, of the 1,000 allowed.
+- Dropped: N-1 outages in four processes. The output was identical. A 1,000-line grid took 79 s instead of 143 s and a 700-line grid 43 s instead of 63 s, but 500 lines and fewer gained little or nothing. A run takes about 830 MB instead of 170 MB, and the hub can start four at once.
