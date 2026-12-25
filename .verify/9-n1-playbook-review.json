@@ -1,0 +1,17 @@
+{
+  "task": "review fixes to the N-1 playbook and the adapter kit check (#9, #7)",
+  "claims": [
+    {
+      "id": "docs-agree",
+      "claim": "the playbook example still equals the golden input and the README, catalog and repo rules hold",
+      "run": ".venv/Scripts/python -m pytest tests/test_playbooks.py tests/test_examples.py tests/test_readme.py tests/scripts/test_catalog.py tests/test_repo_rules.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    },
+    {
+      "id": "kit-check",
+      "claim": "the kit commit changed no golden, example, hub or spec file",
+      "run": "git diff --quiet f9acc5f~1 f9acc5f -- tests/golden docs/examples hub spec && echo untouched",
+      "expect_output": "^untouched"
+    }
+  ]
+}

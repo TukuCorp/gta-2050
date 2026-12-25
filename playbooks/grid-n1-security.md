@@ -5,7 +5,7 @@ Use this when someone asks whether a single-voltage power grid stays within its 
 **As a fixed chain:** `run_playbook` with `grid-n1-security` and `inputs` holding one object, the inputs of step 2, starts the same run.
 
 ## 1. Ask for what the run needs
-- Two CSV files in the user's `--inputs` folder: `buses` (`bus, load_mw, load_mvar, generation_mw`) and `lines` (`line, from_bus, to_bus, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km, max_i_ka`, 1 to 1,000 rows, one row per circuit). The synthetic CC0-1.0 example files `buses.csv` and `lines.csv` live in `tests/golden/pandapower-n1/`.
+- Two CSV files in the user's `--inputs` folder: `buses` (`bus, load_mw, load_mvar, generation_mw`) and `lines` (`line, from_bus, to_bus, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km, max_i_ka`, 1 to 1,000 rows, one row per circuit), with exactly these columns in this order. The synthetic CC0-1.0 example files `buses.csv` and `lines.csv` live in `tests/golden/pandapower-n1/`.
 - Grid basics: `nominal_kv` (one voltage level), `frequency_hz` (`50` or `60`), and `slack_bus` (a bus name from `buses.csv` that covers any surplus or shortfall).
 - Optional: `slack_voltage_pu` (default `1.0`), the voltage band (`voltage_min_pu` default `0.9`, `voltage_max_pu` default `1.1`) and the line rating limit (`thermal_limit_pct`, default `100`).
 
@@ -13,6 +13,8 @@ Read `describe_run_type` for `pandapower-n1` `n1_security` first, and keep every
 
 ## 2. Run the N-1 security check
 Start `pandapower-n1` `n1_security` and poll `get_run_status` until the run finishes (the timeout is 1,200 seconds).
+
+The 0.95 to 1.05 pu voltage band below belongs to the synthetic example. For the user's own grid, leave out `voltage_min_pu` and `voltage_max_pu` unless they give a band.
 
 ```json pandapower-n1 n1_security
 {

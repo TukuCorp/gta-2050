@@ -11,7 +11,7 @@
     {
       "id": "no-golden-touched",
       "claim": "no golden, recorded example, hub or spec file changes",
-      "run": "test -z \"$(git status --porcelain -- tests/golden docs/examples hub spec)\" && echo untouched",
+      "run": "git diff --quiet f9acc5f~1 f9acc5f -- tests/golden docs/examples hub spec && echo untouched",
       "expect_output": "^untouched"
     }
   ]
