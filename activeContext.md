@@ -755,4 +755,14 @@ Next, not started: one discovery call for every part kind in `hub/loader.py`, wh
 - [x] S2 Launching gets its own hub module (`refactor/7-launch-module`)
 - [x] S3 Shared adapter kit (`refactor/7-adapter-kit`)
 - [x] S4 A playbook for grid N-1 security (`feat/9-n1-playbook`)
-- [ ] S5 Reuse engine environments between test runs (`test/7-shared-test-envs`)
+- [x] S5 Reuse engine environments between test runs (`test/7-shared-test-envs`)
+- [x] S6 GHG, decision V3-1 and the named practitioner put off to much later versions (`docs/9-defer-ghg`)
+- [x] S7 A static gallery of the recorded reports (`feat/8-report-gallery`)
+
+### Results
+- The hub is 2,189 of 2,200 lines (2,199 before). The report can no longer import the runner; import-linter checks it.
+- The Python adapters carry one identical `kit.py`; every golden is unchanged.
+- `grid-n1-security` runs on real pandapower over MCP. pandapower moves from wrapped to certified.
+- Local adapter tests: 556 s with nothing installed, 240 s on the next run (one Windows machine). CI still starts empty.
+- The branches are stacked in the order above, with S6 and S7 before S5, and wait for a push and Tung's review.
+- Not started, because each needs a decision from Tung: a sandbox for mods, federation, MCP Tasks.
