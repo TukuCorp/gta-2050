@@ -96,9 +96,21 @@ def test_a_non_ascii_data_root_and_pip_config_still_build_an_environment(
     config.write_text("[global]\n# José\n", encoding="locale")
     monkeypatch.setenv("PIP_CONFIG_FILE", str(config))
     monkeypatch.delenv("PYTHONUTF8", raising=False)
-    adapter = load_adapter(copy_echo(tmp_path / "echo"))
+    folder = copy_echo(tmp_path / "echo")
+    # An empty lock file would skip pip.
+    (folder / "requirements.lock").write_text("# no packages\n", encoding="utf-8")
 
-    assert runner.adapter_python(adapter, tmp_path / "José").is_file()
+    assert runner.adapter_python(load_adapter(folder), tmp_path / "José").is_file()
+
+
+def test_an_adapter_with_an_empty_lock_gets_an_environment_without_pip(
+    echo: Adapter, tmp_path: Path
+) -> None:
+    python = runner.adapter_python(echo, tmp_path)
+
+    pip = subprocess.run([python, "-I", "-m", "pip", "--version"], capture_output=True, text=True)
+    assert pip.returncode != 0
+    assert "No module named pip" in pip.stderr
 
 
 def test_a_linked_data_root_keeps_its_own_path(
