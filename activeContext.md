@@ -812,7 +812,7 @@ Tung, 2026-12-26: keep the open pull requests ready to merge, then find the larg
 - [x] `opendss-hca`: read every line's loading in one call (PR #41)
 
 ### Results
-Whole adapter command, before and after in turns, on one busy Windows laptop. The output was byte-identical in all 15 pairs and on 250 random inputs.
+Whole adapter command, before and after in turns, on one busy Windows laptop. The output was byte-identical in all 15 pairs and on 200 random inputs.
 
 | Run | Before | After |
 |---|---|---|
@@ -822,5 +822,5 @@ Whole adapter command, before and after in turns, on one busy Windows laptop. Th
 
 - Merge order for the open pull requests: #37 first, because it saves the most, then #31, then #30 and #32. Together on `main` they passed the full suite: 514 passed, 13 skipped.
 - Tried and dropped because the answers changed: bisecting the hosting-capacity steps, and starting each outage from the last one's voltages.
-- For Tung to decide: `insecure_outages` has no limit. A grid where all 1,000 outages fail returns about 200,000 characters, too much for an agent to read. A limit would change what the record holds.
+- For Tung to decide: `insecure_outages` has no limit. With all 100 outages failing on a 100-line grid it is about 20,000 characters, so 1,000 would be about 200,000, too much for an agent to read. A limit would change what the record holds.
 - Not measured: REopt polls once a minute, so a finished job waits 30 s on average. Timing that needs the live API.
