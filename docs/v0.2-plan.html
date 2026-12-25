@@ -66,7 +66,7 @@ code{font-family:var(--mono);font-size:.92em}
 <section>
   <div class="sec-head"><h2>Order of work</h2><span class="eyebrow">each bar = one milestone · blocks run left to right</span></div>
   <div class="svgwrap">
-  <svg viewBox="0 0 960 250" width="100%" style="min-width:720px" role="img" aria-label="Sequence: v0.1.0 release, then M7 bank flagship, then M8 data pack and report view in parallel with M9 catalog funnel, then M10 federation, which is optional. City and corporate GHG stay after v0.2.">
+  <svg viewBox="0 0 960 250" width="100%" style="min-width:720px" role="img" aria-label="Sequence: v0.1.0 release, then M7 bank flagship, then M8 data pack and report view in parallel with M9 catalog funnel, then M10 federation, which is optional. City and corporate GHG come much later.">
     <rect x="10" y="20" width="130" height="46" rx="6" fill="#16211E"/><text x="22" y="40" style="fill:#fff;font-weight:600">v0.1.0 release</text><text x="22" y="57" class="m" style="fill:#cfd8d4">Gate 2 · #2</text>
     <path d="M140 43 H170" stroke="#5B6964" stroke-width="2" marker-end="url(#a)"/>
     <rect x="172" y="20" width="200" height="46" rx="6" fill="#DCEDE6" stroke="#1E6B58"/><text x="184" y="40" style="font-weight:600">M7 Bank flagship</text><text x="184" y="57" class="m">PACTA → TRISK · #3 #4</text>
@@ -76,7 +76,7 @@ code{font-family:var(--mono);font-size:.92em}
     <path d="M654 43 H684" stroke="#5B6964" stroke-width="2" marker-end="url(#a)"/>
     <rect x="686" y="20" width="250" height="46" rx="6" fill="#F6EBD5" stroke="#B87A12" stroke-dasharray="5 3"/><text x="698" y="40" style="font-weight:600">M10 Federation (optional)</text><text x="698" y="57" class="m">DEC-006 · only with a real user</text>
     <line x1="10" y1="170" x2="940" y2="170" stroke="#D3DCD8"/>
-    <rect x="10" y="186" width="300" height="40" rx="6" fill="#fff" stroke="#8A9691" stroke-dasharray="4 3"/><text x="22" y="211">After v0.2: city GHG, corporate GHG (DEC-004)</text>
+    <rect x="10" y="186" width="300" height="40" rx="6" fill="#fff" stroke="#8A9691" stroke-dasharray="4 3"/><text x="22" y="211">Much later: city, corporate GHG (DEC-004)</text>
     <text x="330" y="211" class="m">v0.1.0-alpha builds keep shipping from main the whole time</text>
     <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6964"/></marker></defs>
   </svg>
@@ -128,7 +128,7 @@ code{font-family:var(--mono);font-size:.92em}
   <div class="sec-head"><h2>Beyond v0.2</h2><span class="eyebrow">starts on signals, not dates</span></div>
   <div class="ms">
     <div class="card later"><span class="id">v0.4 · ADR 0028, 0034, 0035</span><h3>Signing and fixed chains</h3><p>Signed reports, and one MCP tool that runs a playbook as a fixed chain.</p><div class="done"><b>Merged</b> 2026-12-24 (pull requests #23 and #25), ahead of its signal, by Tung's choice.</div></div>
-    <div class="card later"><span class="id">After v0.4</span><h3>A smaller hub, a grid playbook, a gallery</h3><p>One discovery call and a launch module in the hub, one kit shared by the Python adapters, a playbook for grid N-1 security, and a static gallery of the recorded reports.</p><div class="done"><b>Started</b> 2026-12-25. None of it raises the hub budget or changes the Evidence schema.</div></div>
+    <div class="card later"><span class="id">After v0.4</span><h3>A smaller hub, a grid playbook, a gallery</h3><p>One discovery call and a launch module in the hub, one kit shared by the Python adapters, a playbook for grid N-1 security, a static gallery of the recorded reports, and engine environments that local test runs reuse.</p><div class="done"><b>Started</b> 2026-12-25. None of it raises the hub budget or changes the Evidence schema.</div></div>
     <div class="card later"><span class="id">Ecosystem · V2-1 · ADR 0028</span><h3>Federation and opt-in sandbox</h3><p>Calls to a pinned external MCP server, and container runs for mods.</p><div class="done"><b>Starts when</b> a named user needs an engine that only exists as an MCP server, or asks to isolate a mod.</div></div>
     <div class="card later"><span class="id">Resilience · DEC-005 · ADR 0028</span><h3>Upstream shifts</h3><p>Demote a flagship whose engine stalls. Replace run polling with MCP Tasks.</p><div class="done"><b>Starts when</b> an engine goes 12 months without a release or breaks on a supported runtime, or the Python SDK ships stable Tasks.</div></div>
     <div class="card later"><span class="id">Much later · V2-5 · V3-1 · DEC-004</span><h3>City and corporate GHG</h3><p>Planned as v0.3 until 2026-12-25, when Tung put it off to a much later version, with decision V3-1 and the search for a named practitioner. It has no date and holds up nothing else.</p><div class="done"><b>Kept for then:</b> the engine scores in <code>research/2026-12-23_v03-ghg-engines.md</code>, and the monthly catalog job, which goes on.</div></div>

@@ -120,3 +120,19 @@ def test_a_folder_gta_did_not_make_is_never_replaced(tmp_path: Path) -> None:
         build(EXAMPLES, out)
 
     assert (out / "notes.txt").read_text(encoding="utf-8") == "keep"
+
+
+def test_a_build_that_stopped_halfway_can_be_run_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    examples, _ = _copy_example(tmp_path)
+
+    def full_disk(*_: object) -> None:
+        raise OSError("no space left")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(shutil, "copyfile", full_disk)
+        with pytest.raises(OSError, match="no space left"):
+            build(examples, tmp_path / "gallery")
+
+    assert build(examples, tmp_path / "gallery").is_file()

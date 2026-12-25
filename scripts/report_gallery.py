@@ -99,7 +99,7 @@ def _mods(report: Recorded) -> str:
     ] + [f"{v['name']} {v['softwareVersion']}. {v['description']}" for v in report.views]
     if not stamps:
         return ""
-    items = "".join(f"<li>{text(stamp)}</li>" for stamp in stamps)
+    items = "".join(f"<li>{text(stamp)}</li>" for stamp in dict.fromkeys(stamps))
     return f'<div class="mods"><p>Uses mods, not reviewed by gta:</p><ul>{items}</ul></div>'
 
 
@@ -143,6 +143,9 @@ def build(examples: Path, out: Path) -> Path:
         if not index.is_file() or MARKER not in index.read_text(encoding="utf-8"):
             raise GalleryError(f"{out}: not a gallery this script made, so it is left alone")
         shutil.rmtree(out)
+    out.mkdir(parents=True, exist_ok=True)
+    # Marked first, so a build that stops halfway can be run again.
+    index.write_text(MARKER, encoding="utf-8")
     for report in reports:
         target = out / report.example / report.page.name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -157,7 +160,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / ".tmp" / "gallery")
     try:
         print(build(EXAMPLES, parser.parse_args().out))
-    except GalleryError as exc:
+    except (GalleryError, OSError) as exc:
         parser.exit(1, f"{exc}\n")
 
 
