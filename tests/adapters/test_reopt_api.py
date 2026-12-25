@@ -172,6 +172,7 @@ def replay(monkeypatch: pytest.MonkeyPatch) -> Iterator[type[_Replay]]:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     monkeypatch.setattr(api, "BASE", f"http://127.0.0.1:{server.server_port}")
     monkeypatch.setattr(api, "POLL_SECONDS", 0)
+    monkeypatch.setattr(api, "SLOW_POLL_SECONDS", 0)
     for name, value in (("limited", 0), ("retry_after", "0"), ("submit_limited", False)):
         monkeypatch.setattr(_Replay, name, value)
     yield _Replay
@@ -211,6 +212,30 @@ def test_a_broken_poll_is_tried_again(
     broken = api.POLL_FAILURES
     with pytest.raises(api.ApiError, match=r"no usable answer from developer\.nlr\.gov"):
         api.solve({}, "key", DEADLINE)
+
+
+@pytest.mark.parametrize(("key", "seconds"), [("personal", 20), ("DEMO_KEY", 60)])
+def test_a_personal_key_looks_for_the_result_sooner(
+    replay: type[_Replay], monkeypatch: pytest.MonkeyPatch, key: str, seconds: int
+) -> None:
+    server = api.BASE
+    monkeypatch.undo()  # back to the real intervals
+    monkeypatch.setattr(api, "BASE", server)
+    waits: list[float] = []
+    monkeypatch.setattr(api.time, "sleep", waits.append)
+    solving = b'{"status": "Optimizing..."}'
+    answers = iter([solving, b"<html>Bad gateway</html>", golden_text("response.json").encode()])
+
+    def do_get(self: _Replay) -> None:
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(next(answers))
+
+    monkeypatch.setattr(replay, "do_GET", do_get)
+    assert api.solve({}, key, api.CALL_SECONDS + 90) == golden("response.json")
+
+    # A broken poll is followed by the long wait, so a short outage does not cost the job.
+    assert waits == [seconds, seconds, 60]
 
 
 @pytest.mark.parametrize("submit", [False, True], ids=["poll", "submit"])
