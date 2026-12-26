@@ -24,7 +24,7 @@ The other candidates scored 10:
 
 ## Decision
 
-- The adapter pins `pvlib==0.16.1` in `adapters/pvlib/requirements.in` and its hash-pinned `requirements.lock`, compiled as ADR 0011 describes. The hub, dev and test environments do not install it.
+- The adapter pins `pvlib==0.16.1` and `pandas==3.1.2`, which it calls directly, in `adapters/pvlib/requirements.in` and its hash-pinned `requirements.lock`, compiled as ADR 0011 describes. The hub, dev and test environments do not install it.
 - The one run type, `pv_yield`, calls pvlib's own PVWatts chain for a fixed-tilt array on an open rack.
 - The user supplies the weather as an EPW file. The adapter makes no network calls.
 - The adapter reads the file with Python's `csv` module and checks every value it uses. pvlib's reader would take EPW's codes for a missing value, such as 9999 W/m², as real sunlight.

@@ -52,15 +52,19 @@ def read_epw(path: str) -> tuple[list[float], Any]:
     """The site (latitude, longitude, UTC offset, elevation) and the hourly weather."""
     # Some publishers write place names in an old encoding; no value used here is affected.
     text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
-    lines = list(csv.reader(text.splitlines()))
-    site = [_number(lines[0], column) for column in range(6, 10)] if lines else []
-    if not site or lines[0][0].strip() != "LOCATION" or not all(map(math.isfinite, site)):
+    # One line at a time, so a stray quotation mark cannot swallow the rest of the file.
+    lines = [[v for row in csv.reader([line]) for v in row] for line in text.splitlines()]
+    first = lines[0] if lines else []
+    site = [_number(first, column) for column in range(6, 10)]
+    if not first or first[0].strip() != "LOCATION" or not all(map(math.isfinite, site)):
         raise ValueError(
             "weather is not an EPW file: its first line must start with LOCATION and give the "
             "latitude, longitude, time zone and elevation"
         )
     if abs(site[0]) > 90 or abs(site[1]) > 180 or abs(site[2]) > 14:
         raise ValueError("weather has a latitude, longitude or time zone that cannot exist")
+    if not -500 <= site[3] <= 9000:
+        raise ValueError(f"weather has an elevation that cannot exist: {site[3]:g} m")
     rows = [row for row in lines[8:] if row]
     if len(rows) != HOURS:
         raise ValueError(f"weather needs {HOURS} hourly rows, got {len(rows)}")
