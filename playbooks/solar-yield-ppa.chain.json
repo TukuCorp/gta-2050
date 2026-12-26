@@ -1,0 +1,17 @@
+[
+  {
+    "adapter": "pvlib",
+    "run_type": "pv_yield"
+  },
+  {
+    "adapter": "pysam",
+    "run_type": "ppa_single_owner",
+    "fixed": {
+      "generation_pointer": "/generation_kw"
+    },
+    "from_previous": {
+      "generation_profile": "raw_result",
+      "system_capacity_kw": "result.ac_capacity_kw"
+    }
+  }
+]

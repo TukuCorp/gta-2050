@@ -1,0 +1,22 @@
+{
+  "capacity_kw": 10000,
+  "annual_generation_kwh": 31191934.9,
+  "monthly_generation_kwh": [
+    2837549.6,
+    2861816.7,
+    2325847.3,
+    2680174.4,
+    2134296.4,
+    2218529.8,
+    3021209.3,
+    2264131.1,
+    2257805.9,
+    2647955.0,
+    2811784.4,
+    3130835.0
+  ],
+  "capacity_factor": 0.3561,
+  "peak_kw": 8500.0,
+  "mean_hub_wind_speed_m_s": 6.976,
+  "mean_hub_air_density_kg_m3": 1.2232
+}

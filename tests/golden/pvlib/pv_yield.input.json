@@ -1,0 +1,6 @@
+{
+  "weather": "weather.epw",
+  "dc_capacity_kw": 1200,
+  "tilt_deg": 30,
+  "azimuth_deg": 180
+}

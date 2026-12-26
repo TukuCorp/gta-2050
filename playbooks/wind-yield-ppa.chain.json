@@ -1,0 +1,18 @@
+[
+  {
+    "adapter": "windpowerlib",
+    "run_type": "wind_yield"
+  },
+  {
+    "adapter": "pysam",
+    "run_type": "ppa_single_owner",
+    "fixed": {
+      "generation_pointer": "/generation_kw",
+      "inverter_replacement_cost_per_kw": 0
+    },
+    "from_previous": {
+      "generation_profile": "raw_result",
+      "system_capacity_kw": "result.capacity_kw"
+    }
+  }
+]

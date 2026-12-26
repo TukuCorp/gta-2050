@@ -46,6 +46,12 @@
       "minimum": 0,
       "default": 20
     },
+    "inverter_replacement_cost_per_kw": {
+      "description": "Cost of a solar plant's new inverters per kW of capacity, paid every 15 years in today's money. Give 0 for a plant without them, such as wind.",
+      "type": "number",
+      "minimum": 0,
+      "default": 100
+    },
     "ppa_price_per_kwh": {
       "description": "The offered PPA price in the first year.",
       "type": "number",

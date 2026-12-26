@@ -1,0 +1,36 @@
+{
+  "weather": "wind_8760.csv",
+  "wind_measurement_height_m": 80,
+  "air_measurement_height_m": 80,
+  "hub_height_m": 100,
+  "power_curve_wind_speeds_m_s": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    25
+  ],
+  "power_curve_kw": [
+    25,
+    100,
+    250,
+    450,
+    720,
+    1080,
+    1500,
+    1850,
+    1980,
+    2000,
+    2000,
+    2000
+  ],
+  "turbines": 5,
+  "losses_pct": 15
+}

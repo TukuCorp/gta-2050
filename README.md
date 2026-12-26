@@ -51,7 +51,7 @@ gta keeps its engines, runs and reports in `~/gta` and reads input files from `~
 
 ## Built-in playbooks
 
-Copy the synthetic CC0 inputs for a playbook into `~/gta/my-inputs` (`mkdir -p` it first), without subfolders, then ask the agent to run that playbook. `grid-hosting-capacity` and `grid-n1-security` need no key and no Docker.
+Copy the synthetic CC0 inputs for a playbook into `~/gta/my-inputs` (`mkdir -p` it first), without subfolders, then ask the agent to run that playbook. Only `onsite-ppa` needs a key and only `bank-transition-risk` needs Docker.
 
 | Playbook | Question | Inputs |
 |---|---|---|
@@ -59,12 +59,12 @@ Copy the synthetic CC0 inputs for a playbook into `~/gta/my-inputs` (`mkdir -p` 
 | `bank-transition-risk` *(beta, v0.2; needs Docker)* | How does a loanbook fare under transition scenarios | `loanbook.csv`, `assets.csv`, `scenario.csv`, `region_isos.csv`, `carbon_price.csv`, `financial_features.csv`, `trisk_assets.csv`, `trisk_scenarios.csv` from `tests/golden/pacta/` |
 | `grid-hosting-capacity` | How much PV can a feeder host before a limit binds | None; uses the bundled feeder |
 | `grid-n1-security` | Does a meshed grid stay within voltage and line limits when any one line is lost | `buses.csv`, `lines.csv` from `tests/golden/pandapower-n1/` |
+| `solar-yield-ppa` | What a solar plant generates in a year, and the PPA price that earns its owner a target return | `weather.epw`, made with `python scripts/synthetic_weather.py ~/gta/my-inputs/weather.epw` |
+| `wind-yield-ppa` | The same for wind turbines | `wind_8760.csv` from `tests/golden/windpowerlib/` |
 
 `pysam` also runs on its own without a key: copy `pv_generation_8760_kw.csv` from `tests/golden/pysam/` and ask the agent for a `ppa_single_owner` run with the values in `ppa_single_owner.input.json` beside it.
 
-`pvlib` estimates a PV system's hourly generation, also without a key. It needs the site's weather as an EPW file: download one from [climate.onebuilding.org](https://climate.onebuilding.org), or make a synthetic one with `python scripts/synthetic_weather.py ~/gta/my-inputs/weather.epw`, and ask the agent for a `pv_yield` run. `pysam` can then price a PPA on that run's hours.
-
-`windpowerlib` does the same for wind turbines, also without a key. Give it a CSV file with a year of hourly wind speed, temperature and pressure (`wind_speed_m_s,temperature_c,pressure_pa`), and the power curve from the turbine's datasheet, and ask the agent for a `wind_yield` run.
+For your own solar site, download its weather as an EPW file from [climate.onebuilding.org](https://climate.onebuilding.org). For wind, give a CSV file with a year of hourly wind speed, temperature and pressure (`wind_speed_m_s,temperature_c,pressure_pa`), and the power curve from the turbine's datasheet. `pvlib` and `windpowerlib` also run on their own, without the price.
 
 To browse the recorded example runs, build the static gallery with `python -X utf8 scripts/report_gallery.py` and open `.tmp/gallery/index.html`.
 

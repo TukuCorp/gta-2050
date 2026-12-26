@@ -37,5 +37,5 @@ windpowerlib's weak point is upkeep: its last commit is from February 2024, and 
 - The first `gta doctor` grows by one more environment of about 150 MB.
 - The test wind and the test turbine are made up, so the repository holds no measured wind data and no manufacturer's curve.
 - Wakes are part of the losses the user gives. Wind farms with a layout, several turbine types and P50/P90 estimates wait until someone needs them; the adapter's limitations say so.
-- No playbook uses the adapter yet, so the catalog lists it as wrapped, not certified.
+- The `wind-yield-ppa` playbook runs the adapter and then `pysam`, so the catalog lists it as certified.
 - An engine bump is its own PR: recompile the lock and rerun the comparison with SAM.

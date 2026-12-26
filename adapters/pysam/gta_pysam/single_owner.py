@@ -28,6 +28,9 @@ def _execute(inputs: dict[str, Any], generation: list[float], solve_price: bool)
     model.FinancialParameters.construction_financing_cost = 0
     model.SystemCosts.total_installed_cost = inputs["installed_cost"]
     model.SystemCosts.om_capacity = [inputs["om_cost_per_kw_year"]]
+    # SAM takes this one per watt. 100 per kW is its own default for solar.
+    reserve = inputs["inverter_replacement_cost_per_kw"] / 1000
+    model.FinancialParameters.equip1_reserve_cost = reserve
     model.Revenue.ppa_soln_mode = 0 if solve_price else 1
     model.Revenue.ppa_price_input = [inputs["ppa_price_per_kwh"]]
     model.Revenue.ppa_escalation = inputs["ppa_escalation"] * 100
