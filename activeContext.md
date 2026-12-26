@@ -903,5 +903,5 @@ Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
 
 ### Results
 - Both adapters move from wrapped to certified. Neither playbook needs a key or Docker.
-- `pysam` prices every plant with SAM's solar defaults. SAM's wind defaults have no reserve for new inverters. On a 10 MW wind plant that reserve alone lowered the owner's return from 10.5 % to 8.1 % and raised the target price by 4 %, so the wind chain sets it to 0.
+- `pysam` prices every plant with SAM's solar defaults. SAM's wind defaults have no reserve for new inverters. In a separate check (10 MW at a flat 32 % capacity factor, 16 million USD, 7 cents per kWh), that reserve alone lowered the owner's return from 10.5 % to 8.1 % and raised the target price by 4 %, so the wind chain sets it to 0.
 - One solar default stays in the wind price: cash cover on the debt of 1.3, where SAM's wind default is 1.4. It moves the price by 0.6 %, and the playbook tells the user.
