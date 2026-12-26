@@ -238,3 +238,15 @@ def test_pysam_prices_a_ppa_on_the_hours_of_an_earlier_yield_run(
     priced = runner.wait(runner.start(pysam, "ppa_single_owner", offer)).evidence
     assert priced["activity"]["status"] == "succeeded", priced["activity"].get("error")
     assert wind.folder.name in json.dumps(priced["wasDerivedFrom"])
+
+
+def test_a_quotation_mark_that_is_never_closed_is_named(
+    engine_python: Path, tmp_path: Path
+) -> None:
+    lines = WEATHER.splitlines()
+    for number in (0, 8000):  # the header, and a row near the end
+        broken = [*lines[:number], '"' + lines[number], *lines[number + 1 :]]
+        output = run(engine_python, tmp_path, "\n".join(broken))
+
+        assert output["status"] == "failed"
+        assert "quotation mark that is never closed" in output["error"]["message"], number

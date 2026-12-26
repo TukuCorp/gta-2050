@@ -211,6 +211,21 @@ def test_weather_it_cannot_answer_for_is_refused(
     assert refused_files(weather)[case][1] in output["error"]["message"]
 
 
+def test_a_first_line_it_cannot_use_is_refused_in_plain_words(
+    engine_python: Path, weather: str, tmp_path: Path
+) -> None:
+    first, rest = weather.split("\n", 1)
+    # EPW's code for a missing elevation is 9999.9.
+    no_elevation = ",".join([*first.split(",")[:9], "9999.9"])
+    files = ["\n" + weather, no_elevation + "\n" + rest, '"' + weather]
+
+    blank, high, quote = run_each(engine_python, tmp_path, [(text, {}) for text in files])
+
+    assert "not an EPW file" in blank["error"]["message"]
+    assert "elevation that cannot exist" in high["error"]["message"]
+    assert "not an EPW file" in quote["error"]["message"]
+
+
 def test_a_file_with_a_byte_order_mark_and_an_old_encoding_is_read(
     engine_python: Path, weather: str, tmp_path: Path
 ) -> None:
