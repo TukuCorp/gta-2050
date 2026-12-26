@@ -1,0 +1,25 @@
+{
+  "task": "playbooks from hourly solar and wind yield to a PPA price (#9)",
+  "claims": [
+    {
+      "id": "real-runs",
+      "claim": "run_playbook runs both chains on the real engines over MCP: the yields match the golden results and PySAM prices the hours of the yield run",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/adapters/test_yield_playbooks.py -q -p no:cacheprovider",
+      "expect_output": "2 passed",
+      "timeout": 900
+    },
+    {
+      "id": "inverter-reserve",
+      "claim": "a wind plant can leave out a solar plant's inverter replacement, and PySAM's golden result does not move",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/adapters/test_pysam.py -q -p no:cacheprovider",
+      "expect_output": "passed",
+      "timeout": 900
+    },
+    {
+      "id": "consistent",
+      "claim": "the playbooks, chains, golden inputs, recorded examples, README, prompt list and certified catalog rows agree",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/test_playbooks.py tests/test_examples.py tests/test_readme.py tests/scripts/test_catalog.py tests/conformance/test_mcp_threats.py -q -p no:cacheprovider",
+      "expect_output": "passed"
+    }
+  ]
+}

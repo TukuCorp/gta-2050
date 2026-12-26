@@ -30,7 +30,14 @@ TOOLS = {
     "doctor",
 }
 # One prompt per built-in playbook (ADR 0005). The echo mod ships one too; it is never served.
-PROMPTS = {"onsite-ppa", "bank-transition-risk", "grid-hosting-capacity", "grid-n1-security"}
+PROMPTS = {
+    "onsite-ppa",
+    "bank-transition-risk",
+    "grid-hosting-capacity",
+    "grid-n1-security",
+    "solar-yield-ppa",
+    "wind-yield-ppa",
+}
 
 
 def drive(

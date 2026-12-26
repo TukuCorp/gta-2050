@@ -1,0 +1,25 @@
+{
+  "latitude": 35.0,
+  "longitude": -90.0,
+  "utc_offset_hours": -6.0,
+  "ac_capacity_kw": 1000.0,
+  "annual_generation_kwh": 1527926.5,
+  "monthly_generation_kwh": [
+    106907.9,
+    116258.6,
+    129727.8,
+    140453.7,
+    149321.3,
+    148555.2,
+    137329.4,
+    140468.7,
+    137169.4,
+    123621.2,
+    102195.6,
+    95917.7
+  ],
+  "specific_yield_kwh_per_kw_dc": 1273.3,
+  "capacity_factor_ac": 0.1744,
+  "peak_kw": 865.251,
+  "plane_of_array_kwh_per_m2": 1604.8
+}

@@ -128,6 +128,19 @@ def test_generation_series_gives_the_same_result_as_the_file(
     assert output["normalized_result"] == pytest.approx(expected_result(), rel=SOLVER_TOLERANCE)  # pyright: ignore[reportUnknownMemberType]
 
 
+def test_a_wind_plant_can_leave_out_a_solar_plants_new_inverters(
+    engine_python: Path, tmp_path: Path
+) -> None:
+    solar, wind = (
+        run_adapter(engine_python, tmp_path / name, golden_inputs() | extra)["normalized_result"]
+        for name, extra in (("solar", {}), ("wind", {"inverter_replacement_cost_per_kw": 0}))
+    )
+
+    assert wind["owner_irr"] > solar["owner_irr"]
+    price = "ppa_price_for_target_irr_per_kwh"
+    assert wind[price] < solar[price]
+
+
 def test_a_short_profile_is_a_failed_run_not_a_crash(engine_python: Path, tmp_path: Path) -> None:
     short = tmp_path / "short.csv"
     short.write_text("generation_kw\n" + "1.0\n" * 100, encoding="utf-8")

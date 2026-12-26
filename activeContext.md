@@ -885,7 +885,7 @@ Tung, 2026-12-26: wrap the next tool from the catalog, unattended.
 - `gta check` passes on a copy of the folder with an example input added.
 - The first `gta doctor` grows by 234 MB and one more environment.
 - Of 20 public weather files, five have hours 30 or 40 minutes off the sun. The adapter refuses them and names the shift that fits.
-- Not done: a playbook that runs `pvlib` and then `pysam`. Until there is one, the catalog says wrapped, not certified.
+- A playbook that runs `pvlib` and then `pysam` came later the same day, see below.
 
 ## 2026-12-26 · M9: windpowerlib goes from listed to wrapped (#9)
 Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
@@ -895,4 +895,13 @@ Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
 ### Results
 - Against SAM on a made-up 2 MW turbine, the year differs by 0.12 % at sea level and 1.9 % at about 1,500 m, where the two engines correct for thin air in different ways.
 - The first `gta doctor` grows by about 150 MB and one more environment.
-- Not done: a playbook that runs `windpowerlib` and then `pysam`. Until there is one, the catalog says wrapped, not certified.
+- A playbook that runs `windpowerlib` and then `pysam` came later the same day, see below.
+
+## 2026-12-26 · Playbooks from hourly yield to a PPA price (#9)
+- [x] `solar-yield-ppa` (`pvlib`, then `pysam`) and `wind-yield-ppa` (`windpowerlib`, then `pysam`), each with a fixed chain, golden case and recorded example
+- [x] `pysam` takes `inverter_replacement_cost_per_kw`; the default of 100 is what it used before, so earlier results do not move
+
+### Results
+- Both adapters move from wrapped to certified. Neither playbook needs a key or Docker.
+- `pysam` prices every plant with SAM's solar defaults. SAM's wind defaults have no reserve for new inverters. In a separate check (10 MW at a flat 32 % capacity factor, 16 million USD, 7 cents per kWh), that reserve alone lowered the owner's return from 10.5 % to 8.1 % and raised the target price by 4 %, so the wind chain sets it to 0.
+- One solar default stays in the wind price: cash cover on the debt of 1.3, where SAM's wind default is 1.4. It moves the price by 0.6 %, and the playbook tells the user.

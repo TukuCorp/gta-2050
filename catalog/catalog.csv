@@ -2,7 +2,7 @@ name,url,category,status,adapter,score,licence,last_commit,authors_12_months
 PySAM,https://github.com/NatLabRockies/pysam,Energy Systems / Energy System Modeling Frameworks,certified,pysam,12,BSD-3-Clause,2026-09-27,9
 pandapower,https://github.com/e2nIEE/pandapower,Energy Systems / Energy System Modeling Frameworks,certified,pandapower-n1,12,BSD-3-Clause,2026-12-07,44
 REopt.jl,https://github.com/NatLabRockies/REopt.jl,Energy Systems / Energy System Modeling Frameworks,certified,reopt-api,11,Apache-2.0,2026-11-30,16
-pvlib-python,https://github.com/pvlib/pvlib-python,Renewable Energy / Photovoltaics and Solar Energy,wrapped,pvlib,11,BSD-3-Clause,2026-12-22,57
+pvlib-python,https://github.com/pvlib/pvlib-python,Renewable Energy / Photovoltaics and Solar Energy,certified,pvlib,11,BSD-3-Clause,2026-12-22,57
 Calliope,https://github.com/calliope-project/calliope,Energy Systems / Energy System Modeling Frameworks,listed,,10,Apache-2.0,2026-12-21,14
 PyPSA,https://github.com/PyPSA/PyPSA,Energy Systems / Energy System Modeling Frameworks,listed,,10,MIT,2026-12-15,52
 oemof-solph,https://github.com/oemof/oemof-solph,Energy Systems / Energy System Modeling Frameworks,listed,,10,MIT,2026-12-11,29
@@ -14,7 +14,7 @@ trisk.model (TRISK),https://github.com/Theia-Finance-Labs/trisk.model,Sustainabl
 EnergyPlus,https://github.com/NREL/EnergyPlus,Consumption / Buildings and Heating,listed,,9,BSD-3-Clause,2026-12-22,40
 Temoa,https://github.com/TemoaProject/temoa,Energy Systems / Energy System Modeling Frameworks,listed,,9,MIT,2026-12-18,12
 pymrio,https://github.com/IndEcol/pymrio,Industrial Ecology / Input Output Model,listed,,9,LGPL-3.0,2026-12-22,3
-windpowerlib,https://github.com/wind-python/windpowerlib,Renewable Energy / Wind Energy,wrapped,windpowerlib,9,MIT,2024-02-20,0
+windpowerlib,https://github.com/wind-python/windpowerlib,Renewable Energy / Wind Energy,certified,windpowerlib,9,MIT,2024-02-20,0
 bonsai_ipcc,https://gitlab.com/bonsamurais/bonsai/util/ipcc,Emissions / Emission Observation and Modeling,listed,,8,MIT,2025-09-10,0
 eCalc,https://github.com/equinor/ecalc,Emissions / Emission Observation and Modeling,listed,,8,LGPL-3.0,2026-12-23,13
 The Public Utility Data Liberation Project,https://github.com/catalyst-cooperative/pudl,Energy Systems / Energy Data Accessibility and Integration,listed,,8,MIT,2026-12-23,27

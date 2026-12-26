@@ -73,6 +73,24 @@ def test_the_n1_playbook_runs_the_golden_case() -> None:
     assert found == {"pandapower-n1": json.loads(golden.read_text("utf-8"))}
 
 
+@pytest.mark.parametrize(
+    ("playbook", "adapter", "run_type", "capacity"),
+    [
+        ("solar-yield-ppa", "pvlib", "pv_yield", "ac_capacity_kw"),
+        ("wind-yield-ppa", "windpowerlib", "wind_yield", "capacity_kw"),
+    ],
+)
+def test_the_yield_playbooks_run_the_golden_case_and_price_its_capacity(
+    playbook: str, adapter: str, run_type: str, capacity: str
+) -> None:
+    found = {a: i for a, _, i in examples(PLAYBOOKS / f"{playbook}.md")}
+    golden = GOLDEN / adapter / f"{run_type}.input.json"
+    result = json.loads((GOLDEN / adapter / f"{run_type}.result.json").read_text("utf-8"))
+
+    assert found[adapter] == json.loads(golden.read_text("utf-8"))
+    assert found["pysam"]["system_capacity_kw"] == result[capacity]
+
+
 @pytest.mark.parametrize("playbook", sorted(PLAYBOOKS.glob("*.md")), ids=lambda p: p.stem)
 def test_playbooks_never_double_prefix_run_ids(playbook: Path) -> None:
     # A run id already starts with `run_`, so `run_<...>` makes an agent pass `run_run_<hex>`.

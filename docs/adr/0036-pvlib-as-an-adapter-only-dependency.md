@@ -37,5 +37,5 @@ The other candidates scored 10:
 - The test weather is synthetic. `scripts/synthetic_weather.py` generates it, so the repository holds no 1.2 MB weather file.
 - Ground-measured weather files can miss the balance by more than 1.5 % without a time error, and the adapter refuses those. Raise the limit when someone brings such a file.
 - Row-to-row shading, trackers, roof-mounted and bifacial modules wait until someone needs them; the adapter's limitations say so.
-- No playbook uses the adapter yet, so the catalog lists it as wrapped, not certified.
+- The `solar-yield-ppa` playbook runs the adapter and then `pysam`, so the catalog lists it as certified.
 - An engine bump is its own PR: recompile the lock and rerun the comparison with SAM.

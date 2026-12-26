@@ -72,6 +72,7 @@ def test_readme_lists_exact_flat_playbook_input_files() -> None:
         ROOT / "tests" / "golden" / "reopt-api",
         ROOT / "tests" / "golden" / "pacta",
         ROOT / "tests" / "golden" / "pandapower-n1",
+        ROOT / "tests" / "golden" / "windpowerlib",
     ]
     for name in sorted(playbook_csvs):
         assert name in text, f"README.md missing playbook input CSV {name!r}"
