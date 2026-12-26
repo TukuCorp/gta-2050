@@ -854,3 +854,16 @@ Clean clone, empty home folder and empty caches, on one busy Windows laptop.
 - CSV files saved from Excel work. Other common mistakes in them give an error that names the problem.
 - Not measured: `reopt-api` (needs a key), `pacta` and `trisk` (need Docker).
 - Left for Tung: the first `gta doctor` builds the engines one after another, in `hub/`.
+
+## 2026-12-26 · M9: pvlib goes from listed to wrapped (#9)
+Tung, 2026-12-26: wrap the next tool from the catalog, unattended.
+- [x] Check the list: the rebuild ran 68 minutes before `pandapower-n1` merged, so #20 is out of date and `main` is right
+- [x] Pick `pvlib-python`; ADR 0036 says which tools were passed over and why
+- [x] Adapter `pvlib` with one run type, `pv_yield`, and tests against SAM on the same weather file
+
+### Results
+- Against SAM on a west-facing 1 MW array, the year differs by 0.6 % and the hours by 1.9 % on average. Placing the sun at the start of each hour instead of the middle gives 6.6 %.
+- `gta check` passes on a copy of the folder with an example input added.
+- The first `gta doctor` grows by 234 MB and one more environment.
+- Of 20 public weather files, five have hours 30 or 40 minutes off the sun. The adapter refuses them and names the shift that fits.
+- Not done: a playbook that runs `pvlib` and then `pysam`. Until there is one, the catalog says wrapped, not certified.
