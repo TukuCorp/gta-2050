@@ -1,0 +1,32 @@
+{
+  "task": "gta doctor builds two engines at a time (#50)",
+  "claims": [
+    {
+      "id": "together-in-order",
+      "claim": "doctor builds two engines at the same time, reports them in the usual order, and one failed build does not hide the other",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_doctor_builds.py -k together",
+      "fails_on_base": true,
+      "base_fail_pattern": "BrokenBarrierError"
+    },
+    {
+      "id": "ctrl-c",
+      "claim": "after Ctrl-C during a build, no other build starts",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_doctor_builds.py -k ctrl_c"
+    },
+    {
+      "id": "doctor-otherwise-unchanged",
+      "claim": "the other doctor tests pass, unchanged",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_doctor.py"
+    },
+    {
+      "id": "budget",
+      "claim": "the hub stays within its line budget",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_repo_rules.py"
+    },
+    {
+      "id": "static",
+      "claim": "lint, formatting and types are clean",
+      "run": "python -m ruff check hub tests && python -m ruff format --check hub tests && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\""
+    }
+  ]
+}

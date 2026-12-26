@@ -834,6 +834,25 @@ Tung, 2026-12-26: one more hunting round outside `hub/`, unattended.
 - Four jobs at once on one key make about 720 requests an hour, of the 1,000 allowed.
 - Dropped: N-1 outages in four processes. The output was identical. A 1,000-line grid took 79 s instead of 143 s and a 700-line grid 43 s instead of 63 s, but 500 lines and fewer gained little or nothing. A run takes about 830 MB instead of 170 MB, and the hub can start four at once.
 
+## 2026-12-26 · The first `gta doctor` builds two engines at a time (#50)
+Tung, 2026-12-26: make the first `gta doctor` take much less than its 323 s, unattended. It is in `hub/`, so Tung merges it.
+- [x] Measure how many builds at once 4 cores and little memory can take
+- [x] Build two at a time, with the same report in the same order
+- [x] Ctrl-C still ends it at once: no build waits in a queue
+
+### Results
+First builds of every Python engine, `pvlib` (#9) included, with a warm pip cache on one busy Windows laptop.
+
+| Builds at once | Round 1 | Round 2 |
+|---|---|---|
+| 1 | 444 s | 330 s |
+| 2 | 208 s | 161 s |
+| 3 | 352 s, next to another heavy job | 188 s |
+
+- A third build saves nothing, because `pandapower-n1` alone takes most of the time. One build of a large engine holds about 540 MB of memory.
+- Dropped: `pip --no-compile`. pip took 68 s instead of 116 s for `pandapower-n1`, but its first `version` then took 62 s, over the hub's 60 s limit.
+- The hub is at 2,200 lines, its whole budget. Merge #37 and #31 first: together they remove 10 lines.
+
 ## 2026-12-26 · Last hunt: a new user with only the README (#45, #46)
 Tung, 2026-12-26: go from a clean clone to a first correct result with each adapter that needs no key, measure it, and fix what is costly outside `hub/`, unattended.
 - [x] README: one data root for `gta doctor` and the client config, commands that run as written, where the example inputs are, and a first `pysam` run without a key (#45)
