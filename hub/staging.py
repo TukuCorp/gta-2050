@@ -91,8 +91,7 @@ def stage_inputs(
     """Validate the inputs, fill schema defaults, and replace each top-level `gta-file` value
     with a path to read, so the staged inputs are exactly what the adapter runs with."""
     staged = with_defaults(schema, inputs)
-    error = schema_error(schema, staged)
-    if error is not None:
+    if error := schema_error(schema, staged):
         raise InputError(f"inputs: {error}")
     used: list[dict[str, str]] = []
     derived_from: list[str] = []

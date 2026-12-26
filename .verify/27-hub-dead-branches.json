@@ -1,0 +1,37 @@
+{
+  "task": "remove unreachable branches and single-use names from the hub (#27)",
+  "claims": [
+    {
+      "id": "report-unchanged",
+      "claim": "the golden report is byte for byte the same, and hostile text in a report is still escaped",
+      "run": "python -m pytest -q -p no:cacheprovider tests/hub tests/conformance/test_report_threats.py tests/conformance/test_view_mods.py",
+      "expect_output": "passed",
+      "timeout": 900
+    },
+    {
+      "id": "refusals-unchanged",
+      "claim": "invalid manifests, inputs, run outputs and results are still refused, and signed reports still check",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_runner_threats.py tests/conformance/test_evidence_threats.py tests/conformance/test_signed_reports.py",
+      "expect_output": "passed",
+      "timeout": 1200
+    },
+    {
+      "id": "goldens-untouched",
+      "claim": "no test, golden file, example, schema or adapter changed",
+      "run": "git diff --quiet origin/main -- tests docs/examples spec adapters views && echo unchanged",
+      "expect_output": "^unchanged$"
+    },
+    {
+      "id": "fewer-hub-lines",
+      "claim": "the hub is 2,179 lines, 14 fewer than main has since #37",
+      "run": "cat hub/*.py | wc -l",
+      "expect_output": "^\\s*2179$"
+    },
+    {
+      "id": "lint-and-types",
+      "claim": "ruff and pyright pass",
+      "run": "python -m ruff check hub adapters scripts tests views && python -m ruff format --check hub adapters scripts tests views && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\"",
+      "expect_output": "0 errors"
+    }
+  ]
+}
