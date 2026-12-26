@@ -1,0 +1,28 @@
+{
+  "task": "pick up a finished REopt job sooner with the user's own key (#43)",
+  "claims": [
+    {
+      "id": "intervals",
+      "claim": "an own key looks every 20 s, DEMO_KEY still every 60 s, and both wait 60 s after a broken poll",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_reopt_api.py -k looks_for_the_result_sooner",
+      "expect_output": "2 passed"
+    },
+    {
+      "id": "adapter",
+      "claim": "rate limits, broken polls, deadlines and the golden result still behave as before",
+      "run": "python -m pytest -q -p no:cacheprovider tests/adapters/test_reopt_api.py",
+      "expect_output": "\\d+ passed"
+    },
+    {
+      "id": "nothing-else",
+      "claim": "no golden, schema, manifest or hub file changed",
+      "run": "git diff --exit-code --stat origin/main...HEAD -- hub spec tests/golden docs/examples adapters/*/schemas adapters/*/adapter.yaml"
+    },
+    {
+      "id": "static",
+      "claim": "ruff and pyright are clean",
+      "run": "python -m ruff check adapters tests && python -m ruff format --check adapters tests && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\"",
+      "timeout": 300
+    }
+  ]
+}

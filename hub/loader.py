@@ -132,8 +132,7 @@ def _parse_manifest(files: dict[str, bytes], kind: str) -> dict[str, Any]:
         manifest = yaml.load(files[name].decode("utf-8"), Loader=_NoAliasLoader)
     except (yaml.YAMLError, ValueError, RecursionError) as exc:
         raise LoadError(f"{name}: {exc}") from exc
-    error = schema_error(spec_schema(kind), manifest)
-    if error is not None:
+    if error := schema_error(spec_schema(kind), manifest):
         raise LoadError(f"{name}: {error}")
     return cast(dict[str, Any], manifest)
 

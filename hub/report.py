@@ -11,7 +11,7 @@ import json
 import secrets
 import subprocess
 import sys
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, cast
 
@@ -55,16 +55,10 @@ def lineage(run_ids: Sequence[str], data_root: Path) -> list[dict[str, Any]]:
     return list(records.values())
 
 
-def _cell(value: Any) -> str:
-    shown = value if isinstance(value, str) else json.dumps(value, indent=1)
-    return f"<pre>{text(shown)}</pre>" if "\n" in shown else text(shown)
-
-
-def _table(head: Sequence[str], rows: Iterable[Iterable[Any]]) -> str:
+def _table(head: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
     cells = "".join(f"<th>{text(h)}</th>" for h in head)
-    header = f"<thead><tr>{cells}</tr></thead>" if any(head) else ""
-    body = "".join("<tr>" + "".join(f"<td>{_cell(c)}</td>" for c in row) + "</tr>" for row in rows)
-    return f"<table>{header}<tbody>{body}</tbody></table>"
+    body = "".join("<tr>" + "".join(f"<td>{text(c)}</td>" for c in row) + "</tr>" for row in rows)
+    return f"<table><thead><tr>{cells}</tr></thead><tbody>{body}</tbody></table>"
 
 
 def _stamp(records: list[dict[str, Any]], view: View | None) -> str:

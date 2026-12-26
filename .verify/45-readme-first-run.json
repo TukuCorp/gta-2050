@@ -1,0 +1,38 @@
+{
+  "task": "the README's own steps work from a clean clone (#45)",
+  "claims": [
+    {
+      "id": "one-data-root",
+      "claim": "gta doctor builds the engines where the example client config looks for them",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_readme.py -k doctor_builds",
+      "expect_output": "1 passed",
+      "fails_on_base": true,
+      "base_fail_pattern": "assert None == '/path/to/gta-data'"
+    },
+    {
+      "id": "mod-commands",
+      "claim": "the mod commands work in an empty home folder",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_readme.py -k mod_commands",
+      "expect_output": "1 passed",
+      "fails_on_base": true,
+      "base_fail_pattern": "cannot create directory|No such file or directory"
+    },
+    {
+      "id": "readme",
+      "claim": "the README still names every adapter, playbook, command and input file",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_readme.py",
+      "expect_output": "6 passed"
+    },
+    {
+      "id": "nothing-else",
+      "claim": "only the README, its test, the notes and this file changed",
+      "run": "test -z \"$(git diff --name-only origin/main...HEAD | grep -v -x -e README.md -e tests/test_readme.py -e activeContext.md -e .verify/45-readme-first-run.json)\""
+    },
+    {
+      "id": "static",
+      "claim": "ruff and pyright are clean",
+      "run": "python -m ruff check tests && python -m ruff format --check tests && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\"",
+      "timeout": 300
+    }
+  ]
+}
