@@ -804,3 +804,53 @@ One Windows machine, shared with other work, so each "after" ran straight after 
 - `deptry .` failed locally before and passes now.
 - Tried and dropped: the suite as three processes at once (235 s, for a new script and three times the memory), and a long-lived engine process.
 - Left for later: the other pandapower tests could share starts too, for about 15 s.
+
+## 2026-12-26 · Faster engine runs, and pull requests ready to merge (#40)
+Tung, 2026-12-26: keep the open pull requests ready to merge, then find the largest measured saving for someone who uses the adapters, outside `hub/`, unattended.
+- [x] Bring PRs #30, #31, #32 and #37 up to date with `main`, checked and reviewed again
+- [x] `pandapower-n1`: build the grid with one call per table, and give each solve its start voltage (PR #41)
+- [x] `opendss-hca`: read every line's loading in one call (PR #41)
+
+### Results
+Whole adapter command, before and after in turns, on one busy Windows laptop. The output was byte-identical in all 15 pairs and on 200 random inputs.
+
+| Run | Before | After |
+|---|---|---|
+| N-1, 1,000 lines | 230, 154, 147 s | 108, 110, 127 s |
+| N-1, 300 lines | 39, 37, 37 s | 19, 23, 29 s |
+| Hosting capacity, 5 kW steps | 32, 18, 26 s | 15, 11, 14 s |
+
+- Merge order for the open pull requests: #37 first, because it saves the most, then #31, then #30 and #32. Together on `main` they passed the full suite: 514 passed, 13 skipped.
+- Tried and dropped because the answers changed: bisecting the hosting-capacity steps, and starting each outage from the last one's voltages.
+- For Tung to decide: `insecure_outages` has no limit. With all 100 outages failing on a 100-line grid it is about 20,000 characters, so 1,000 would be about 200,000, too much for an agent to read. A limit would change what the record holds.
+
+## 2026-12-26 · Second hunt: finished REopt jobs picked up sooner (#43)
+Tung, 2026-12-26: one more hunting round outside `hub/`, unattended.
+- [x] `reopt-api`: look for the result every 20 s with the user's own key; `DEMO_KEY` keeps 60 s, and so does the wait after a broken poll
+- [x] Try splitting large N-1 runs over processes, and drop it
+
+### Results
+- Against a local server on a real clock, a 189 s job (the length of the one real job on record) comes back after 202 s instead of 242 s. A job saves 40, 20 or 0 s depending on when in a minute it ends, 20 s on average. The live API was not called.
+- Four jobs at once on one key make about 720 requests an hour, of the 1,000 allowed.
+- Dropped: N-1 outages in four processes. The output was identical. A 1,000-line grid took 79 s instead of 143 s and a 700-line grid 43 s instead of 63 s, but 500 lines and fewer gained little or nothing. A run takes about 830 MB instead of 170 MB, and the hub can start four at once.
+
+## 2026-12-26 · Last hunt: a new user with only the README (#45, #46)
+Tung, 2026-12-26: go from a clean clone to a first correct result with each adapter that needs no key, measure it, and fix what is costly outside `hub/`, unattended.
+- [x] README: one data root for `gta doctor` and the client config, commands that run as written, where the example inputs are, and a first `pysam` run without a key (#45)
+- [ ] `gta --skill` crashes on Windows when its output is captured (#46): in its own pull request, for Tung to merge because it is in `hub/`
+
+### Results
+Clean clone, empty home folder and empty caches, on one busy Windows laptop.
+
+| Step | Old README | New README |
+|---|---|---|
+| Clone and install | 13 s | the same |
+| First `gta doctor` | 323 s, 780 MB | the same |
+| First runs with `opendss-hca`, `pandapower-n1` and `pysam` | 57, 155 and 37 s | 3, 7 and 1 s |
+| Engines on disk | two copies, 1.5 GB | one copy, 780 MB |
+
+- The old client config named another data root, so the server built every engine a second time. The `pandapower-n1` run is one with a wrong bus name: the error took 155 s to come back.
+- `pandapower-n1` and `pysam` gave the recorded results. The test suite passed without `PYTHONUTF8`: 519 passed, 15 skipped.
+- CSV files saved from Excel work. Other common mistakes in them give an error that names the problem.
+- Not measured: `reopt-api` (needs a key), `pacta` and `trisk` (need Docker).
+- Left for Tung: the first `gta doctor` builds the engines one after another, in `hub/`.

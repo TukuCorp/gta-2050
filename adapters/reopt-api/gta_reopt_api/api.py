@@ -12,8 +12,11 @@ import urllib.request
 from typing import Any
 
 BASE = "https://developer.nlr.gov/api/reopt/stable"
+# A user's own key allows 1,000 calls an hour (ADR 0004): enough for several jobs at once.
+POLL_SECONDS = 20
 # DEMO_KEY allows about 10 calls an hour, and a job takes minutes (Q-003 spike).
-POLL_SECONDS = 60
+# Also the wait after a broken poll, so an API that is down for a minute does not cost the job.
+SLOW_POLL_SECONDS = 60
 SOLVING = "Optimizing..."
 CALL_SECONDS = 120
 # A gateway blip while polling should not throw away a job that is still solving.
@@ -91,22 +94,24 @@ def solve(body: dict[str, Any], key: str, deadline_seconds: float) -> dict[str, 
         raise _rate_limited(key, "refused the job; try again later") from None
     if not isinstance(run_uuid, str):
         raise ApiError("the REopt API accepted the job but returned no run_uuid")
-    failures, wait = 0, POLL_SECONDS
+    poll = SLOW_POLL_SECONDS if key == "DEMO_KEY" else POLL_SECONDS
+    failures, wait = 0, poll
     # Stop while a whole poll still fits, so the adapter never outlives the deadline.
     while time.monotonic() + wait + CALL_SECONDS < deadline:
         time.sleep(wait)
-        wait = POLL_SECONDS
+        wait = poll
         try:
             results = _call(f"{BASE}/job/{run_uuid}/results/", key)
         except ApiError as exc:
             if exc.retry_after is not None:  # rate limited: the job is fine, so wait it out
-                wait = max(POLL_SECONDS, exc.retry_after)
+                wait = max(poll, exc.retry_after)
                 if time.monotonic() + wait + CALL_SECONDS >= deadline:
                     raise _rate_limited(key, "outlasts the run's deadline") from None
                 continue
             failures += 1
             if failures == POLL_FAILURES:
                 raise
+            wait = SLOW_POLL_SECONDS
             continue
         failures = 0
         if results.get("status") != SOLVING:
