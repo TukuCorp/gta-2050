@@ -24,7 +24,7 @@ Three defaults stay revisitable by Tung before launch:
 
 ## Consequences
 
-- Running the workflow builds a release PR that bumps `pyproject.toml` and updates `CHANGELOG.md` from Conventional Commits. Merging that PR tags the release.
+- Running the workflow builds a release PR that bumps `pyproject.toml` and, since #27, `mcpb/manifest.json`, and updates `CHANGELOG.md` from Conventional Commits. Merging that PR tags the release.
 - GitHub repository settings must allow GitHub Actions to create and approve pull requests before the first dispatch succeeds.
 - Each action version bump is its own PR, pinned to a full 40-character commit SHA at least two weeks after release.
 - `tests/test_release_config.py` checks that the manifest version matches `pyproject.toml`, that the workflow stays dispatch-only and SHA-pinned, and that no PyPI publish step appears.

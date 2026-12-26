@@ -1,0 +1,25 @@
+{
+  "task": "let a release bump move the bundle's version too (#27)",
+  "claims": [
+    {
+      "id": "bundle-version-listed",
+      "claim": "release-please is told to bump the version in mcpb/manifest.json",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_release_config.py -k config_and_manifest",
+      "fails_on_base": true,
+      "base_fail_pattern": "KeyError: 'extra-files'"
+    },
+    {
+      "id": "release-tests-green",
+      "claim": "the release, bundle and wheel tests pass at the current version",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_release_config.py tests/test_mcpb.py tests/test_wheel.py",
+      "expect_output": "7 passed",
+      "timeout": 900
+    },
+    {
+      "id": "version-unchanged",
+      "claim": "no version number changes in this PR",
+      "run": "git diff --quiet origin/main -- pyproject.toml mcpb/manifest.json .release-please-manifest.json CHANGELOG.md && echo unchanged",
+      "expect_output": "^unchanged$"
+    }
+  ]
+}
