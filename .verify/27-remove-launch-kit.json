@@ -1,0 +1,50 @@
+{
+  "task": "remove the one-off public launch kit (#27)",
+  "claims": [
+    {
+      "id": "no-references",
+      "claim": "no tracked file refers to the removed script or checklist test, except ADR 0026 and activeContext.md (and these checks)",
+      "run": "git grep -nIE 'launch_public_repo|test_launch_checklist' -- . ':!docs/adr/0026-build-in-public.md' ':!activeContext.md' ':!.verify/27-remove-launch-kit.json'; test $? -eq 1"
+    },
+    {
+      "id": "ruff-check",
+      "claim": "ruff check passes",
+      "run": "B=$(dirname \"$(command -v \"${GTA_PY:-python}\")\"); \"$B/ruff\" check hub adapters scripts tests views"
+    },
+    {
+      "id": "ruff-format",
+      "claim": "ruff format --check passes",
+      "run": "B=$(dirname \"$(command -v \"${GTA_PY:-python}\")\"); \"$B/ruff\" format --check hub adapters scripts tests views"
+    },
+    {
+      "id": "pyright",
+      "claim": "pyright strict passes",
+      "run": "\"${GTA_PY:-python}\" -m pyright --pythonpath \"${GTA_PY:-python}\""
+    },
+    {
+      "id": "vulture",
+      "claim": "vulture passes",
+      "run": "\"${GTA_PY:-python}\" -m vulture hub adapters scripts tests views --min-confidence 80"
+    },
+    {
+      "id": "deptry",
+      "claim": "deptry passes (root and adapters/pysam)",
+      "run": "\"${GTA_PY:-python}\" -m deptry . && B=$(dirname \"$(command -v \"${GTA_PY:-python}\")\") && cd adapters/pysam && \"$B/deptry\" . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM"
+    },
+    {
+      "id": "import-linter",
+      "claim": "import-linter contracts hold",
+      "run": "B=$(dirname \"$(command -v \"${GTA_PY:-python}\")\"); S=';'; [ \"$OS\" = Windows_NT ] || S=':'; PYTHONPATH=\"adapters/pysam${S}adapters/reopt-api${S}adapters/opendss-hca${S}adapters/pandapower-n1\" \"$B/lint-imports\""
+    },
+    {
+      "id": "tests",
+      "claim": "tests outside tests/adapters and tests/conformance pass",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests -q --ignore=tests/adapters --ignore=tests/conformance"
+    },
+    {
+      "id": "golden-examples-unchanged",
+      "claim": "tests/golden and docs/examples are unchanged from base",
+      "run": "git diff --exit-code 963ee9045216bda6dc688590329c3fb2d6b41799 -- tests/golden docs/examples && test -z \"$(git status --porcelain --untracked-files=all -- tests/golden docs/examples)\""
+    }
+  ]
+}
