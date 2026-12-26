@@ -1,0 +1,208 @@
+{
+ "@context": [
+  "https://w3id.org/ro/crate/1.3/context",
+  "https://w3id.org/ro/terms/workflow-run/context"
+ ],
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   },
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.3"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Solar yield to PPA price: hourly generation with pvlib, price with PySAM",
+   "description": "How gta-2050 0.1.0a1 made report_7dcc5af95720a768459dc39117bdbaca.html: each run in its lineage, its engine, and the files it used and made. A file's localPath is its path from the gta data root; the files are not copied into this crate.",
+   "datePublished": "2026-12-26T14:13:42.124Z",
+   "license": "gta grants no licence for these results; an input's licence, if known, is on its file.",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/wfrun/process/0.6"
+   },
+   "mainEntity": {
+    "@id": "#reports/report_7dcc5af95720a768459dc39117bdbaca.html"
+   },
+   "mentions": [
+    {
+     "@id": "#run_353f0564c7459f86373dfd71ebcfac3b"
+    },
+    {
+     "@id": "#run_f57e60471a0b7aa975114d0ec4fcc2be"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "#reports/report_7dcc5af95720a768459dc39117bdbaca.html"
+    },
+    {
+     "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/input.json"
+    },
+    {
+     "@id": "#inputs/074ea09df9c7b8cbe3ec8cca2f75b3e846db4a126a5146ef2e49d1535aebedb5/weather.epw"
+    },
+    {
+     "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/evidence.json"
+    },
+    {
+     "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/input.json"
+    },
+    {
+     "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/evidence.json"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.6",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.6"
+  },
+  {
+   "@id": "#reports/report_7dcc5af95720a768459dc39117bdbaca.html",
+   "@type": "File",
+   "name": "report_7dcc5af95720a768459dc39117bdbaca.html",
+   "sha256": "329c46c3ae40ec4cd3eccff33cb517b1dc6b424f19c57275030a43cc2d502d61",
+   "encodingFormat": "text/html",
+   "localPath": "reports/report_7dcc5af95720a768459dc39117bdbaca.html"
+  },
+  {
+   "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "d1cf4e06f609cb8ef31268e30093774ec5ed187e4cc7e35ddb6bc87cb4f2b58f",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_353f0564c7459f86373dfd71ebcfac3b/input.json"
+  },
+  {
+   "@id": "#inputs/074ea09df9c7b8cbe3ec8cca2f75b3e846db4a126a5146ef2e49d1535aebedb5/weather.epw",
+   "@type": "File",
+   "name": "weather.epw",
+   "sha256": "074ea09df9c7b8cbe3ec8cca2f75b3e846db4a126a5146ef2e49d1535aebedb5",
+   "encodingFormat": "application/octet-stream",
+   "localPath": "inputs/074ea09df9c7b8cbe3ec8cca2f75b3e846db4a126a5146ef2e49d1535aebedb5/weather.epw"
+  },
+  {
+   "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "e7238ca1ccc40fe44a8ca97a68db1497d836929c0e1065c48a55624673fc0bbd",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_353f0564c7459f86373dfd71ebcfac3b/raw_result.json"
+  },
+  {
+   "@id": "#engine-pvlib%200.16.1",
+   "@type": "SoftwareApplication",
+   "name": "pvlib",
+   "softwareVersion": "0.16.1"
+  },
+  {
+   "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "13c4df8adb5905fb94b979122cecd2389686f468c44720e9169179bfa5796658",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_353f0564c7459f86373dfd71ebcfac3b/evidence.json"
+  },
+  {
+   "@id": "#run_353f0564c7459f86373dfd71ebcfac3b",
+   "@type": "CreateAction",
+   "name": "pvlib pv_yield (run_353f0564c7459f86373dfd71ebcfac3b)",
+   "description": "Run by the pvlib 0.1.0 adapter (built in), content hash bb760974f3b60a61ecc138be9c318ea2973ce1afb213ea88f983d67fa13011e1. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-pvlib%200.16.1"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/input.json"
+    },
+    {
+     "@id": "#inputs/074ea09df9c7b8cbe3ec8cca2f75b3e846db4a126a5146ef2e49d1535aebedb5/weather.epw"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/raw_result.json"
+    }
+   ],
+   "startTime": "2026-12-26T14:11:18.506Z",
+   "endTime": "2026-12-26T14:13:17.868Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/evidence.json"
+   }
+  },
+  {
+   "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "b5ee1bd158d071de8b0d5547cbbab21efd4a1df2484974330a8aad3fe765b90e",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_f57e60471a0b7aa975114d0ec4fcc2be/input.json"
+  },
+  {
+   "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "e7bd80da0ec0c38ceace7e067bb5e28550936d8353d384734f3ea1fe13e51b6c",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_f57e60471a0b7aa975114d0ec4fcc2be/raw_result.json"
+  },
+  {
+   "@id": "#engine-PySAM%20%28NLR-PySAM%29%208.0.0",
+   "@type": "SoftwareApplication",
+   "name": "PySAM (NLR-PySAM)",
+   "softwareVersion": "8.0.0"
+  },
+  {
+   "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "d11c0d51b16804149ccdc371f3960e04fd15cfa083d9bc9d226dc60fc9373a99",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_f57e60471a0b7aa975114d0ec4fcc2be/evidence.json"
+  },
+  {
+   "@id": "#run_f57e60471a0b7aa975114d0ec4fcc2be",
+   "@type": "CreateAction",
+   "name": "pysam ppa_single_owner (run_f57e60471a0b7aa975114d0ec4fcc2be)",
+   "description": "Run by the pysam 0.1.0 adapter (built in), content hash cccfca3c47dc536e2602daa4f31f52532658cf89c750a48639b7e999bb534da4. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-PySAM%20%28NLR-PySAM%29%208.0.0"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/input.json"
+    },
+    {
+     "@id": "#runs/run_353f0564c7459f86373dfd71ebcfac3b/raw_result.json"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/raw_result.json"
+    }
+   ],
+   "startTime": "2026-12-26T14:13:17.896Z",
+   "endTime": "2026-12-26T14:13:41.106Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_f57e60471a0b7aa975114d0ec4fcc2be/evidence.json"
+   }
+  }
+ ]
+}
