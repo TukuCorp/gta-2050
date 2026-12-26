@@ -23,9 +23,9 @@
     },
     {
       "id": "fewer-hub-lines",
-      "claim": "the hub is 2,175 lines, 14 fewer than before",
+      "claim": "the hub is 2,179 lines, 14 fewer than main has since #37",
       "run": "cat hub/*.py | wc -l",
-      "expect_output": "^\\s*2175$"
+      "expect_output": "^\\s*2179$"
     },
     {
       "id": "lint-and-types",
