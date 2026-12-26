@@ -36,7 +36,9 @@ def test_release_please_config_and_manifest_match_pyproject() -> None:
     root_pkg: dict[str, Any] = config["packages"]["."]
     assert root_pkg["release-type"] == "python"
     assert root_pkg["package-name"] == project_name
-    assert "extra-files" not in root_pkg  # CITATION.cff stays versionless until launch
+    # The bundle's version moves with the package; CITATION.cff stays versionless until launch.
+    bundle = {"type": "json", "path": "mcpb/manifest.json", "jsonpath": "$.version"}
+    assert root_pkg["extra-files"] == [bundle]
     assert manifest["."] == _pep440_to_semver(project_version)
 
 

@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -66,5 +67,6 @@ def test_an_installed_wheel_loads_the_built_ins(tmp_path: Path) -> None:
     assert found["stubs"] == []
     assert found["schema"] is True
     assert found["playbooks"] == sorted(p.name for p in (ROOT / "playbooks").iterdir())
-    assert found["version"] == "0.1.0a1"
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]
+    assert found["version"] == project["version"]
     assert found["view"] is not None and Path(found["view"]).is_relative_to(site)

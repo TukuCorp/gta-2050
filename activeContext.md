@@ -833,3 +833,24 @@ Tung, 2026-12-26: one more hunting round outside `hub/`, unattended.
 - Against a local server on a real clock, a 189 s job (the length of the one real job on record) comes back after 202 s instead of 242 s. A job saves 40, 20 or 0 s depending on when in a minute it ends, 20 s on average. The live API was not called.
 - Four jobs at once on one key make about 720 requests an hour, of the 1,000 allowed.
 - Dropped: N-1 outages in four processes. The output was identical. A 1,000-line grid took 79 s instead of 143 s and a 700-line grid 43 s instead of 63 s, but 500 lines and fewer gained little or nothing. A run takes about 830 MB instead of 170 MB, and the hub can start four at once.
+
+## 2026-12-26 · Last hunt: a new user with only the README (#45, #46)
+Tung, 2026-12-26: go from a clean clone to a first correct result with each adapter that needs no key, measure it, and fix what is costly outside `hub/`, unattended.
+- [x] README: one data root for `gta doctor` and the client config, commands that run as written, where the example inputs are, and a first `pysam` run without a key (#45)
+- [ ] `gta --skill` crashes on Windows when its output is captured (#46): in its own pull request, for Tung to merge because it is in `hub/`
+
+### Results
+Clean clone, empty home folder and empty caches, on one busy Windows laptop.
+
+| Step | Old README | New README |
+|---|---|---|
+| Clone and install | 13 s | the same |
+| First `gta doctor` | 323 s, 780 MB | the same |
+| First runs with `opendss-hca`, `pandapower-n1` and `pysam` | 57, 155 and 37 s | 3, 7 and 1 s |
+| Engines on disk | two copies, 1.5 GB | one copy, 780 MB |
+
+- The old client config named another data root, so the server built every engine a second time. The `pandapower-n1` run is one with a wrong bus name: the error took 155 s to come back.
+- `pandapower-n1` and `pysam` gave the recorded results. The test suite passed without `PYTHONUTF8`: 519 passed, 15 skipped.
+- CSV files saved from Excel work. Other common mistakes in them give an error that names the problem.
+- Not measured: `reopt-api` (needs a key), `pacta` and `trisk` (need Docker).
+- Left for Tung: the first `gta doctor` builds the engines one after another, in `hub/`.

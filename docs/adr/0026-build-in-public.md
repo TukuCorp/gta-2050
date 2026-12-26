@@ -6,6 +6,8 @@ Date: 2026-12-17
 
 Accepted. Revises DEC-019 and amends the workflow trigger timing in ADR 0023 and ADR 0024.
 
+The launch script named below did its one job on 2026-12-17 and was removed on 2026-12-25 (#27); the git history keeps it.
+
 ## Context
 
 DEC-019 kept `TukuCorp/gta` private for 1 to 2 months of dogfooding and bundled going public with the v0.1.0 release (M6, February to March 2027 in `plans/2026-11-19-v0.1-build-plan.md`). That model hides issues, pull requests, roadmap updates, and alpha progress until the release is finished.
