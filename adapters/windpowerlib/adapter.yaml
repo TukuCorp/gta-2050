@@ -1,0 +1,25 @@
+schema_version: "0.1"
+name: windpowerlib
+version: 0.1.0
+description: Estimates how much electricity wind turbines make in a year, hour by hour, from measured wind and the turbine's power curve, using windpowerlib. Needs no API key.
+engine:
+  name: windpowerlib
+  version: ">=0.2.2,<0.3"
+  licence: MIT
+  source: https://github.com/wind-python/windpowerlib
+runtime:
+  kind: python
+command: [python, -m, gta_windpowerlib]
+run_types:
+  - name: wind_yield
+    description: Annual, monthly and hourly generation of one or more identical wind turbines. The user supplies a year of hourly wind speed, temperature and pressure as a CSV file, and the turbine's power curve from its datasheet. The raw result holds the 8760 hourly values at `/generation_kw`, which `pysam` `ppa_single_owner` can price through `generation_pointer`.
+    input_schema: schemas/wind_yield.input.json
+    result_schema: schemas/wind_yield.result.json
+    timeout_seconds: 300
+methodology:
+  - name: windpowerlib model description
+    url: https://windpowerlib.readthedocs.io/en/stable/model_description.html
+limitations:
+  - One year of wind; wind changes from year to year, and the result is not a P50 or P90 estimate.
+  - Wakes between turbines are not modelled; the user gives them as part of `losses_pct`.
+  - Real turbines cut out at a fixed wind speed. The engine moves it with the air density, up to about 13 % higher at 1,500 m and a few percent lower in cold, dense air.

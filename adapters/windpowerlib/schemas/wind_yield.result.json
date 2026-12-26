@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "windpowerlib wind_yield result",
+  "description": "Yearly and monthly generation after losses. The 8760 hourly values are in the raw result as generation_kw.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capacity_kw",
+    "annual_generation_kwh",
+    "monthly_generation_kwh",
+    "capacity_factor",
+    "peak_kw",
+    "mean_hub_wind_speed_m_s",
+    "mean_hub_air_density_kg_m3"
+  ],
+  "properties": {
+    "capacity_kw": {
+      "description": "Highest power in the curve times the number of turbines.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "annual_generation_kwh": {"type": "number", "minimum": 0},
+    "monthly_generation_kwh": {
+      "description": "January to December.",
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {"type": "number", "minimum": 0}
+    },
+    "capacity_factor": {
+      "description": "Annual generation as a share of running at capacity_kw all year.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "peak_kw": {
+      "description": "Highest hourly generation, after losses.",
+      "type": "number",
+      "minimum": 0
+    },
+    "mean_hub_wind_speed_m_s": {"type": "number", "minimum": 0},
+    "mean_hub_air_density_kg_m3": {"type": "number", "exclusiveMinimum": 0}
+  }
+}

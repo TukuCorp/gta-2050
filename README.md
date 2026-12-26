@@ -64,6 +64,8 @@ Copy the synthetic CC0 inputs for a playbook into `~/gta/my-inputs` (`mkdir -p` 
 
 `pvlib` estimates a PV system's hourly generation, also without a key. It needs the site's weather as an EPW file: download one from [climate.onebuilding.org](https://climate.onebuilding.org), or make a synthetic one with `python scripts/synthetic_weather.py ~/gta/my-inputs/weather.epw`, and ask the agent for a `pv_yield` run. `pysam` can then price a PPA on that run's hours.
 
+`windpowerlib` does the same for wind turbines, also without a key. Give it a CSV file with a year of hourly wind speed, temperature and pressure (`wind_speed_m_s,temperature_c,pressure_pa`), and the power curve from the turbine's datasheet, and ask the agent for a `wind_yield` run.
+
 To browse the recorded example runs, build the static gallery with `python -X utf8 scripts/report_gallery.py` and open `.tmp/gallery/index.html`.
 
 Each playbook explains the run order, the evidence it expects and the limits of the answer. The agent can take the steps one at a time, or run them as one fixed chain with the `run_playbook` tool, which passes each result on and stops at the first failure (ADR 0035). The hub has no general workflow engine.
@@ -98,7 +100,7 @@ A mod can also be a report view, which adds its own drawing of the runs to a rep
 | Path | Contents |
 |---|---|
 | `hub/` | MCP server, CLI, run store, evidence writer, doctor |
-| `adapters/` | Built-in adapters: `pysam`, `reopt-api`, `opendss-hca`; new since v0.1: `pandapower-n1`, `pvlib`; beta (v0.2, needs Docker): `pacta`, `trisk` |
+| `adapters/` | Built-in adapters: `pysam`, `reopt-api`, `opendss-hca`; new since v0.1: `pandapower-n1`, `pvlib`, `windpowerlib`; beta (v0.2, needs Docker): `pacta`, `trisk` |
 | `playbooks/` | Practitioner question guides and run order |
 | `spec/` | Adapter, evidence and run-output schemas |
 | `tests/` | Contract, adapter, repo-rule and golden tests |

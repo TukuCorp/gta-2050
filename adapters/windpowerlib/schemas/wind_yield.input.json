@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "windpowerlib wind_yield inputs",
+  "description": "Identical wind turbines and a year of hourly wind at their site.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "weather",
+    "wind_measurement_height_m",
+    "hub_height_m",
+    "power_curve_wind_speeds_m_s",
+    "power_curve_kw",
+    "losses_pct"
+  ],
+  "properties": {
+    "weather": {
+      "description": "CSV file with the columns wind_speed_m_s, temperature_c and pressure_pa, and 8760 hourly rows from 1 January 00:00 in local standard time. Leave out 29 February. The pressure is the one at the site, not reduced to sea level as weather services often publish it.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "wind_measurement_height_m": {
+      "description": "Height above ground of the wind speeds. Best within 35 m of the hub.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 300
+    },
+    "hub_height_m": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 300
+    },
+    "power_curve_wind_speeds_m_s": {
+      "description": "Wind speeds of the turbine's power curve, rising, from its datasheet for air of 1.225 kg/m3. The last one is where the turbine cuts out, often 25 m/s; repeat the rated power up to there.",
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "number", "minimum": 0, "maximum": 75}
+    },
+    "power_curve_kw": {
+      "description": "Power of one turbine at each of those wind speeds.",
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "number", "minimum": 0}
+    },
+    "losses_pct": {
+      "description": "Wakes, downtime, electrical and other losses together.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 99
+    },
+    "turbines": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "shear_exponent": {
+      "description": "How fast wind speed grows with height (power law). The default suits open flat land; forests and towns are higher, open water lower.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6,
+      "default": 0.14
+    },
+    "air_measurement_height_m": {
+      "description": "Height above ground of the temperature and pressure.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 300,
+      "default": 2
+    }
+  }
+}
