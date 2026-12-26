@@ -8,12 +8,12 @@ Each row names who runs it and how to verify it. The PRD rows come from the gate
 
 ## Gate 1: go public
 
-- [ ] **Denylist filled** · Owner: Tung · Check: `gta-work/denylist.txt` and the `GTA_DENYLIST` secret hold the client names; `scripts/launch_public_repo.py prepare` refuses an empty denylist.
+- [ ] **Denylist filled** · Owner: Tung · Check: `gta-work/denylist.txt` and the `GTA_DENYLIST` secret hold the client names.
 - [ ] **Public repo starts from one clean commit (DEC-026)** · Owner: Agents · Check: create `TukuCorp/gta-2050` from one squashed commit authored with the personal noreply identity (`scripts/check_author.py`).
 - [ ] **You sign the initial public commit (DCO)** · Owner: Tung · Check: initial public commit carries Tung's `Signed-off-by` trailer with the personal noreply email.
 - [ ] **History scan clean: gitleaks + denylist** · Owner: Agents · Check: CI `scan` job passes on the public repo's full history.
 - [ ] **Data-rights check clean** · Owner: Agents · Check: `pytest tests/test_repo_rules.py tests/conformance/test_images_pinned.py -q` passes with zero proprietary scenario files or licences.
-- [ ] **GitHub rulesets and branch protection enabled** · Owner: Tung · Check: run `scripts/launch_public_repo.py configure-github` and enable branch protection / rulesets on `main`, secret scanning, push protection, and collaborator-only PRs on `TukuCorp/gta-2050` (DEC-017).
+- [ ] **GitHub rulesets and branch protection enabled** · Owner: Tung · Check: `TukuCorp/gta-2050` has a ruleset on `main`, secret scanning and push protection (all on since 2026-12-17), and collaborator-only PRs (DEC-017).
 - [ ] **Software Heritage archive saved** · Owner: Tung · Check: submit `https://github.com/TukuCorp/gta-2050` via Save Code Now after the public push (DEC-022).
 
 After Gate 1, Q-014 applies: Tung merges every PR touching `hub/`, `spec/` or the Evidence schema.

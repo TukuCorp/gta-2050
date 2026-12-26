@@ -58,10 +58,11 @@ package_module_name_map = { PyYAML = "yaml" }
 # The REopt adapter's package, imported by its golden tests and the re-recording script.
 known_first_party = ["gta_reopt_api"]
 # Tests are dev code; deptry cannot tell them from the package.
-per_rule_ignores = { DEP004 = ["pytest"] }
+# PySAM is called from a test script that runs in the pysam adapter's environment.
+per_rule_ignores = { DEP001 = ["PySAM"], DEP004 = ["pytest"] }
 
 [tool.importlinter]
-root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1"]
+root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib"]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
@@ -69,13 +70,13 @@ include_external_packages = true
 name = "the hub never imports an adapter"
 type = "forbidden"
 source_modules = ["hub"]
-forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1"]
+forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "adapters never import each other"
 type = "independence"
-modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1"]
+modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib"]
 
 [[tool.importlinter.contracts]]
 name = "the report never imports the runner"

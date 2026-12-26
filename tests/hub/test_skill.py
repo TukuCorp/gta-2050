@@ -1,6 +1,9 @@
 """`gta --skill` prints the creator guide an agent follows to build a mod (#88)."""
 
+import os
 import re
+import subprocess
+import sys
 
 from typer.testing import CliRunner
 
@@ -19,6 +22,19 @@ def test_gta_skill_prints_the_guide() -> None:
 
     assert result.exit_code == 0, result.output
     assert result.output == guide()
+
+
+def test_gta_skill_prints_the_guide_when_its_output_is_captured() -> None:
+    """Windows encodes captured output in the system code page, which lacks an arrow (#46)."""
+    result = subprocess.run(
+        [sys.executable, "-c", "from hub.cli import app; app()", "--skill"],
+        env={**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"},
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr.decode("cp1252")[-300:]
+    assert result.stdout == SKILL.read_bytes()
 
 
 def test_the_guide_says_mods_are_unsandboxed() -> None:

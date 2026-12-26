@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pvlib pv_yield inputs",
+  "description": "A fixed-tilt PV system and a year of hourly weather at its site.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["weather", "dc_capacity_kw", "tilt_deg", "azimuth_deg"],
+  "properties": {
+    "weather": {
+      "description": "EnergyPlus weather file (.epw) with 8760 hourly rows. The site's latitude, longitude, time zone and elevation come from its first line.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "dc_capacity_kw": {
+      "description": "Total module capacity at standard test conditions (kWp).",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "tilt_deg": {
+      "description": "Angle of the modules from horizontal: 0 is flat, 90 is a wall.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 90
+    },
+    "azimuth_deg": {
+      "description": "Compass direction the modules face: 0 is north, 90 east, 180 south, 270 west.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360
+    },
+    "dc_ac_ratio": {
+      "description": "Module capacity divided by inverter capacity. Generation above the inverter's capacity is lost.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3,
+      "default": 1.2
+    },
+    "system_losses_pct": {
+      "description": "Soiling, wiring, mismatch, downtime and other losses together.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 99,
+      "default": 14
+    },
+    "inverter_efficiency_pct": {
+      "type": "number",
+      "minimum": 80,
+      "maximum": 100,
+      "default": 96
+    },
+    "temperature_coefficient_pct_per_c": {
+      "description": "Change in module power per degree above 25 C, from the module's datasheet.",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 0,
+      "default": -0.37
+    },
+    "sun_time_shift_minutes": {
+      "description": "Leave at 0. Some publishers' hours are off the sun; the run then fails and names the shift that fits.",
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "default": 0
+    }
+  }
+}

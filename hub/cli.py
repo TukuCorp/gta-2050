@@ -28,7 +28,7 @@ SKILL = files("hub") / "skills" / "wrap-climate-tool" / "SKILL.md"
 
 def _print_skill(value: bool) -> None:
     if value:
-        typer.echo(SKILL.read_text(encoding="utf-8"), nl=False)
+        typer.echo(SKILL.read_bytes(), nl=False)
         raise typer.Exit
 
 

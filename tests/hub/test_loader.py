@@ -20,7 +20,7 @@ from hub.loader import (
 )
 
 BUILT_INS = Path(__file__).resolve().parents[2] / "adapters"
-ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca", "pandapower-n1"]
+ADAPTERS = ["pysam", "reopt-api", "pacta", "trisk", "opendss-hca", "pandapower-n1", "pvlib"]
 SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object"}
 
 
