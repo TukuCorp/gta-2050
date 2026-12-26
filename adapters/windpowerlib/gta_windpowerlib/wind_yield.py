@@ -48,7 +48,8 @@ def _number(value: str | None) -> float:
 
 def read_weather(path: str) -> dict[str, list[float]]:
     text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
-    reader = csv.DictReader(text.splitlines(), skipinitialspace=True)
+    # Without strict, csv takes a quotation mark that is never closed as one long value.
+    reader = csv.DictReader(text.splitlines(), skipinitialspace=True, strict=True)
     try:
         names, rows = reader.fieldnames or [], list(reader)
     except csv.Error as exc:
