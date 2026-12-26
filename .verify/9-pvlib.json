@@ -1,0 +1,24 @@
+{
+  "task": "wrap pvlib as a PV yield adapter (#9)",
+  "claims": [
+    {
+      "id": "engine-correct",
+      "claim": "the real engine agrees with SAM hour by hour on the same weather file, matches one hour worked by hand, refuses weather it cannot answer for, and pysam prices a PPA on its hours",
+      "run": ".venv/Scripts/python -m pytest tests/adapters/test_pvlib.py -q -p no:cacheprovider",
+      "expect_output": "14 passed",
+      "timeout": 1200
+    },
+    {
+      "id": "registered",
+      "claim": "the adapter loads, and the catalog shows pvlib-python as wrapped by it",
+      "run": ".venv/Scripts/python -m pytest tests/hub/test_loader.py tests/scripts/test_catalog.py tests/test_repo_rules.py -q -p no:cacheprovider && grep -c '^pvlib-python,.*,wrapped,pvlib,11,' catalog/catalog.csv",
+      "expect_output": "^1$"
+    },
+    {
+      "id": "no-hub-change",
+      "claim": "the hub, the spec and the hub's own requirements are unchanged",
+      "run": "git diff --quiet origin/main -- hub spec requirements.txt requirements-test.txt requirements-dev.txt && echo unchanged",
+      "expect_output": "^unchanged$"
+    }
+  ]
+}

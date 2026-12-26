@@ -1,0 +1,25 @@
+schema_version: "0.1"
+name: pvlib
+version: 0.1.0
+description: Estimates how much electricity a fixed-tilt solar PV system makes in a year, hour by hour, from a weather file, using pvlib. Needs no API key.
+engine:
+  name: pvlib
+  version: ">=0.16,<0.17"
+  licence: BSD-3-Clause
+  source: https://github.com/pvlib/pvlib-python
+runtime:
+  kind: python
+command: [python, -m, gta_pvlib]
+run_types:
+  - name: pv_yield
+    description: Annual, monthly and hourly AC generation of a fixed-tilt PV system. The user supplies the site's weather as an EPW file (free for thousands of places at https://climate.onebuilding.org). The raw result holds the 8760 hourly values at `/generation_kw`, which `pysam` `ppa_single_owner` can price through `generation_pointer`.
+    input_schema: schemas/pv_yield.input.json
+    result_schema: schemas/pv_yield.result.json
+    timeout_seconds: 300
+methodology:
+  - name: PVWatts version 5 equations
+    url: https://docs.nlr.gov/docs/fy14osti/62641.pdf
+limitations:
+  - One typical year of weather; a real year can differ, and the result is not a P50 or P90 estimate.
+  - Fixed tilt on an open rack only; modules close to a roof run hotter and make a few percent less. No trackers, bifacial modules, batteries or curtailment.
+  - Shading by other rows, buildings or hills is not modelled. In closely spaced rows it can cost several percent.
