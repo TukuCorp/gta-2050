@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "pysam ppa_single_owner inputs",
-  "description": "A PV system's hourly generation, its costs and an offered PPA price. Money is USD; rates are fractions (0.08 is 8 %).",
+  "description": "A solar or wind plant's hourly generation, its costs and an offered PPA price. Money is USD; rates are fractions (0.08 is 8 %).",
   "type": "object",
   "additionalProperties": false,
   "required": ["system_capacity_kw", "installed_cost", "ppa_price_per_kwh", "target_irr"],
