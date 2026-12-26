@@ -49,12 +49,17 @@ def _number(value: str | None) -> float:
 def read_weather(path: str) -> dict[str, list[float]]:
     text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
     reader = csv.DictReader(text.splitlines(), skipinitialspace=True)
-    if missing := [name for name, *_ in COLUMNS if name not in (reader.fieldnames or [])]:
+    try:
+        names, rows = reader.fieldnames or [], list(reader)
+    except csv.Error as exc:
+        raise ValueError(
+            f"weather cannot be read as CSV ({exc}); look for a quotation mark that is never closed"
+        ) from exc
+    if missing := [name for name, *_ in COLUMNS if name not in names]:
         raise ValueError(
             f"weather has no column {', '.join(missing)}; its first line must name the columns "
             f"{', '.join(name for name, *_ in COLUMNS)}, separated by commas"
         )
-    rows = list(reader)
     if len(rows) != HOURS:
         raise ValueError(f"weather needs {HOURS} hourly rows, got {len(rows)}")
     for number, row in enumerate(rows, 1):

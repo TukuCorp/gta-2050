@@ -52,7 +52,8 @@ def read_epw(path: str) -> tuple[list[float], Any]:
     """The site (latitude, longitude, UTC offset, elevation) and the hourly weather."""
     # Some publishers write place names in an old encoding; no value used here is affected.
     text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
-    lines = list(csv.reader(text.splitlines()))
+    # One line at a time, so a stray quotation mark cannot swallow the rest of the file.
+    lines = [[v for row in csv.reader([line]) for v in row] for line in text.splitlines()]
     first = lines[0] if lines else []
     site = [_number(first, column) for column in range(6, 10)]
     if not first or first[0].strip() != "LOCATION" or not all(map(math.isfinite, site)):
