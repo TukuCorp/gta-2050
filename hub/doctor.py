@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,8 @@ from hub.runs import RunError
 
 MIN_PYTHON = (3, 11)
 DOCKER_INSPECT_TIMEOUT = 15
+# On 4 cores two builds halve the first run; a third saves nothing more (#50).
+BUILDS = 2
 
 
 def _check(name: str, ok: bool, detail: str, fix: str, warning: bool = False) -> dict[str, Any]:
@@ -103,13 +106,21 @@ def doctor(
     early."""
     docker_bin = shutil.which("docker")
     checks = [_python(), _docker(adapters, docker_bin)]
+    built: dict[str, Future[dict[str, Any]]] = {}
+    with ThreadPoolExecutor(BUILDS) as pool:
+        for name, adapter in adapters.items():
+            if adapter.manifest["runtime"]["kind"] != "docker":
+                # Never queue a build: Ctrl-C ends the running ones, and a queued one would start.
+                if len(running := [f for f in built.values() if not f.done()]) == BUILDS:
+                    wait(running, return_when=FIRST_COMPLETED)
+                built[name] = pool.submit(_engine, adapter, data_root)
     inspected: dict[str, tuple[bool, str]] = {}
     for name, adapter in adapters.items():
         if adapter.manifest["runtime"]["kind"] == "docker":
             if docker_bin is not None:
                 checks.append(_docker_image(name, adapter, docker_bin, inspected))
         else:
-            checks.append(_engine(adapter, data_root))
+            checks.append(built[name].result())
         checks += [_secret(name, secret) for secret in adapter.manifest.get("secrets", [])]
     fix = "fix the folder, then run `gta check` on it"
     checks += [
