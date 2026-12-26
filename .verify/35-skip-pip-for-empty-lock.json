@@ -1,0 +1,32 @@
+{
+  "task": "build an environment without pip when the lock file is empty (#35)",
+  "claims": [
+    {
+      "id": "no-pip",
+      "claim": "an adapter with an empty lock file gets an environment without pip",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_prelaunch_hardening.py -k empty_lock",
+      "fails_on_base": true,
+      "base_fail_pattern": "1 failed"
+    },
+    {
+      "id": "pip-still-runs",
+      "claim": "a lock file with a comment still builds with pip under a pip.ini in the Windows code page, and the other hardening tests pass",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_prelaunch_hardening.py"
+    },
+    {
+      "id": "empty-lock-adapters",
+      "claim": "adapters and mods with an empty lock file still check, run and record",
+      "run": "python -m pytest -q -p no:cacheprovider tests/conformance/test_check.py tests/conformance/test_mod_threats.py tests/test_example_mod.py"
+    },
+    {
+      "id": "budget",
+      "claim": "the hub stays within its line budget",
+      "run": "python -m pytest -q -p no:cacheprovider tests/test_repo_rules.py"
+    },
+    {
+      "id": "static",
+      "claim": "lint, formatting and types are clean",
+      "run": "python -m ruff check hub tests && python -m ruff format --check hub tests && python -m pyright --pythonpath \"$(python -c 'import sys; print(sys.executable)')\""
+    }
+  ]
+}
