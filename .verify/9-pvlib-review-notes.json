@@ -1,0 +1,20 @@
+{
+  "task": "clear errors for a weather file's first line in the pvlib adapter (#9)",
+  "claims": [
+    {
+      "id": "plain-errors",
+      "claim": "a weather file with a blank first line, or without a usable elevation, is refused in plain words",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/adapters/test_pvlib.py -q -p no:cacheprovider -k first_line",
+      "fails_on_base": true,
+      "base_fail_pattern": "list index out of range",
+      "timeout": 600
+    },
+    {
+      "id": "engine-still-correct",
+      "claim": "every other pvlib check still passes on the real engine",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/adapters/test_pvlib.py -q -p no:cacheprovider",
+      "expect_output": "15 passed",
+      "timeout": 900
+    }
+  ]
+}
