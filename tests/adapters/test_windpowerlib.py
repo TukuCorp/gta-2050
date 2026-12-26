@@ -164,8 +164,8 @@ def test_a_hub_far_above_the_measurement_is_flagged(engine_python: Path, tmp_pat
     ("row", "stopped"),
     [
         ("13.00,10.0,101325", 8760),
-        ("13.00,10.0,84500", 0),  # thin air moves the end of the curve up to 13.6 m/s
-        ("11.80,-20.0,103000", 8760),  # cold, dense air moves it down to 11.4 m/s
+        ("13.00,10.0,84500", 0),  # thin air moves the end of the curve up to 13.3 m/s
+        ("11.80,-20.0,103000", 8760),  # cold, dense air moves it down to 11.0 m/s
     ],
 )
 def test_a_curve_that_ends_before_the_cut_out_is_flagged(
