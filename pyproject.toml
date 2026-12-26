@@ -62,7 +62,7 @@ known_first_party = ["gta_reopt_api"]
 per_rule_ignores = { DEP001 = ["PySAM"], DEP004 = ["pytest"] }
 
 [tool.importlinter]
-root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib"]
+root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib"]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
@@ -70,13 +70,13 @@ include_external_packages = true
 name = "the hub never imports an adapter"
 type = "forbidden"
 source_modules = ["hub"]
-forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib"]
+forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "adapters never import each other"
 type = "independence"
-modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib"]
+modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib"]
 
 [[tool.importlinter.contracts]]
 name = "the report never imports the runner"

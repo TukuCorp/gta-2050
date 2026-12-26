@@ -1,0 +1,24 @@
+{
+  "task": "wrap windpowerlib as a wind yield adapter (#9)",
+  "claims": [
+    {
+      "id": "engine-correct",
+      "claim": "the real engine agrees with SAM hour by hour on the same wind, matches one hour worked by hand, refuses inputs it cannot answer for, and pysam prices a PPA on its hours",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/adapters/test_windpowerlib.py -q -p no:cacheprovider",
+      "expect_output": "10 passed",
+      "timeout": 1200
+    },
+    {
+      "id": "registered",
+      "claim": "the adapter loads, and the catalog shows windpowerlib as wrapped by it",
+      "run": "\"${GTA_PY:-python}\" -m pytest tests/test_spec_contracts.py tests/scripts/test_catalog.py tests/test_repo_rules.py -q -p no:cacheprovider && grep -c '^windpowerlib,.*,wrapped,windpowerlib,9,' catalog/catalog.csv",
+      "expect_output": "^1$"
+    },
+    {
+      "id": "no-hub-change",
+      "claim": "the hub, the spec and the hub's own requirements are unchanged",
+      "run": "git diff --quiet origin/main -- hub spec requirements.txt requirements-test.txt requirements-dev.txt && echo unchanged",
+      "expect_output": "^unchanged$"
+    }
+  ]
+}

@@ -886,3 +886,13 @@ Tung, 2026-12-26: wrap the next tool from the catalog, unattended.
 - The first `gta doctor` grows by 234 MB and one more environment.
 - Of 20 public weather files, five have hours 30 or 40 minutes off the sun. The adapter refuses them and names the shift that fits.
 - Not done: a playbook that runs `pvlib` and then `pysam`. Until there is one, the catalog says wrapped, not certified.
+
+## 2026-12-26 · M9: windpowerlib goes from listed to wrapped (#9)
+Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
+- [x] Pick `windpowerlib`; ADR 0037 says which tools were passed over, and that this one's last commit is from February 2024
+- [x] Adapter `windpowerlib` with one run type, `wind_yield`, and tests against SAM on the same wind
+
+### Results
+- Against SAM on a made-up 2 MW turbine, the year differs by 0.12 % at sea level and 1.9 % at about 1,500 m, where the two engines correct for thin air in different ways.
+- The first `gta doctor` grows by about 150 MB and one more environment.
+- Not done: a playbook that runs `windpowerlib` and then `pysam`. Until there is one, the catalog says wrapped, not certified.

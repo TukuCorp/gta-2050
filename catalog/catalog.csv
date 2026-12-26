@@ -14,7 +14,7 @@ trisk.model (TRISK),https://github.com/Theia-Finance-Labs/trisk.model,Sustainabl
 EnergyPlus,https://github.com/NREL/EnergyPlus,Consumption / Buildings and Heating,listed,,9,BSD-3-Clause,2026-12-22,40
 Temoa,https://github.com/TemoaProject/temoa,Energy Systems / Energy System Modeling Frameworks,listed,,9,MIT,2026-12-18,12
 pymrio,https://github.com/IndEcol/pymrio,Industrial Ecology / Input Output Model,listed,,9,LGPL-3.0,2026-12-22,3
-windpowerlib,https://github.com/wind-python/windpowerlib,Renewable Energy / Wind Energy,listed,,9,MIT,2024-02-20,0
+windpowerlib,https://github.com/wind-python/windpowerlib,Renewable Energy / Wind Energy,wrapped,windpowerlib,9,MIT,2024-02-20,0
 bonsai_ipcc,https://gitlab.com/bonsamurais/bonsai/util/ipcc,Emissions / Emission Observation and Modeling,listed,,8,MIT,2025-09-10,0
 eCalc,https://github.com/equinor/ecalc,Emissions / Emission Observation and Modeling,listed,,8,LGPL-3.0,2026-12-23,13
 The Public Utility Data Liberation Project,https://github.com/catalyst-cooperative/pudl,Energy Systems / Energy Data Accessibility and Integration,listed,,8,MIT,2026-12-23,27
