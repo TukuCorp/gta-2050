@@ -870,7 +870,7 @@ Tung, 2026-12-26: wrap the next tool from the catalog, unattended.
 
 ## 2026-12-26 · M9: windpowerlib goes from listed to wrapped (#9)
 Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
-- [x] Pick `windpowerlib`; ADR 0037 says which tools were passed over, and that this one is no longer actively developed
+- [x] Pick `windpowerlib`; ADR 0037 says which tools were passed over, and that this one's last commit is from February 2024
 - [x] Adapter `windpowerlib` with one run type, `wind_yield`, and tests against SAM on the same wind
 
 ### Results

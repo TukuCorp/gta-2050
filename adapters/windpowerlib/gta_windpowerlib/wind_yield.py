@@ -129,11 +129,12 @@ def run(inputs: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], list[st
             f"{MAX_HEIGHT_GAP} m the shear exponent decides much of the yield, and SAM's wind "
             "model refuses such a run. Use wind data closer to the hub if you can"
         )
-    windier = int((at_hub > speeds[-1]).sum())
-    if power[-1] > 0 and speeds[-1] < LOWEST_CUT_OUT and windier:
+    # Dense air moves the end of the curve down, by less than a fifth in any real weather.
+    stopped = int(((generation == 0) & (at_hub > 0.8 * speeds[-1])).sum())
+    if power[-1] > 0 and speeds[-1] < LOWEST_CUT_OUT and stopped:
         warnings.append(
-            f"{windier} hours are windier than {speeds[-1]:g} m/s, where the power curve ends, and "
-            "count as a standstill. If the turbine runs on above that, extend the curve to its "
+            f"{stopped} hours of strong wind count as a standstill: the power curve ends at "
+            f"{speeds[-1]:g} m/s. If the turbine runs on above that, extend the curve to its "
             "cut-out speed"
         )
     return result, {"generation_kw": [round(float(kw), 6) for kw in generation]}, warnings

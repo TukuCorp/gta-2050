@@ -160,15 +160,23 @@ def test_a_hub_far_above_the_measurement_is_flagged(engine_python: Path, tmp_pat
     assert "90 m from the wind measurement" in output["warnings"][0]
 
 
+@pytest.mark.parametrize(
+    ("row", "stopped"),
+    [
+        ("13.00,10.0,101325", 8760),
+        ("13.00,10.0,84500", 0),  # thin air moves the end of the curve up to 13.6 m/s
+        ("11.80,-20.0,103000", 8760),  # cold, dense air moves it down to 11.4 m/s
+    ],
+)
 def test_a_curve_that_ends_before_the_cut_out_is_flagged(
-    engine_python: Path, tmp_path: Path
+    engine_python: Path, tmp_path: Path, row: str, stopped: int
 ) -> None:
-    changes = {"power_curve_wind_speeds_m_s": [3, 12], "power_curve_kw": [0, 2000]}
-    output = run(engine_python, tmp_path, WEATHER, **changes)
+    steady = "\n".join([WEATHER.splitlines()[0], *[row] * 8760])
+    curve = {"power_curve_wind_speeds_m_s": [3, 12], "power_curve_kw": [0, 2000]}
+    output = run(engine_python, tmp_path, steady, wind_measurement_height_m=100, **curve)
 
-    windier = sum(float(line.split(",")[0]) * 1.25**0.14 > 12 for line in WEATHER.splitlines()[1:])
-    assert windier > 100
-    assert f"{windier} hours are windier than 12 m/s" in output["warnings"][0]
+    assert hours(tmp_path).count(0) == stopped
+    assert [w.split(" hours")[0] for w in output["warnings"]] == [str(stopped)] * bool(stopped)
 
 
 def refused_runs() -> list[tuple[str, dict[str, Any], str]]:

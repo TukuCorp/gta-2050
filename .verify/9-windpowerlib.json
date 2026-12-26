@@ -5,7 +5,7 @@
       "id": "engine-correct",
       "claim": "the real engine agrees with SAM hour by hour on the same wind, matches one hour worked by hand, refuses inputs it cannot answer for, and pysam prices a PPA on its hours",
       "run": "\"${GTA_PY:-python}\" -m pytest tests/adapters/test_windpowerlib.py -q -p no:cacheprovider",
-      "expect_output": "8 passed",
+      "expect_output": "10 passed",
       "timeout": 1200
     },
     {

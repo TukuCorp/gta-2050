@@ -22,4 +22,4 @@ methodology:
 limitations:
   - One year of wind; wind changes from year to year, and the result is not a P50 or P90 estimate.
   - Wakes between turbines are not modelled; the user gives them as part of `losses_pct`.
-  - Real turbines cut out at a fixed wind speed. The engine moves it with the air density, up to about 13 % higher at 1,500 m and a few percent lower in cold, dense air.
+  - Real turbines cut out at a fixed wind speed. The engine moves it with the air density, about 13 % higher at 1,500 m and a few percent lower in cold, dense air.
