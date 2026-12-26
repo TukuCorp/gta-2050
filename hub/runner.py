@@ -63,11 +63,12 @@ def _build_env(adapter: Adapter, data_root: Path) -> Path:
     lock = adapter.folder / LOCK
     if not lock.is_file():
         raise RunError(f"{name}: no {LOCK} in the adapter folder")
+    pinned = lock.read_bytes()
     env = data_root / "envs" / name
     python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     stamp = env / "gta-env.json"
     wanted = {
-        "lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
+        "lock_sha256": hashlib.sha256(pinned).hexdigest(),
         "folder": str(adapter.folder.resolve()),
         "python": sys.version,
     }
@@ -83,8 +84,11 @@ def _build_env(adapter: Adapter, data_root: Path) -> Path:
     code = "import json, sysconfig; print(json.dumps(sysconfig.get_path('purelib')))"
     purelib = [str(python), "-I", "-c", code]
     try:
-        _child_stdout([sys.executable, "-m", "venv", str(env)])
-        _child_stdout(pip)
+        if pinned:
+            _child_stdout([sys.executable, "-m", "venv", str(env)])
+            _child_stdout(pip)
+        else:  # nothing to install, and adding pip takes most of the build
+            _child_stdout([sys.executable, "-m", "venv", "--without-pip", str(env)])
         site = json.loads(_child_stdout(purelib))
     except subprocess.CalledProcessError as exc:
         stderr = _tail(evidence.without_home(exc.stderr))

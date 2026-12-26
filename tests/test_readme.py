@@ -1,13 +1,19 @@
 """Tests that README.md stays aligned with built-in adapters, playbooks, and CLI commands."""
 
 import json
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Any, cast
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 JSON_BLOCK_RE = re.compile(r"```json\s*\n(.*?)\n```", re.DOTALL)
+BASH_BLOCK_RE = re.compile(r"```bash\n(.*?)\n```", re.DOTALL)
 PLAYBOOK_JSON_RE = re.compile(r"```json [^\n]+\n(.*?)\n```", re.DOTALL)
 GOLDEN_PATH_RE = re.compile(r"tests/golden/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 
@@ -75,3 +81,35 @@ def test_readme_lists_exact_flat_playbook_input_files() -> None:
 
     for rel_path in GOLDEN_PATH_RE.findall(text):
         assert (ROOT / rel_path).exists(), f"README.md references missing path {rel_path!r}"
+
+
+def data_root(words: list[str]) -> str | None:
+    return words[words.index("--data-root") + 1] if "--data-root" in words else None
+
+
+def test_doctor_builds_the_engines_where_the_client_config_looks_for_them() -> None:
+    text = README.read_text(encoding="utf-8")
+    commands = [line for block in BASH_BLOCK_RE.findall(text) for line in block.splitlines()]
+    doctor = next(line for line in commands if "gta doctor" in line)
+    server = json.loads(JSON_BLOCK_RE.findall(text)[0])["mcpServers"]["gta"]
+
+    assert data_root(doctor.split("#")[0].split()) == data_root(server["args"])
+
+
+@pytest.mark.skipif(shutil.which("sh") is None, reason="needs a POSIX shell")
+def test_the_mod_commands_work_in_an_empty_home(tmp_path: Path) -> None:
+    blocks: list[str] = BASH_BLOCK_RE.findall(README.read_text(encoding="utf-8"))
+    block = next(block for block in blocks if "docs/examples/mods/lcoe" in block)
+    # test_example_mod.py runs the real `gta check`; here it only has to be given the copied mod.
+    script = 'gta() { test "$1" = check && test -f "$2/adapter.yaml"; }\n' + block
+
+    result = subprocess.run(
+        ["sh", "-ec", script],
+        cwd=ROOT,
+        env={**os.environ, "HOME": tmp_path.as_posix()},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
