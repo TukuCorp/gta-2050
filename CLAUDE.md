@@ -14,10 +14,19 @@ Install once: `uv venv .venv` then `uv pip install --python .venv --require-hash
 | pyright strict | `.venv/Scripts/pyright --pythonpath .venv/Scripts/python.exe` | type errors; silence a third-party typing gap only on its line, by rule name |
 | vulture | `.venv/Scripts/vulture hub adapters scripts tests views --min-confidence 80` | dead code |
 | import-linter | `PYTHONPATH="adapters/pysam;adapters/reopt-api;adapters/opendss-hca;adapters/pandapower-n1;adapters/pvlib;adapters/windpowerlib" .venv/Scripts/lint-imports` (`:` on Linux) | the hub importing an adapter, adapters importing each other |
-| deptry | `.venv/Scripts/deptry .`, then in `adapters/pysam`: `../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM` | imports missing from the pins, pins nothing uses; each adapter against its own `requirements.in` |
+| deptry | `.venv/Scripts/deptry .`, plus each adapter line below | imports missing from the pins, pins nothing uses; each adapter against its own `requirements.in` |
 | PR size | CI only | warns above ~400 changed lines (lock files excluded) |
 
-- import-linter enforces "the hub never imports an adapter" (ADR 0010) and "adapters never import each other". Add each new adapter package to `root_packages`, the hub's forbidden list, the independence contract, and the `PYTHONPATH` in CI and above.
+```bash
+(cd adapters/pysam && ../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM)
+(cd adapters/reopt-api && ../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_reopt_api)
+(cd adapters/opendss-hca && ../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_opendss_hca --package-module-name-map dss-python=dss)
+(cd adapters/pandapower-n1 && ../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_pandapower_n1)
+(cd adapters/pvlib && ../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_pvlib)
+(cd adapters/windpowerlib && ../../.venv/Scripts/deptry . --requirements-files requirements.in --known-first-party gta_windpowerlib)
+```
+
+- import-linter enforces "the hub never imports an adapter" (ADR 0010) and "adapters never import each other". Add each new Python adapter to `root_packages`, the hub's forbidden list, the independence contract, and the `PYTHONPATH` and per-adapter `deptry` lines in CI and above; `tests/test_repo_rules.py` names any place that lacks one.
 - Widen `adapters scripts tests` in these commands to each new top-level package as it lands.
 - Tool versions are hash-pinned in `requirements-dev.txt` (ADR 0008). A new tool, runtime dependency or test dependency needs an ADR.
 

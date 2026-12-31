@@ -1,6 +1,10 @@
 import re
 import subprocess
+import tomllib
 from pathlib import Path
+from typing import Any
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_LINES = 1000
@@ -203,3 +207,79 @@ def test_the_hub_stays_within_its_line_budget() -> None:
     )
 
     assert lines <= HUB_BUDGET
+
+
+PYTHON_RUNTIMES = {"python", "hosted-api"}
+PYTHONPATH_VALUE = re.compile(r"""PYTHONPATH\s*[:=]\s*["']?([^"'\s`]+)""")
+DEPTRY_LINE = re.compile(
+    r"^\s*\(cd adapters/([a-z0-9-]+)\s+&&\s+\S*deptry \."
+    r" --requirements-files requirements\.in --known-first-party ([A-Za-z0-9_]+)(?=\s|\)).*\)\s*$"
+)
+
+
+def _python_adapters() -> dict[str, str]:
+    adapters: dict[str, str] = {}
+    for path in sorted((ROOT / "adapters").glob("*/adapter.yaml")):
+        manifest: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if manifest["runtime"]["kind"] in PYTHON_RUNTIMES:
+            adapters[path.parent.name] = manifest["command"][2]
+    return adapters
+
+
+def _missing_from_shell_lists(rel_path: str, adapters: dict[str, str]) -> list[str]:
+    lines = [
+        line
+        for line in (ROOT / rel_path).read_text(encoding="utf-8").splitlines()
+        if not line.lstrip().startswith("#")
+    ]
+    pythonpath = {
+        entry
+        for line in lines
+        if (match := PYTHONPATH_VALUE.search(line))
+        for entry in re.split(r"[:;]", match.group(1))
+    }
+    deptry_pairs = {
+        (match.group(1), match.group(2)) for line in lines if (match := DEPTRY_LINE.match(line))
+    }
+    missing = [
+        f"{rel_path} PYTHONPATH: {name}"
+        for name in adapters
+        if f"adapters/{name}" not in pythonpath
+    ]
+    missing += [
+        f"{rel_path} deptry lines: {name}"
+        for name, pkg in adapters.items()
+        if (name, pkg) not in deptry_pairs
+    ]
+    return missing
+
+
+def test_every_python_adapter_is_listed_in_the_import_and_deptry_checks() -> None:
+    adapters = _python_adapters()
+    assert adapters
+
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    importlinter: dict[str, Any] = pyproject["tool"]["importlinter"]
+    contracts: dict[str, dict[str, Any]] = {c["name"]: c for c in importlinter["contracts"]}
+    pyproject_lists: list[tuple[str, list[str]]] = [
+        ("root_packages", importlinter["root_packages"]),
+        (
+            "forbidden_modules (the hub never imports an adapter)",
+            contracts["the hub never imports an adapter"]["forbidden_modules"],
+        ),
+        (
+            "modules (adapters never import each other)",
+            contracts["adapters never import each other"]["modules"],
+        ),
+    ]
+
+    missing = [
+        f"pyproject.toml {label}: {name} ({pkg})"
+        for label, entries in pyproject_lists
+        for name, pkg in adapters.items()
+        if pkg not in entries
+    ]
+    for rel_path in (".github/workflows/ci.yml", "CLAUDE.md"):
+        missing += _missing_from_shell_lists(rel_path, adapters)
+
+    assert missing == [], f"register every Python adapter in every lint list: {missing}"
