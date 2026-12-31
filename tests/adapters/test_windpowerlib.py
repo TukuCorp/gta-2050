@@ -11,8 +11,9 @@ from typing import Any
 
 import pytest
 
+from hub.envs import adapter_python
 from hub.loader import load_adapter, schema_error, spec_schema
-from hub.runner import Runner, adapter_python
+from hub.runner import Runner
 from hub.staging import with_defaults
 
 ROOT = Path(__file__).resolve().parents[2]

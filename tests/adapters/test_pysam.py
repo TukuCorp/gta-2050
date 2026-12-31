@@ -14,8 +14,9 @@ from mcp import Client
 from typer.testing import CliRunner
 
 from hub.cli import app
+from hub.envs import adapter_python
 from hub.loader import load_adapter, schema_error, spec_schema
-from hub.runner import Runner, adapter_python
+from hub.runner import Runner
 from hub.server import build_server
 from hub.staging import with_defaults
 from tests.conformance.conftest import record_pass

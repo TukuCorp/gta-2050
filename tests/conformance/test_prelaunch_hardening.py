@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from hub import evidence, runner, runs, staging
+from hub import envs, evidence, runner, runs, staging
 from hub.loader import Adapter, LoadError, load_adapter
 from hub.runs import InputError, RunError
 from tests.conformance.conftest import copy_echo, record_pass
@@ -25,7 +25,7 @@ def test_doctor_refuses_a_mod_edited_after_startup(tmp_path: Path) -> None:
     (mod_folder / "tampered.txt").write_text("changed", encoding="utf-8")
 
     with pytest.raises(RunError, match="changed since it was loaded"):
-        runner.engine_version(mod, data_root)
+        envs.engine_version(mod, data_root)
 
 
 @pytest.mark.parametrize("alias", ["INPUT.JSON", "input.json.", "Evidence.JSON.."])
@@ -51,13 +51,13 @@ def test_build_env_handles_venv_failure_without_type_error(tmp_path: Path) -> No
     # A failing `python -m venv` must raise RunError, never TypeError from bytes stderr.
     data_root = tmp_path / "data"
     adapter = load_adapter(copy_echo(tmp_path / "echo"))
-    envs = data_root / "envs"
-    envs.mkdir(parents=True)
+    envs_dir = data_root / "envs"
+    envs_dir.mkdir(parents=True)
     # A plain file at envs/<name> is ignored by shutil.rmtree and makes `python -m venv` fail.
-    (envs / adapter.manifest["name"]).write_text("blocker", encoding="utf-8")
+    (envs_dir / adapter.manifest["name"]).write_text("blocker", encoding="utf-8")
 
     with pytest.raises(RunError, match="building its environment failed"):
-        runner.adapter_python(adapter, data_root)
+        envs.adapter_python(adapter, data_root)
 
 
 @pytest.mark.parametrize(
@@ -100,13 +100,13 @@ def test_a_non_ascii_data_root_and_pip_config_still_build_an_environment(
     # An empty lock file would skip pip.
     (folder / "requirements.lock").write_text("# no packages\n", encoding="utf-8")
 
-    assert runner.adapter_python(load_adapter(folder), tmp_path / "José").is_file()
+    assert envs.adapter_python(load_adapter(folder), tmp_path / "José").is_file()
 
 
 def test_an_adapter_with_an_empty_lock_gets_an_environment_without_pip(
     echo: Adapter, tmp_path: Path
 ) -> None:
-    python = runner.adapter_python(echo, tmp_path)
+    python = envs.adapter_python(echo, tmp_path)
 
     pip = subprocess.run([python, "-I", "-m", "pip", "--version"], capture_output=True, text=True)
     assert pip.returncode != 0
@@ -136,14 +136,14 @@ def test_build_child_pins_utf8_stdio(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PYTHONUTF8", "0")
     monkeypatch.delenv("PYTHONIOENCODING", raising=False)
 
-    out = runner._child_stdout(  # pyright: ignore[reportPrivateUsage]
+    out = envs._child_stdout(  # pyright: ignore[reportPrivateUsage]
         [sys.executable, "-c", "import os; print(os.environ.get('PYTHONIOENCODING', ''))"]
     )
     assert out.strip() == "utf-8"
 
     home = str(Path.home())
     with pytest.raises(subprocess.CalledProcessError) as exc_info:
-        runner._child_stdout(  # pyright: ignore[reportPrivateUsage]
+        envs._child_stdout(  # pyright: ignore[reportPrivateUsage]
             [
                 sys.executable,
                 "-c",
@@ -163,14 +163,14 @@ def test_build_env_turns_bad_purelib_output_into_run_error(
     def fake_child(argv: list[str]) -> str:
         return bad_output if "-c" in argv else ""
 
-    monkeypatch.setattr(runner, "_child_stdout", fake_child)
+    monkeypatch.setattr(envs, "_child_stdout", fake_child)
 
     with pytest.raises(RunError, match="building its environment failed"):
-        runner.adapter_python(adapter, tmp_path / "data")
+        envs.adapter_python(adapter, tmp_path / "data")
 
 
 def test_adapter_argv_enables_utf8_mode(echo: Adapter) -> None:
-    argv = runner._python_argv(echo, Path(sys.executable), ["version"])  # pyright: ignore[reportPrivateUsage]
+    argv = envs.python_argv(echo, Path(sys.executable), ["version"])
     assert argv[1:4] == ["-I", "-X", "utf8"]
 
 

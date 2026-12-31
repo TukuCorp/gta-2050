@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from hub import evidence
+from hub.envs import engine_version
 from hub.loader import Adapter
-from hub.runner import engine_version
 from hub.runs import RunError
 
 MIN_PYTHON = (3, 11)
