@@ -905,3 +905,9 @@ Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
 - Both adapters move from wrapped to certified. Neither playbook needs a key or Docker.
 - `pysam` prices every plant with SAM's solar defaults. SAM's wind defaults have no reserve for new inverters. In a separate check (10 MW at a flat 32 % capacity factor, 16 million USD, 7 cents per kWh), that reserve alone lowered the owner's return from 10.5 % to 8.1 % and raised the target price by 4 %, so the wind chain sets it to 0.
 - One solar default stays in the wind price: cash cover on the debt of 1.3, where SAM's wind default is 1.4. It moves the price by 0.6 %, and the playbook tells the user.
+
+## 2026-12-31 · Adapter registration test, a true open list, engine environments apart (#9, #2)
+Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
+- [x] One test names every list that forgot an adapter: import rules, `PYTHONPATH` and deptry lines in CI and `CLAUDE.md`. It found five adapters missing from the deptry commands in `CLAUDE.md`
+- [ ] Check the 25 open boxes above against merged pull requests, tags and code, and close the finished ones
+- [ ] Engine environments in their own hub module, as a pull request for Tung to merge: it touches `hub/`
