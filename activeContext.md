@@ -911,6 +911,6 @@ Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
 Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
 - [x] One test names every list that forgot an adapter: import rules, `PYTHONPATH` and deptry lines in CI and `CLAUDE.md`. It found five adapters missing from the deptry commands in `CLAUDE.md`
 - [x] Check the 25 open boxes above against merged pull requests, tags and code, and close the finished ones: 21 were done, one was done in part and is now split, three stay open
-- [ ] Engine environments in their own hub module, as a pull request for Tung to merge: it touches `hub/`
+- [x] Engine environments in their own hub module, `hub/envs.py`, and a rule that the doctor never imports the runner, as a pull request for Tung to merge: it touches `hub/`. The hub goes from 2,190 to 2,192 lines
 
 "Early PR" in the notes above means a pull request from before the repo went public on 2026-12-17. Four older items are still open: an outside reviewer for the Evidence schema (#8), two monthly catalog cycles, and two that Tung put off with no date (V3-1 and a named practitioner).

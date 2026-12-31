@@ -83,3 +83,9 @@ name = "the report never imports the runner"
 type = "forbidden"
 source_modules = ["hub.report"]
 forbidden_modules = ["hub.runner"]
+
+[[tool.importlinter.contracts]]
+name = "the doctor never imports the runner"
+type = "forbidden"
+source_modules = ["hub.doctor"]
+forbidden_modules = ["hub.runner"]

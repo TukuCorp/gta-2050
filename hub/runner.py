@@ -1,9 +1,6 @@
-"""Run an adapter: its own environment, an isolated interpreter, an allowlisted environment and
-no shell (threat model T1, T3 and T13), then write its Evidence record."""
+"""Run an adapter with no shell (T1, T3, T13) and write its Evidence record."""
 
-import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -14,130 +11,25 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from hub import evidence, runs
-from hub.launch import basic_env, launch
+from hub import envs, evidence, runs
+from hub.launch import launch
 from hub.loader import Adapter, refusal, schema_error, spec_schema
 from hub.runs import InputError, RunError
 from hub.staging import stage_inputs
 
-LOCK = "requirements.lock"
-# Room for the hub's own words before the Evidence limit.
-STDERR_TAIL = 3000
-VERSION_TIMEOUT = 60
-# An engine version is a short label; more is noise (T14).
-VERSION_LIMIT = 200
+if sys.platform == "linux":
+    import os  # pyright on Windows calls a plain import unused
+
 # Engines are CPU-bound and an agent rarely needs more in flight at once.
 WORKERS = 4
 # "nobody", where the invoking user cannot be mapped into the container (spec/README.md).
 NOBODY = "65534:65534"
-_ENV_LOCKS: dict[str, threading.Lock] = {}
 
 
 @dataclass(frozen=True)
 class Run:
     folder: Path
     evidence: dict[str, Any]
-
-
-def _tail(text: str) -> str:
-    return text.strip()[-STDERR_TAIL:] or "nothing on stderr"
-
-
-def adapter_python(adapter: Adapter, data_root: Path) -> Path:
-    """The adapter's interpreter, rebuilt when its lock, its folder or the hub's Python changes."""
-    # Background runs of one adapter share its environment, so only one may build it.
-    with _ENV_LOCKS.setdefault(adapter.manifest["name"], threading.Lock()):
-        return _build_env(adapter, data_root)
-
-
-def _child_stdout(argv: list[str]) -> str:
-    """A build step's stdout. UTF-8 stdio without forcing UTF-8 mode on pip's system config."""
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    return subprocess.run(
-        argv, check=True, capture_output=True, env=env, encoding="utf-8", errors="replace"
-    ).stdout
-
-
-def _build_env(adapter: Adapter, data_root: Path) -> Path:
-    name = adapter.manifest["name"]
-    lock = adapter.folder / LOCK
-    if not lock.is_file():
-        raise RunError(f"{name}: no {LOCK} in the adapter folder")
-    pinned = lock.read_bytes()
-    env = data_root / "envs" / name
-    python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    stamp = env / "gta-env.json"
-    wanted = {
-        "lock_sha256": hashlib.sha256(pinned).hexdigest(),
-        "folder": str(adapter.folder.resolve()),
-        "python": sys.version,
-    }
-    try:
-        if python.is_file() and json.loads(stamp.read_text(encoding="utf-8")) == wanted:
-            return python
-    except (OSError, ValueError):
-        pass
-    shutil.rmtree(env, ignore_errors=True)
-    pip = [str(python), "-m", "pip", "install", "--quiet", "--disable-pip-version-check"]
-    pip += ["--require-hashes", "--only-binary=:all:", "-r", str(lock)]
-    # As ASCII JSON, so the path survives whichever encoding the -I child prints in.
-    code = "import json, sysconfig; print(json.dumps(sysconfig.get_path('purelib')))"
-    purelib = [str(python), "-I", "-c", code]
-    try:
-        if pinned:
-            _child_stdout([sys.executable, "-m", "venv", str(env)])
-            _child_stdout(pip)
-        else:  # nothing to install, and adding pip takes most of the build
-            _child_stdout([sys.executable, "-m", "venv", "--without-pip", str(env)])
-        site = json.loads(_child_stdout(purelib))
-    except subprocess.CalledProcessError as exc:
-        stderr = _tail(evidence.without_home(exc.stderr))
-        raise RunError(f"{name}: building its environment failed: {stderr}") from exc
-    except ValueError as exc:
-        raise RunError(f"{name}: building its environment failed: invalid purelib output") from exc
-    if not isinstance(site, str) or not site:
-        raise RunError(f"{name}: building its environment failed: purelib printed {site!r}")
-    # How adapter code reaches sys.path under -I, which still reads .pth files (ADR 0011).
-    Path(site, f"gta_{name}.pth").write_text(wanted["folder"], encoding="utf-8")
-    stamp.write_text(json.dumps(wanted), encoding="utf-8")
-    return python
-
-
-def engine_version(adapter: Adapter, data_root: Path) -> str:
-    """The adapter's `version` command, in its own environment and launched like a run (T13).
-
-    Raises RunError, with secrets and the home path removed, when that fails.
-    """
-    name = adapter.manifest["name"]
-    secrets = _secrets(adapter)
-    redact = evidence.Redactor(secrets.values())
-    try:
-        if (refused := refusal(adapter, data_root)) is not None:
-            raise RunError(refused)
-        python = adapter_python(adapter, data_root)
-        if (refused := refusal(adapter, data_root)) is not None:
-            raise RunError(refused)
-        argv = _python_argv(adapter, python, ["version"])
-        proc = launch(argv, _child_env(secrets, python), python.parent, VERSION_TIMEOUT)
-    except subprocess.TimeoutExpired as exc:
-        raise RunError(f"{name}: `version` passed its {VERSION_TIMEOUT} s timeout") from exc
-    # An unwritable data root or a broken interpreter is a failed check, not a crash; pip output
-    # can echo an index URL that carries a secret.
-    except (RunError, OSError) as exc:
-        raise RunError(redact.error(str(exc))) from exc
-    stderr = _tail(redact.error(proc.stderr))
-    try:
-        version = json.loads(proc.stdout)["engine_version"]
-    except (ValueError, KeyError, TypeError) as exc:
-        raise RunError(f"{name}: `version` printed no engine version: {stderr}") from exc
-    if proc.returncode != 0:
-        raise RunError(f"{name}: `version` exited with code {proc.returncode}: {stderr}")
-    return redact.error(str(version))[:VERSION_LIMIT]
-
-
-def _python_argv(adapter: Adapter, python: Path, args: list[str]) -> list[str]:
-    """The adapter's command under its own `python -I -X utf8` (T13; UTF-8 `.pth` on 3.11)."""
-    return [str(python), "-I", "-X", "utf8", *adapter.manifest["command"][1:], *args]
 
 
 def docker_argv(
@@ -178,31 +70,18 @@ def container_path(file: dict[str, str]) -> str:
     return f"/inputs/{file['sha256']}/{PurePosixPath(file['path']).name}"
 
 
-def _secrets(adapter: Adapter) -> dict[str, str]:
-    names = [secret["env"] for secret in adapter.manifest.get("secrets", [])]
-    return {name: os.environ[name] for name in names if name in os.environ}
-
-
-def _child_env(secrets: dict[str, str], program: Path) -> dict[str, str]:
-    """An allowlist: OS basics plus the declared secrets."""
-    env = basic_env()
-    env["PATH"] = str(program.parent)
-    return env | secrets
-
-
 def _command(pending: "Pending", secrets: dict[str, str]) -> tuple[list[str], dict[str, str]]:
     """The run's argv and environment: the adapter's own `python -I`, or the docker line."""
-    adapter, folder, run_type = pending.adapter, pending.folder, pending.spec["name"]
-    args = ["run", "--run-type", run_type, "--input", runs.INPUT, "--out"]
+    adapter, folder = pending.adapter, pending.folder
+    args = ["run", "--run-type", pending.spec["name"], "--input", runs.INPUT, "--out"]
     if adapter.manifest["runtime"]["kind"] != "docker":
-        python = adapter_python(adapter, pending.data_root)
-        return _python_argv(adapter, python, [*args, str(folder)]), _child_env(secrets, python)
-    docker = shutil.which("docker")
-    if docker is None:
+        py = envs.adapter_python(adapter, pending.data_root)
+        return envs.python_argv(adapter, py, [*args, str(folder)]), envs.child_env(secrets, py)
+    if (docker := shutil.which("docker")) is None:
         raise RunError(f"{adapter.manifest['name']}: docker is not on PATH")
     used = pending.used[1:]  # the staged files; the first entry is the run's own input.json
     argv = docker_argv(adapter, folder, pending.data_root, used, list(secrets), [*args, "/run"])
-    return [docker, *argv[1:]], _child_env(secrets, Path(docker))
+    return [docker, *argv[1:]], envs.child_env(secrets, Path(docker))
 
 
 def _result_problem(
@@ -242,10 +121,6 @@ class Pending:
     used: list[dict[str, str]]
     lineage: list[str]
 
-    @property
-    def run_id(self) -> str:
-        return self.folder.name
-
 
 def run_type_spec(adapter: Adapter, run_type: str) -> dict[str, Any]:
     spec = next((rt for rt in adapter.manifest["run_types"] if rt["name"] == run_type), None)
@@ -257,8 +132,7 @@ def run_type_spec(adapter: Adapter, run_type: str) -> dict[str, Any]:
 def _complete(pending: Pending) -> Run:
     """Run the engine to completion and write the Evidence record; every outcome is a Run."""
     adapter, spec, folder = pending.adapter, pending.spec, pending.folder
-    run_type = spec["name"]
-    secrets = _secrets(adapter)
+    secrets = envs.declared_secrets(adapter)
     redact = evidence.Redactor(secrets.values())
     started_at = evidence.now()
 
@@ -266,8 +140,8 @@ def _complete(pending: Pending) -> Run:
         record = evidence.record(
             adapter,
             redact,
-            run_id=pending.run_id,
-            run_type=run_type,
+            run_id=folder.name,
+            run_type=spec["name"],
             started_at=started_at,
             output=output,
             error=error,
@@ -292,8 +166,8 @@ def _complete(pending: Pending) -> Run:
         if adapter.manifest["runtime"]["kind"] == "docker":  # the container outlives its CLI
             subprocess.run([argv[0], "kill", f"gta-{folder.name}"], env=env, capture_output=True)
         return ended(None, f"the adapter passed its {timeout} s timeout")
-    # Redacted before _tail cuts it, so no part of a secret survives the cut.
-    stderr = _tail(redact.error(proc.stderr))
+    # Redacted before tail cuts it, so no part of a secret survives the cut.
+    stderr = envs.tail(redact.error(proc.stderr))
     if proc.returncode != 0:
         return ended(None, f"the adapter crashed: {stderr}")
     try:
@@ -336,8 +210,7 @@ class Runner:
         Validating and staging the inputs is fast, so an MCP call can wait for it. Raises
         InputError or RunError, before any run folder exists, when the request is rejected.
         """
-        name = adapter.manifest["name"]
-        request = (name, run_type, inputs, list(derived_from))
+        request = (adapter.manifest["name"], run_type, inputs, list(derived_from))
         with self._lock:
             if key is not None and key in self._keys:
                 first, run_id = self._keys[key]
@@ -356,10 +229,10 @@ class Runner:
             lineage = list(dict.fromkeys([*derived_from, *staged.derived_from]))
             used = [own_input, *staged.used]
             pending = Pending(adapter, spec, self.data_root, self.checks, folder, used, lineage)
-            self._runs[pending.run_id] = self._pool.submit(_complete, pending)
+            self._runs[folder.name] = self._pool.submit(_complete, pending)
             if key is not None:
-                self._keys[key] = (request, pending.run_id)
-            return pending.run_id
+                self._keys[key] = (request, folder.name)
+            return folder.name
 
     def status(self, run_id: str) -> str:
         future = self._runs.get(run_id)
@@ -371,8 +244,7 @@ class Runner:
 
     def record(self, run_id: str) -> dict[str, Any]:
         """A finished run's Evidence record, including runs from an earlier process."""
-        future = self._runs.get(run_id)
-        if future is None:
+        if (future := self._runs.get(run_id)) is None:
             return runs.record(run_id, self.data_root)
         if not future.done():
             raise InputError(f"run {run_id} has not finished; get_run_status shows its progress")
@@ -380,14 +252,12 @@ class Runner:
 
     def wait(self, run_id: str) -> Run:
         """Block until a run started here finishes."""
-        future = self._runs.get(run_id)
-        if future is None:
+        if (future := self._runs.get(run_id)) is None:
             raise InputError(f"run {run_id} was not started by this hub")
         return self._finished(run_id, future)
 
     @staticmethod
     def _finished(run_id: str, future: Future[Run]) -> Run:
-        exc = future.exception()  # waits for the run
-        if exc is not None:
+        if (exc := future.exception()) is not None:  # waits for the run
             raise RunError(f"the hub failed while running {run_id}: {exc}") from exc
         return future.result()

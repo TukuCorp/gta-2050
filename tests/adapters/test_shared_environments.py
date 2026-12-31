@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from hub import runner
+from hub import envs
 from hub.loader import BUILT_IN, load_adapter
 from tests.adapters.conftest import shared_root
 
@@ -43,12 +43,12 @@ def test_a_second_session_does_not_install_an_engine_again(
     adapter = load_adapter(BUILT_IN / "reopt-api")
     with shared_root(tmp_path / "root") as root:
         assert root is not None
-        built = runner.adapter_python(adapter, root)
+        built = envs.adapter_python(adapter, root)
 
     def no_install(argv: list[str]) -> str:
         raise AssertionError(f"built again: {argv}")
 
-    monkeypatch.setattr(runner, "_child_stdout", no_install)
+    monkeypatch.setattr(envs, "_child_stdout", no_install)
     with shared_root(tmp_path / "root") as root:
         assert root is not None
-        assert runner.adapter_python(adapter, root) == built
+        assert envs.adapter_python(adapter, root) == built

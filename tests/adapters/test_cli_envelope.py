@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from hub.envs import adapter_python
 from hub.loader import Adapter, load_adapter, schema_error, spec_schema
-from hub.runner import adapter_python
 
 ROOT = Path(__file__).resolve().parents[2]
 ENV_ALLOWLIST = ("PATH", "SYSTEMROOT", "TEMP", "TMP", "HOME", "USERPROFILE", "LANG", "LC_ALL")
