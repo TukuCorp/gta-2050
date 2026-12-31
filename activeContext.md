@@ -87,7 +87,7 @@ Goal: land the community files DEC-017, DEC-022 and DEC-024 require, closing ste
 
 - [x] Branch `docs/7-community-files`; add a failing repo-rule test listing the required files
 - [x] Add the missing `SUPPORT.md`; review the drafts for CON-001 (no client names, no country-specific material)
-- [ ] Run the tests and hooks, commit (with the #6 notes left on main), push, PR, merge
+- [x] Run the tests and hooks, commit (with the #6 notes left on main), push, PR, merge. Done: early PR #11, 2026-11-14.
 - [x] Mark step 0 done in `docs/game-plan.html` and republish the artifact
 
 ## 2026-11-14 · #12 Step 1: close the evidence questions (Q-003, Q-006)
@@ -316,7 +316,7 @@ Tung asked to finish what was pending, then the next two steps (#36, #37). Pendi
   - [x] /simplify (4 angles; fixed: `input.json` literal in runner and added to the rule, one `runs.folder`, one `raw_file` instead of two hash checks, `create` builds one dict; skipped: a run handle that hides the folder (with candidate 2), moving `InputError` to loader, an AST-based rule, the pre-existing double read of an earlier record, renames and import style)
   - [x] /code-review (medium): 4 nits, all fixed (run id back in raw-file errors, the rule scans `hub/**`, shadowing locals renamed); no doc pins the old wording
 - [x] PR #56 merged (be240f5); CI 4/4 green
-- [ ] Tag `v0.1.0-alpha.1` (#57): exit test `test_an_mcp_client_drives_the_run` and 52 conformance tests pass on main; game plan marks M1 done and ticks the conformance gate item (T1–T5, T7–T9, T13, T14 tested)
+- [x] Tag `v0.1.0-alpha.1` (#57): exit test `test_an_mcp_client_drives_the_run` and 52 conformance tests pass on main; game plan marks M1 done and ticks the conformance gate item (T1–T5, T7–T9, T13, T14 tested). Done: tag v0.1.0-alpha.1 on 39e5f31, 2026-11-20; early PR #58.
 
 ### Review (#55)
 226 tests pass, 1 skipped; pyright, ruff, vulture clean. Hub at 1,370 lines (+33 for the new module's header, imports and constants), 130 under budget. No behaviour change except clearer raw-result error text.
@@ -329,11 +329,11 @@ Tung said "Proceed" after the alpha tag; candidate 2 goes before M2 because M2's
 - [x] `hub/runner.py`: `Runner` owns pool, futures, idempotency keys and lock; `start`/`status`/`record`/`wait`; `execute_run` deleted, `_prepare`/`_complete` private; key reuse and unfinished runs are `InputError`, a hub crash `RunError`
 - [x] `hub/server.py`: tool definitions, adapter lookup and the tool-error mapping only
 - [x] Enforcement: prove pyright's `reportPrivateUsage` fails on a scratch import of `_prepare`
-- [ ] All checks, /simplify, /code-review (medium), PR, merge
+- [x] All checks, /simplify, /code-review (medium), PR, merge. Done: early PR #60, 2026-11-20.
   - Proven: a scratch `from hub.runner import _prepare` in `hub/server.py` fails pyright with `reportPrivateUsage`
 - [x] /simplify (4 angles; fixed: dropped the per-folder `Runner` cache in the echo helper (it never hit and kept pools alive), one data root on the runner, the adapter lookup raises `InputError` inside the tool-error boundary; skipped: the lock around staging and in-memory finished runs and keys (ADR 0014, #35), a shared start-and-wait test helper (two callers), one decorator for every tool's errors (review candidate 4))
 - [x] /code-review (medium): 5 nits; fixed 1 (this checklist); 2 false positives (pool threads exit once a `Runner` is garbage: 0 left after 15 runs; an environment `RunError` is already a failed run in `_complete`, never wrapped); skipped Runner-level duplicates of the MCP idempotency and crash tests (the higher level already covers them) and keeping a second `data_root` on `Hub`
-- [ ] PR, merge
+- [x] PR, merge. Done: early PR #60, 2026-11-20.
 
 ### Review (#59)
 226 tests pass, 1 skipped; ruff, pyright strict, vulture, import-linter, deptry clean. Hub 1,370 → 1,368 lines. `hub/server.py` lost its pool, futures, keys and lock; every test now starts runs through `Runner.start`, the path `start_run` takes.
@@ -343,8 +343,8 @@ Tung said "Proceed" after the alpha tag; candidate 2 goes before M2 because M2's
 Tung said "Proceed" after #59. Calls on 2026-11-20: PySAM takes REopt's generation through a file plus a JSON pointer; REopt is tested as golden halves plus a weekly live run; the Process Run Crate goes beside every report.
 
 - [x] Split into #61–#67; plan section "M2: PPA flagship"
-- [ ] Plan PR, merge; game plan + artifact
-- [ ] M2.1 (#61) REopt API adapter
+- [x] Plan PR, merge; game plan + artifact. Done: early PR #68, 2026-11-20.
+- [x] M2.1 (#61) REopt API adapter. Done: early PR #69, 2026-11-20.
 
 ### M2.1 (#61), branch `feat/61-reopt-adapter`, merged as #69 (eb2e1f4)
 - [x] `scripts/synthetic_site_profiles.py` → `tests/golden/reopt-api/load_8760_kw.csv`, `tou_rates_8760.csv` (CC0, byte-identical on re-run); `onsite_ppa.input.json`
@@ -475,7 +475,7 @@ Tung, 2026-11-22: Docker work is built and tested in CI only (no Docker on this 
 - [x] `hub/runner.py`: `docker_argv` (spec line, `--name gta-<run>`, per-file read-only `/inputs` mounts, secrets by name), `container_path`, `_command`; start() writes container paths; the "#40" refusal is gone
 - [x] Fresh reviewer (sonnet): timed-out container kept running → `docker kill`; root hub → refused; duplicate mounts → deduped
 - [x] Hub 1,743 (ADR 0020: ~1,800). Checks green, 282 passed locally
-- [ ] PR, merge
+- [x] PR, merge. Done: early PR #114, 2026-11-22.
 - Left for #109: doctor's Docker engine check and one real container run in CI (both need the image)
 
 ## 2026-11-23 · #110 (part): fixture source rule, branch `test/110-fixture-source-rule`
@@ -494,7 +494,7 @@ Executed by agy (Gemini 4 Neon High) in a Herdr pane; the orchestrator briefed, 
 - [x] Orchestrator verified the base digest, the trisk commit and the snapshot URL against the registries
 - [x] Fresh reviewer (sonnet): 3 important (a dash version would fail the build, an unpinned `# syntax=` image, install calls outside the lock block passed T11), 2 nits (ADR wording, licence notes): rework 1 fixed all; skipped a transitive lock file, a tarball checksum and an apt pin
 - [x] 285 passed, 2 skipped; ruff, pyright, vulture clean
-- [ ] PR, CI docker build, merge; then make the GHCR package public and record the digest for #111
+- [x] PR, CI docker build, merge; then make the GHCR package public and record the digest for #111. Done: early PR #116; image public since 2026-12-17; digest in `adapters/pacta/adapter.yaml`.
 - [x] PR #116 merged (4c7108e), CI 5/5; GHCR push needed the org's package creation allowed (Tung, 2026-11-23). Image: `ghcr.io/tukucorp/gta-r-engines@sha256:8d36e57724ef935c070aade6486b1e8c9904949c8161218983490933be64cc62` (private; make public at launch)
 
 ## 2026-11-23 · #110 (rest): CC0 synthetic loan book and scenarios, branch `test/110-synthetic-loan-book`
@@ -503,15 +503,15 @@ Executed by agy (Gemini 4 Neon High); the orchestrator reviews and merges.
 - [x] `scripts/synthetic_loan_book.py` (stdlib, CC0): 20 invented power and automotive borrowers, 3 scenarios; 8 CSVs for r2dii.match/analysis and trisk.model, README maps each to its R argument
 - [x] Fresh reviewer (sonnet) traced both R pipelines at the pinned versions: no important findings. Nit fixed: README names the scenario arguments TRISK needs. Skipped: vocabulary checks on values, cross-platform `pow` (CI on Linux checks the bytes). For #112: asset years end at the default shock year 2030
 - [x] 289 passed, 2 skipped; ruff, pyright, vulture clean
-- [ ] PR, merge (closes #110)
+- [x] PR, merge (closes #110). Done: early PR #117, 2026-11-23.
 
 ## 2026-11-23 · #111 step A: Docker adapters see their folder read-only at `/adapter`, branch `feat/111-adapter-mount`
 Gap found briefing #111: the hub mounted only `/run` and `/inputs`, so a Docker adapter's own code never reached the container. Orchestrator's call: mount the hashed adapter folder read-only at `/adapter` (ADR 0022); rejected baking adapter code into the shared image (a rebuild and digest per change, two copies of the code).
 - [x] Executed by agy (Gemini 4 Neon medium): red test, `docker_argv` mount, spec line, T12 row, ADR 0022. Hub 1,746
 - [x] Orchestrator read the diff: correct and minimal
 - [x] /code-review (medium, 2026-11-27): 1 important (the folder is mounted live, so it can change between the re-hash and `docker run`): the same window as a Python adapter's live import, stated in ADR 0022 rather than staging a copy; nits skipped (comma message naming the mount, the full option-order pin is on purpose)
-- [ ] CI, merge
-- [ ] Step B: `adapters/pacta/` (`Rscript /adapter/...`, manifest image `ghcr.io/tukucorp/gta-r-engines@sha256:8d36e57724ef935c070aade6486b1e8c9904949c8161218983490933be64cc62`, golden test on `tests/golden/pacta/` in CI), delete `spec/examples/pacta.*` (#79), add to import-linter only if it has a Python package
+- [x] CI, merge. Done: early PR #118, 2026-11-27.
+- [x] Step B: `adapters/pacta/` (`Rscript /adapter/...`, manifest image `ghcr.io/tukucorp/gta-r-engines@sha256:8d36e57724ef935c070aade6486b1e8c9904949c8161218983490933be64cc62`, golden test on `tests/golden/pacta/` in CI), delete `spec/examples/pacta.*` (#79), add to import-linter only if it has a Python package. Done: early PR #119, 2026-11-27; the Evidence example stays on purpose.
 
 ## 2026-11-27 · #111 step B: `adapters/pacta/`, branch `feat/111-pacta-adapter`
 Coop run (claude drives, agy peer) in `.coop/pacta-adapter/`. Tung, 2026-11-27: keep going until 30% of the 5-hour quota is left on Claude and agy.
@@ -573,7 +573,7 @@ Coop run (`claude` driver in `t37`, `coop-agy` on Gemini 4 Neon as planner/build
 ## 2026-11-28 · Next steps to 85% weekly quota (#42, #112, #41)
 Tung, 2026-11-28: work on next steps until the Claude weekly quota reaches 85% used (started at 81%).
 - [x] PR #130 (coop log) merged; stale `PR, CI, merge` line for #121 checked off
-- [ ] #112 recorded bank playbook run: blocked here (no Docker or WSL distro on this machine)
+- [x] #112 recorded bank playbook run: blocked here (no Docker or WSL distro on this machine). Done: public PR #15, 2026-12-22: `docs/examples/bank-transition-risk/`.
 - [x] #41 feeder licence: `research/2026-11-28_m5-feeder-licence.md`; IEEE PES states no data licence ("all rights reserved"), recommends a gta-generated CC0 feeder; Tung decides. This corrects the "BSD-3 as shipped with OpenDSS" assumption in the 2026-11-19 sections
 - [x] PR #131: fresh-context review (5 non-blocking findings, all applied), CI 6/6, merged
 
@@ -617,8 +617,8 @@ Tung, 2026-11-30: "review and merge recent PR by agy".
 - [x] #148 audit fixes: CHANGES (lint command failed on Windows); fixed and pushed
 - [x] #149 hub hardening: three review rounds; fixes pushed (`3016b11`)
 - [x] Merged on local checks, Tung's call ("merge now"): #146 `76e9813`, #149 `1ef662a`, #147 `fb925d9`, #148 `f6e1a7d`; merged `main` tree identical to the tested tree
-- [ ] Re-run CI on `main` once Actions can start jobs: Linux tests, Docker adapters, secret and client-name scans have not run on these changes
-- [ ] Follow-up, fresh session: build-child output encoding (pip/venv errors can show a non-ASCII user name), `JSONDecodeError` not caught in `_build_env`, adapter processes without UTF-8 mode, 3.11 `.pth` encoding, secrets in `raw_result` path/media type
+- [x] Re-run CI on `main` once Actions can start jobs: Linux tests, Docker adapters, secret and client-name scans have not run on these changes. Done: CI 5/5 green on main, see the 2026-12-04 section.
+- [x] Follow-up, fresh session: build-child output encoding (pip/venv errors can show a non-ASCII user name), `JSONDecodeError` not caught in `_build_env`, adapter processes without UTF-8 mode, 3.11 `.pth` encoding, secrets in `raw_result` path/media type. Done: early PR #151, see the 2026-12-04 section.
 
 ### Results (2026-11-30, review)
 - Combined tree on Windows, Python 3.13: 372 passed, 12 skipped; ruff, pyright, vulture, import-linter, deptry, gitleaks clean. No Linux or Docker run.
@@ -664,7 +664,7 @@ Tung, 2026-12-06 (AFK, max 7% weekly agy quota burn): automate everything possib
   - `prepare`: exports clean one-commit tree via `git archive`, enforces noreply author and non-empty denylist scan, flips all 8 `TukuCorp/gta` URL files to `TukuCorp/gta-2030`, flips `release-please.yml` (`push: [main]`) and `publish.yml` (`release: [published]`) plus their tests, runs launch tests on the exported tree, and leaves the repo staged with 0 commits for Tung's `git commit -s`
   - `configure-github`: enables Actions PR creation, creates the protected `pypi` environment (`tukumalu`), creates the `main` ruleset (`scan`, `test`, `lint`, resolved threads, no solo-maintainer CODEOWNERS deadlock), enables secret scanning + push protection, and submits `TukuCorp/gta-2030` to Software Heritage Save Code Now
 - [x] Fresh-context review (`flash` subagent): 3 blocking + 4 non-blocking findings, all fixed (disposable fixture repo for CI, solo-maintainer ruleset fix, line lengths, strict typing, UTF-8/LF, relative denylist scan, dry-run test); ruff, pyright strict, vulture, import-linter, deptry, and 14 tests green
-- [ ] Push PR, pass CI, squash-merge, and stage dry-run export at `../gta-2030-launch`
+- [x] Push PR, pass CI, squash-merge, and stage dry-run export at `../gta-2030-launch`. Done: early PR #156; the public export itself is 415c7ed, 2026-12-17.
 
 ## 2026-12-17 · Build in public (ADR 0026)
 Tung, 2026-12-17: make gta a build-in-public project and update the design, plan and workflow to match. Coop run (`claude` driver, `coop-agy` peer on Gemini 4 Neon Medium, full mode).
@@ -690,7 +690,8 @@ Coop run (`claude` driver and checker, `coop-agy` builder). Resumed the vision r
 - [x] Round 3 draft and 12 cards. Tung took the recommended answer on every card
 - [x] `STRATEGY.md` (Vision section) and ADR 0028 for the decisions it revises
 - [x] v0.2 plan (new "Beyond v0.2" section), PRD and game plan brought in line
-- [ ] Follow-ups: CI check for the hub budget (#7); find an outside reviewer for the Evidence schema (#8); a source for catalog health metrics without CC-BY-SA data (#9)
+- [x] Follow-ups: CI check for the hub budget (#7); a source for catalog health metrics without CC-BY-SA data (#9). Done: hub budget test (PR #12) and a catalog source without CC-BY-SA data (ADR 0030, PR #16).
+- [ ] Follow-up: find an outside reviewer for the Evidence schema (#8)
 
 ## 2026-12-21 · #7 Cut pass: the report body moves to a built-in report view
 Tung, 2026-12-21: the #7 cut only (no report-view mods); the hub draws the locked block (answer, mod stamp, limitations note, CSP, crate); the view runs as a child process from `views/report/`.
@@ -707,7 +708,7 @@ Coop run (`claude` driver and builder, `coop-agy` reviewer). One PR per issue; P
 - [x] M7 (#3, #4): a scripted MCP client runs the bank playbook on every PR; the recorded run is in `docs/examples/bank-transition-risk/` and the flagship is beta (PR #15)
 - [x] M9 seed (#9): `catalog/` with 981 tools, 20 of them scored in the Q-006 calibration, from a CC-BY list and each project's own git history (ADR 0030)
 - [x] M8, view half only (#8): report view mods in a sandboxed frame (ADR 0031), PR #17, merged 2026-12-22. Data packs wait for an outside reviewer (V2-3)
-- [ ] Follow-ups on #9: the monthly rebuild job, and the first tool from listed to wrapped
+- [x] Follow-ups on #9: the monthly rebuild job, and the first tool from listed to wrapped. Done: PRs #18 and #21.
 - [x] DSS-Python: ADR 0028's rule for stalled engines does not apply. Its last stable release is from 2024-03-29, but it shipped 0.16.0b2 on 2026-02-26 and its engine, dss_capi, shipped 0.15.0rc1 on 2026-12-15 (decided 2026-12-22)
 
 ## 2026-12-23 · Towards v0.3: the start conditions (#9)
@@ -716,8 +717,8 @@ Tung, 2026-12-23: "Work towards v0.3", unattended, no questions. v0.3 (city and 
 - [x] Start the monthly workflow once by hand after #18 merges, to see it run on GitHub before the first cycle on 2027-01-02
 - [x] Eight GHG engines judged, seven scored (GHGPy's licence is non-commercial); note in `research/2026-12-23_v03-ghg-engines.md`
 - [ ] Two monthly cycles merged (due 2027-01-02 and 2027-02-02)
-- [ ] V3-1 (Tung): does a planned corporate GHG flagship count for fit? `pymrio` scores 9 today and 11 if it does
-- [ ] A named practitioner who wants to cite a GHG report (Tung)
+- [ ] V3-1 (Tung): does a planned corporate GHG flagship count for fit? `pymrio` scores 9 today and 11 if it does. Put off with no date by Tung on 2026-12-25 (`docs/v0.2-plan.html`, 16fcc6e).
+- [ ] A named practitioner who wants to cite a GHG report (Tung). Put off with no date by Tung on 2026-12-25 (`docs/v0.2-plan.html`, 16fcc6e).
 - [x] First tool from listed to wrapped (#9). Held until V3-1: `pandapower` (12) leads today, `pymrio` would serve v0.3. Wrapped 2026-12-24, see the next section
 
 ### Results (2026-12-23)
@@ -772,9 +773,9 @@ Tung, 2026-12-25: audit the whole repo for code and tests that earn nothing, una
 - [x] Fix the adapter bugs found on the way: REopt polls that break, byte order marks, an API key with a line break reaching the record (PR #28)
 - [x] Merge or drop repeated conformance and hub tests (PR #29)
 - [x] Drop repeated adapter and script tests, and test the hub's refusal to write an invalid record (PR #33)
-- [ ] Remove the finished launch script and its tests (PR #30, for Tung: it deletes test files)
-- [ ] Remove unreachable branches from the hub's report table (PR #31, for Tung: it touches `hub/`)
-- [ ] Let a release bump move `mcpb/manifest.json` too (PR #32, for Tung: it changes two existing tests)
+- [x] Remove the finished launch script and its tests (PR #30, for Tung: it deletes test files). Done: merged 2026-12-26 as ea5047d.
+- [x] Remove unreachable branches from the hub's report table (PR #31, for Tung: it touches `hub/`). Done: merged 2026-12-26 as 84681d2.
+- [x] Let a release bump move `mcpb/manifest.json` too (PR #32, for Tung: it changes two existing tests). Done: merged 2026-12-26 as da1d079.
 
 ### Results
 - The six PRs together: 375 lines added, 1,098 removed, check files included. Every golden is unchanged.
@@ -788,7 +789,7 @@ Tung, 2026-12-25: audit the whole repo for code and tests that earn nothing, una
 Tung, 2026-12-25: find what costs the most time in the local checks and fix the top items, unattended. Each change is timed before and after, three runs each.
 - [x] Keep `deptry .` out of the ignored `.coop/` folder (PR #36)
 - [x] Start pandapower three at a time in the refused-grid tests (PR #38)
-- [ ] Build an environment without pip when its lock file is empty (PR #37, for Tung: it touches `hub/`)
+- [x] Build an environment without pip when its lock file is empty (PR #37, for Tung: it touches `hub/`). Done: merged 2026-12-26 as 4ade250.
 
 ### Results
 One Windows machine, shared with other work, so each "after" ran straight after its "before".
@@ -856,7 +857,7 @@ First builds of every Python engine, `pvlib` (#9) included, with a warm pip cach
 ## 2026-12-26 · Last hunt: a new user with only the README (#45, #46)
 Tung, 2026-12-26: go from a clean clone to a first correct result with each adapter that needs no key, measure it, and fix what is costly outside `hub/`, unattended.
 - [x] README: one data root for `gta doctor` and the client config, commands that run as written, where the example inputs are, and a first `pysam` run without a key (#45)
-- [ ] `gta --skill` crashes on Windows when its output is captured (#46): in its own pull request, for Tung to merge because it is in `hub/`
+- [x] `gta --skill` crashes on Windows when its output is captured (#46): in its own pull request, for Tung to merge because it is in `hub/`. Done: PR #48, merged 2026-12-26.
 
 ### Results
 Clean clone, empty home folder and empty caches, on one busy Windows laptop.
@@ -909,5 +910,7 @@ Tung, 2026-12-26: wrap the next tool from the catalog after `pvlib`, unattended.
 ## 2026-12-31 · Adapter registration test, a true open list, engine environments apart (#9, #2)
 Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
 - [x] One test names every list that forgot an adapter: import rules, `PYTHONPATH` and deptry lines in CI and `CLAUDE.md`. It found five adapters missing from the deptry commands in `CLAUDE.md`
-- [ ] Check the 25 open boxes above against merged pull requests, tags and code, and close the finished ones
+- [x] Check the 25 open boxes above against merged pull requests, tags and code, and close the finished ones: 21 were done, one was done in part and is now split, three stay open
 - [ ] Engine environments in their own hub module, as a pull request for Tung to merge: it touches `hub/`
+
+"Early PR" in the notes above means a pull request from before the repo went public on 2026-12-17. Four older items are still open: an outside reviewer for the Evidence schema (#8), two monthly catalog cycles, and two that Tung put off with no date (V3-1 and a named practitioner).
