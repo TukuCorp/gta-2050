@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-import yaml
+from scripts.check_adapters import python_adapters
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_LINES = 1000
@@ -209,53 +209,13 @@ def test_the_hub_stays_within_its_line_budget() -> None:
     assert lines <= HUB_BUDGET
 
 
-PYTHON_RUNTIMES = {"python", "hosted-api"}
-PYTHONPATH_VALUE = re.compile(r"""PYTHONPATH\s*[:=]\s*["']?([^"'\s`]+)""")
-DEPTRY_LINE = re.compile(
-    r"^\s*\(cd adapters/([a-z0-9-]+)\s+&&\s+\S*deptry \."
-    r" --requirements-files requirements\.in --known-first-party ([A-Za-z0-9_]+)(?=\s|\)).*\)\s*$"
-)
+ADAPTER_CHECK_SCRIPT = "scripts/check_adapters.py"
+HAND_TYPED_DEPTRY = re.compile(r"cd adapters/[a-z0-9-]+\s+&&\s+\S*deptry")
+HAND_TYPED_ADAPTER_PYTHONPATH = re.compile(r"PYTHONPATH\s*[:=].*adapters/")
 
 
-def _python_adapters() -> dict[str, str]:
-    adapters: dict[str, str] = {}
-    for path in sorted((ROOT / "adapters").glob("*/adapter.yaml")):
-        manifest: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
-        if manifest["runtime"]["kind"] in PYTHON_RUNTIMES:
-            adapters[path.parent.name] = manifest["command"][2]
-    return adapters
-
-
-def _missing_from_shell_lists(rel_path: str, adapters: dict[str, str]) -> list[str]:
-    lines = [
-        line
-        for line in (ROOT / rel_path).read_text(encoding="utf-8").splitlines()
-        if not line.lstrip().startswith("#")
-    ]
-    pythonpath = {
-        entry
-        for line in lines
-        if (match := PYTHONPATH_VALUE.search(line))
-        for entry in re.split(r"[:;]", match.group(1))
-    }
-    deptry_pairs = {
-        (match.group(1), match.group(2)) for line in lines if (match := DEPTRY_LINE.match(line))
-    }
-    missing = [
-        f"{rel_path} PYTHONPATH: {name}"
-        for name in adapters
-        if f"adapters/{name}" not in pythonpath
-    ]
-    missing += [
-        f"{rel_path} deptry lines: {name}"
-        for name, pkg in adapters.items()
-        if (name, pkg) not in deptry_pairs
-    ]
-    return missing
-
-
-def test_every_python_adapter_is_listed_in_the_import_and_deptry_checks() -> None:
-    adapters = _python_adapters()
+def test_every_python_adapter_is_listed_in_the_import_rules_and_uses_the_check_script() -> None:
+    adapters = python_adapters(ROOT / "adapters")
     assert adapters
 
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -273,13 +233,19 @@ def test_every_python_adapter_is_listed_in_the_import_and_deptry_checks() -> Non
         ),
     ]
 
-    missing = [
+    problems = [
         f"pyproject.toml {label}: {name} ({pkg})"
         for label, entries in pyproject_lists
         for name, pkg in adapters.items()
         if pkg not in entries
     ]
-    for rel_path in (".github/workflows/ci.yml", "CLAUDE.md"):
-        missing += _missing_from_shell_lists(rel_path, adapters)
+    for rel_path in (".github/workflows/ci.yml", "CLAUDE.md", "CONTRIBUTING.md"):
+        text = (ROOT / rel_path).read_text(encoding="utf-8")
+        if ADAPTER_CHECK_SCRIPT not in text:
+            problems.append(f"{rel_path}: does not call {ADAPTER_CHECK_SCRIPT}")
+        if HAND_TYPED_DEPTRY.search(text):
+            problems.append(f"{rel_path}: still has hand-typed per-adapter deptry lines")
+        if HAND_TYPED_ADAPTER_PYTHONPATH.search(text):
+            problems.append(f"{rel_path}: still has a hand-typed adapter PYTHONPATH")
 
-    assert missing == [], f"register every Python adapter in every lint list: {missing}"
+    assert problems == [], f"adapter lint registration problems: {problems}"

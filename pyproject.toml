@@ -54,7 +54,7 @@ extraPaths = ["adapters/reopt-api"]
 [tool.deptry]
 # Each adapter pins its own engine in its folder's requirements.lock (ADR 0011).
 exclude = ['^adapters/','\.venv', '\.git', '\.claude', '\.coop', '\.tmp', 'research', 'reports']
-package_module_name_map = { PyYAML = "yaml" }
+package_module_name_map = { PyYAML = "yaml", NLR-PySAM = "PySAM", dss-python = "dss" }
 # The REopt adapter's package, imported by its golden tests and the re-recording script.
 known_first_party = ["gta_reopt_api"]
 # Tests are dev code; deptry cannot tell them from the package.

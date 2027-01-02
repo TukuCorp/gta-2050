@@ -914,3 +914,10 @@ Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
 - [ ] Engine environments in their own hub module, as a pull request for Tung to merge: it touches `hub/`
 
 "Early PR" in the notes above means a pull request from before the repo went public on 2026-12-17. Four older items are still open: an outside reviewer for the Evidence schema (#8), two monthly catalog cycles, and two that Tung put off with no date (V3-1 and a named practitioner).
+
+## 2027-01-02 · One adapter-check script, monthly catalog check, and next catalog engines (#9)
+- [x] One script (`scripts/check_adapters.py`) runs `import-linter` and per-adapter `deptry` from `adapters/*/adapter.yaml`; CI, `CLAUDE.md`, and `CONTRIBUTING.md` call it instead of hand-typed lists
+- [x] Replace the retired `/codebase` rule in `CLAUDE.md` with `/masterplan`
+- [ ] Check whether the monthly catalog workflow pushed a January branch; review and merge if so
+- [ ] Evaluate the top of `catalog/catalog.csv` (ADRs 0036–0037 method) and wrap the next qualifying engine with ADR, lock, limitations, honest refusals, and independent tests
+- [ ] Add a playbook with fixed chain, golden case, and recorded example for the new engine if it answers a practitioner question
