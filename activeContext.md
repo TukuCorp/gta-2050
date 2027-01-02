@@ -920,4 +920,4 @@ Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
 - [x] Replace the retired `/codebase` rule in `CLAUDE.md` with `/masterplan`
 - [ ] Check whether the monthly catalog workflow pushed a January branch; review and merge if so
 - [x] Evaluate the top of `catalog/catalog.csv` (ADRs 0036–0037 method) and wrap the next qualifying engine with ADR, lock, limitations, honest refusals, and independent tests: `oemof-solph` (score 10, MIT, 29 authors; ADR 0038; 12 wheel packages / ~115 MB with `highspy`, no OS solver binary; `storage_dispatch` run type)
-- [ ] Add a playbook with fixed chain, golden case, and recorded example for the new engine if it answers a practitioner question
+- [x] Add a playbook with fixed chain, golden case, and recorded example for the new engine if it answers a practitioner question: `solar-storage-dispatch` (`pvlib` -> `oemof-solph`, moving `oemof-solph` from `wrapped` to `certified`)

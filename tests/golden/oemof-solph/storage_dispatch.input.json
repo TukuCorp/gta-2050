@@ -1,0 +1,8 @@
+{
+  "load_profile": "load_8760_kw.csv",
+  "tariff": "tou_rates_8760.csv",
+  "battery_energy_kwh": 1000,
+  "battery_power_kw": 250,
+  "export_price_per_kwh": 0.03,
+  "degradation_cost_per_kwh": 0.01
+}
