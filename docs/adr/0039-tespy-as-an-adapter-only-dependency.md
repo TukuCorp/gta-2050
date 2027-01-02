@@ -43,5 +43,5 @@ No existing gta adapter covers heat electrification. Industrial and district hea
 
 - The first `gta doctor` grows by one environment of about 271 MB (24 wheel packages on Python 3.11).
 - Steady-state design point only, zero heat-exchanger pressure drop, adiabatic components, single-stage subcritical cycles, and excluded auxiliary pump/fan/defrost loads are documented in `adapter.yaml` `limitations` and Evidence `assumptions`.
-- No playbook uses the adapter yet, so the catalog lists it as `wrapped`; a follow-up playbook (`heat-pump-sizing`) will move it to `certified`.
+- The `heat-pump-sizing` playbook runs `tespy`, moving the catalog status from `wrapped` to `certified`.
 - An engine bump is its own PR: recompile the lock and rerun the independent CoolProp and refusal tests.

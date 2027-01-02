@@ -38,6 +38,7 @@ PROMPTS = {
     "solar-yield-ppa",
     "wind-yield-ppa",
     "solar-storage-dispatch",
+    "heat-pump-sizing",
 }
 
 

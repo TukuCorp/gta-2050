@@ -62,6 +62,7 @@ Copy the synthetic CC0 inputs for a playbook into `~/gta/my-inputs` (`mkdir -p` 
 | `solar-yield-ppa` | What a solar plant generates in a year, and the PPA price that earns its owner a target return | `weather.epw`, made with `python scripts/synthetic_weather.py ~/gta/my-inputs/weather.epw` |
 | `wind-yield-ppa` | The same for wind turbines | `wind_8760.csv` from `tests/golden/windpowerlib/` |
 | `solar-storage-dispatch` | How much adding a battery to a solar plant cuts a site's annual electricity bill, offline | `weather.epw` (via `scripts/synthetic_weather.py`), `load_8760_kw.csv`, `tou_rates_8760.csv` from `tests/golden/reopt-api/` |
+| `heat-pump-sizing` | Thermodynamic COP, electrical input power, and operating pressures for an industrial or district heat pump | None; takes temperatures, duty, and refrigerant directly |
 
 `pysam` also runs on its own without a key: copy `pv_generation_8760_kw.csv` from `tests/golden/pysam/` and ask the agent for a `ppa_single_owner` run with the values in `ppa_single_owner.input.json` beside it.
 

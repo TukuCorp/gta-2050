@@ -499,7 +499,14 @@ def test_engineering_warnings_cover_every_warning_branch(
 
     nh3 = outputs["nh3_discharge"]
     assert nh3["status"] == "succeeded", nh3.get("error")
-    assert nh3["normalized_result"]["compressor_discharge_c"] > 150.0
+    nh3_res = nh3["normalized_result"]
+    nh3_expected = run_direct_coolprop(engine_python, jobs[0][1])
+    for key, ref_val in nh3_expected.items():
+        if ref_val is None:
+            assert nh3_res[key] is None, f"nh3_discharge:{key}"
+        else:
+            assert nh3_res[key] == near(ref_val, rel=1e-4, abs=1e-4), f"nh3_discharge:{key}"
+    assert nh3_res["compressor_discharge_c"] > 150.0
     assert any("discharge" in w.lower() for w in nh3["warnings"])
 
     vac = outputs["vacuum_and_pr"]

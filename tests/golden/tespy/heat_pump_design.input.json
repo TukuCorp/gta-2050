@@ -1,0 +1,8 @@
+{
+  "heat_output_kw": 2000,
+  "source_in_c": 20,
+  "source_out_c": 12,
+  "sink_in_c": 50,
+  "sink_out_c": 75,
+  "refrigerant": "R290"
+}
