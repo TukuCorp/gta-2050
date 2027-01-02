@@ -208,3 +208,10 @@
   synthetic_data: 2
   flagship_fit: 0
   runtime_cost: 2
+- name: pandapipes
+  url: https://github.com/e2nIEE/pandapipes
+  category: Energy Storage / Hydrogen
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 2

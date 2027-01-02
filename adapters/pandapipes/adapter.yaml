@@ -1,0 +1,27 @@
+schema_version: "0.1"
+name: pandapipes
+version: 0.1.0
+description: Checks whether a gas pipeline network can switch from natural gas to hydrogen (or another gas) at the same thermal delivery (MW_th) without breaching velocity or minimum pressure limits, using pandapipes.
+engine:
+  name: pandapipes
+  version: ">=0.18.0,<0.19"
+  licence: BSD-3-Clause
+  source: https://github.com/e2nIEE/pandapipes
+runtime:
+  kind: python
+command: [python, -m, gta_pandapipes]
+run_types:
+  - name: gas_conversion
+    description: Steady-state isothermal compressible pipe-flow comparison of a gas network under a baseline fluid (default hgas) and a target fluid (default hydrogen) delivering the same junction thermal demands (MW_th on LHV basis). Reports whether each fluid stays within minimum delivery gauge pressure and maximum pipe-end velocity limits, velocity and pressure-drop ratios, and any bottleneck pipes or low-pressure junctions. Full per-junction and per-pipe hydraulics live in `raw_result.json`.
+    input_schema: schemas/gas_conversion.input.json
+    result_schema: schemas/gas_conversion.result.json
+    timeout_seconds: 300
+methodology:
+  - name: pandapipes steady-state isothermal compressible pipe flow (Darcy-Weisbach with laminar 64/Re + Colebrook-White or Nikuradse friction)
+    url: https://pandapipes.readthedocs.io/en/stable/
+limitations:
+  - Steady-state snapshot at constant gas temperature; linepack storage, diurnal demand swings, and Joule-Thomson cooling are not modelled.
+  - Built-in gas compressibility Z(p) is a temperature-independent linear correlation in pressure, which can diverge for high-pressure methane/natural gas at elevated temperatures.
+  - Pipes only, at uniform elevation; compressor stations, pressure regulators, valves, and elevation heads are not modelled.
+  - Pure built-in fluids only (hgas, lgas, methane, hydrogen); intermediate hydrogen/natural-gas blend fractions are not modelled.
+  - Hydraulic feasibility only; steel hydrogen embrittlement, elastomer seal compatibility, leak detection, and odorization are not assessed.

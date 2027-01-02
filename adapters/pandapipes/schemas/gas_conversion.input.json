@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TukuCorp/gta-2050/adapters/pandapipes/gas_conversion.input.json",
+  "title": "pandapipes gas_conversion input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "junctions",
+    "pipes",
+    "supply_junction",
+    "supply_pressure_barg",
+    "min_pressure_barg"
+  ],
+  "properties": {
+    "junctions": {
+      "type": "string",
+      "format": "gta-file",
+      "description": "CSV file with columns `junction,demand_mw_th` (2 to 1,000 rows; thermal delivery demand in MW_th on LHV basis, >= 0)."
+    },
+    "pipes": {
+      "type": "string",
+      "format": "gta-file",
+      "description": "CSV file with columns `pipe,from_junction,to_junction,length_km,diameter_mm,roughness_mm` (1 to 1,000 rows)."
+    },
+    "supply_junction": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the supply junction (from junctions.csv) held at supply_pressure_barg."
+    },
+    "supply_pressure_barg": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Supply gauge pressure at supply_junction in bar_g (above 1.01325 bar atmospheric)."
+    },
+    "min_pressure_barg": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "description": "Minimum allowed delivery gauge pressure at every junction in bar_g (must be strictly below supply_pressure_barg)."
+    },
+    "max_velocity_m_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "default": 20.0,
+      "description": "Maximum allowed peak pipe-end gas velocity in m/s (checked against max(|v_from|, |v_to|))."
+    },
+    "gas_temperature_c": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 60,
+      "default": 15.0,
+      "description": "Isothermal gas temperature across the network in degrees Celsius."
+    },
+    "baseline_fluid": {
+      "type": "string",
+      "enum": ["hgas", "lgas", "methane", "hydrogen"],
+      "default": "hgas",
+      "description": "Baseline gas fluid currently carried by the pipeline network."
+    },
+    "target_fluid": {
+      "type": "string",
+      "enum": ["hydrogen", "hgas", "lgas", "methane"],
+      "default": "hydrogen",
+      "description": "Target gas fluid to evaluate on the same network at identical thermal delivery (must differ from baseline_fluid)."
+    },
+    "friction_model": {
+      "type": "string",
+      "enum": ["colebrook", "nikuradse"],
+      "default": "colebrook",
+      "description": "Darcy-Weisbach friction factor correlation (colebrook uses Hagen-Poiseuille 64/Re for Re<=2300, a C1 cubic blend over 2300<Re<4000, and implicit Colebrook-White for Re>=4000; nikuradse uses the fully rough term plus 64/Re)."
+    }
+  }
+}

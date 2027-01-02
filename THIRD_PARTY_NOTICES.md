@@ -23,6 +23,7 @@ One gta file is not MIT: `adapters/trisk/run.R` is GPL-3.0-only (its SPDX header
 | HiGHS (`highspy`) | 1.16.1 | MIT | https://github.com/ERGO-Code/HiGHS | LP solver pinned alongside `oemof-solph` (`adapters/oemof-solph`, ADR 0038) |
 | TESPy (`tespy`) | 0.12.2 | MIT | https://github.com/oemof/tespy | Adapter-only dependency (`adapters/tespy`, ADR 0039) |
 | CoolProp | 8.1.0 | MIT | https://github.com/CoolProp/CoolProp | Thermophysical property library pulled by `tespy` (`adapters/tespy`, ADR 0039) |
+| pandapipes | 0.18.0 | BSD-3-Clause | https://github.com/e2nIEE/pandapipes | Adapter-only dependency (`adapters/pandapipes`, ADR 0040) |
 | REopt.jl | contingency | Apache-2.0 | https://github.com/NatLabRockies/REopt.jl | Contingency only; the hosted API is the default |
 | OpenSustain.tech list | commit in `catalog/list-commit.txt` | CC-BY-4.0 | https://github.com/protontypes/open-sustainable-technology | Names, links and categories in `catalog/catalog.csv`, adapted (ADR 0030) |
 
