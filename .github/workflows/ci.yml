@@ -59,19 +59,14 @@ jobs:
         run: pyright
       - name: vulture (dead code)
         run: vulture hub adapters scripts tests views --min-confidence 80
-      - name: import-linter (module boundaries)
-        run: lint-imports
+      - name: deptry (hub and scripts)
+        run: deptry .
+      - name: adapter boundaries and dependencies (import-linter, deptry)
         env:
-          PYTHONPATH: adapters/pysam:adapters/reopt-api:adapters/opendss-hca:adapters/pandapower-n1:adapters/pvlib:adapters/windpowerlib
-      - name: deptry (unused or missing dependencies)
+          GTA_REQUIRE_DEV_TOOLS: "1"
         run: |
-          deptry .
-          (cd adapters/pysam && deptry . --requirements-files requirements.in --known-first-party gta_pysam --package-module-name-map NLR-PySAM=PySAM)
-          (cd adapters/reopt-api && deptry . --requirements-files requirements.in --known-first-party gta_reopt_api)
-          (cd adapters/opendss-hca && deptry . --requirements-files requirements.in --known-first-party gta_opendss_hca --package-module-name-map dss-python=dss)
-          (cd adapters/pandapower-n1 && deptry . --requirements-files requirements.in --known-first-party gta_pandapower_n1)
-          (cd adapters/pvlib && deptry . --requirements-files requirements.in --known-first-party gta_pvlib)
-          (cd adapters/windpowerlib && deptry . --requirements-files requirements.in --known-first-party gta_windpowerlib)
+          python scripts/check_adapters.py
+          python -m pytest tests/scripts/test_check_adapters.py -q
 
   pr-size:
     if: github.event_name == 'pull_request'
