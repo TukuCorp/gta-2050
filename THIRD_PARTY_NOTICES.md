@@ -21,6 +21,8 @@ One gta file is not MIT: `adapters/trisk/run.R` is GPL-3.0-only (its SPDX header
 | windpowerlib | 0.2.2 | MIT | https://github.com/wind-python/windpowerlib | Adapter-only dependency (`adapters/windpowerlib`, ADR 0037) |
 | oemof-solph | 0.6.7 | MIT | https://github.com/oemof/oemof-solph | Adapter-only dependency (`adapters/oemof-solph`, ADR 0038) |
 | HiGHS (`highspy`) | 1.16.1 | MIT | https://github.com/ERGO-Code/HiGHS | LP solver pinned alongside `oemof-solph` (`adapters/oemof-solph`, ADR 0038) |
+| TESPy (`tespy`) | 0.12.2 | MIT | https://github.com/oemof/tespy | Adapter-only dependency (`adapters/tespy`, ADR 0039) |
+| CoolProp | 8.1.0 | MIT | https://github.com/CoolProp/CoolProp | Thermophysical property library pulled by `tespy` (`adapters/tespy`, ADR 0039) |
 | REopt.jl | contingency | Apache-2.0 | https://github.com/NatLabRockies/REopt.jl | Contingency only; the hosted API is the default |
 | OpenSustain.tech list | commit in `catalog/list-commit.txt` | CC-BY-4.0 | https://github.com/protontypes/open-sustainable-technology | Names, links and categories in `catalog/catalog.csv`, adapted (ADR 0030) |
 

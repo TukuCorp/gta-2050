@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TukuCorp/gta-2050/adapters/tespy/heat_pump_design.input.json",
+  "title": "tespy heat_pump_design input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "heat_output_kw",
+    "source_in_c",
+    "source_out_c",
+    "sink_in_c",
+    "sink_out_c",
+    "refrigerant"
+  ],
+  "properties": {
+    "heat_output_kw": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000,
+      "description": "Delivered thermal power at the condenser, in kW_th."
+    },
+    "source_in_c": {
+      "type": "number",
+      "minimum": -40,
+      "maximum": 165,
+      "description": "Heat source fluid inlet temperature entering the evaporator, in degrees Celsius."
+    },
+    "source_out_c": {
+      "type": "number",
+      "minimum": -45,
+      "maximum": 160,
+      "description": "Heat source fluid outlet temperature leaving the evaporator, in degrees Celsius (must be strictly below source_in_c)."
+    },
+    "sink_in_c": {
+      "type": "number",
+      "minimum": 5,
+      "maximum": 160,
+      "description": "Heat sink pressurized water return temperature entering the condenser, in degrees Celsius."
+    },
+    "sink_out_c": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 165,
+      "description": "Heat sink pressurized water supply temperature leaving the condenser, in degrees Celsius (must be strictly above sink_in_c and source_in_c)."
+    },
+    "refrigerant": {
+      "type": "string",
+      "enum": ["R290", "R717", "R600a", "R600", "R1234ze(E)", "R1233zd(E)", "R134a"],
+      "description": "Subcritical working fluid modelled via CoolProp equations of state."
+    },
+    "source_fluid": {
+      "type": "string",
+      "enum": ["Water", "Air"],
+      "default": "Water",
+      "description": "Heat source fluid on the cold side of the evaporator (pressurized liquid Water at 10 bar, or Air at 1.01325 bar)."
+    },
+    "compressor_isentropic_efficiency": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.0,
+      "default": 0.78,
+      "description": "Compressor isentropic efficiency, 0.3 <= eta_s <= 1."
+    },
+    "motor_efficiency": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.95,
+      "description": "Combined compressor mechanical and electric-motor drive efficiency, 0.5 <= eta_m <= 1."
+    },
+    "evaporator_pinch_k": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 30,
+      "default": 5.0,
+      "description": "Lower terminal temperature difference between source outlet and evaporating refrigerant (T_source_out - T_evap), in K."
+    },
+    "condenser_pinch_k": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 30,
+      "default": 5.0,
+      "description": "Upper terminal temperature difference between condensing refrigerant saturation temperature and sink supply (T_cond - T_sink_out), in K."
+    },
+    "superheat_k": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 40,
+      "default": 5.0,
+      "description": "Refrigerant superheat leaving the evaporator above the dew-point temperature, in K."
+    },
+    "subcooling_k": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 25,
+      "default": 2.0,
+      "description": "Refrigerant subcooling leaving the condenser below the bubble-point temperature, in K."
+    }
+  }
+}

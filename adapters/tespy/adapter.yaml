@@ -1,0 +1,26 @@
+schema_version: "0.1"
+name: tespy
+version: 0.1.0
+description: Estimates the thermodynamic COP, electrical input power, operating pressures, and state points of a steady-state subcritical vapor-compression heat pump using TESPy.
+engine:
+  name: tespy
+  version: ">=0.12.2,<0.13"
+  licence: MIT
+  source: https://github.com/oemof/tespy
+runtime:
+  kind: python
+command: [python, -m, gta_tespy]
+run_types:
+  - name: heat_pump_design
+    description: Steady-state thermodynamic design calculation of a single-stage subcritical vapor-compression heat pump lifting heat from a water or air source to a pressurized hot-water sink. Reports motor-terminal COP, cycle COP, Lorenz COP and second-law efficiency, electrical and shaft power, evaporator duty, saturation temperatures and pressures, compressor discharge temperature and pressure ratio, and mass flows. Full state points live in `raw_result.json`.
+    input_schema: schemas/heat_pump_design.input.json
+    result_schema: schemas/heat_pump_design.result.json
+    timeout_seconds: 120
+methodology:
+  - name: TESPy steady-state thermodynamic heat pump cycle (CoolProp equations of state)
+    url: https://tespy.readthedocs.io/en/main/
+limitations:
+  - Steady-state design point only; part-load operation, seasonal ambient variation, cycling losses, and thermal storage are not modelled.
+  - Single-stage subcritical vapor-compression cycle only; transcritical fluids (such as CO2/R744) and two-stage or cascade cycles are not modelled.
+  - Zero pressure drop across the evaporator and condenser, and adiabatic components with no ambient heat loss.
+  - Electrical input covers compressor shaft work divided by motor efficiency; external source/sink circulation pumps, air-source fans, and defrost energy are excluded.

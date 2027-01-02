@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TukuCorp/gta-2050/adapters/tespy/heat_pump_design.result.json",
+  "title": "tespy heat_pump_design normalized result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "refrigerant",
+    "source_fluid",
+    "heat_output_kw",
+    "evaporator_heat_kw",
+    "compressor_shaft_power_kw",
+    "electrical_input_kw",
+    "cop",
+    "cycle_cop",
+    "lorenz_cop",
+    "second_law_efficiency",
+    "evaporating_temp_c",
+    "condensing_temp_c",
+    "evaporator_pressure_bar",
+    "condenser_pressure_bar",
+    "pressure_ratio",
+    "compressor_discharge_c",
+    "refrigerant_mass_flow_kg_s",
+    "source_mass_flow_kg_s",
+    "sink_mass_flow_kg_s",
+    "evaporator_min_pinch_k",
+    "condenser_min_pinch_k"
+  ],
+  "properties": {
+    "refrigerant": {
+      "type": "string",
+      "description": "Working fluid modelled in the heat pump cycle."
+    },
+    "source_fluid": {
+      "type": "string",
+      "description": "Heat source fluid (Water or Air)."
+    },
+    "heat_output_kw": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Thermal power delivered to the sink at the condenser, in kW_th."
+    },
+    "evaporator_heat_kw": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Thermal power absorbed from the heat source at the evaporator, in kW_th."
+    },
+    "compressor_shaft_power_kw": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Fluid/shaft mechanical power required by the compressor, in kW."
+    },
+    "electrical_input_kw": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Electrical power at the compressor motor terminals (shaft power / motor_efficiency), in kW_e."
+    },
+    "cop": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Motor-terminal coefficient of performance (heat_output_kw / electrical_input_kw)."
+    },
+    "cycle_cop": {
+      "type": "number",
+      "exclusiveMinimum": 1,
+      "description": "Thermodynamic cycle COP on shaft work (heat_output_kw / compressor_shaft_power_kw)."
+    },
+    "lorenz_cop": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 1,
+      "description": "Second-law Lorenz COP upper bound from thermodynamic entropic-mean sink and source temperatures (delta_h / delta_s), or null when source and sink temperature glides overlap (T_mean_sink <= T_mean_source)."
+    },
+    "second_law_efficiency": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "Ratio of motor-terminal COP to lorenz_cop (always strictly below 1.0), or null when lorenz_cop is null."
+    },
+    "evaporating_temp_c": {
+      "type": "number",
+      "description": "Refrigerant saturation temperature in the evaporator (dew point at evaporator pressure), in degrees Celsius."
+    },
+    "condensing_temp_c": {
+      "type": "number",
+      "description": "Refrigerant saturation temperature in the condenser (bubble point at condenser pressure), in degrees Celsius."
+    },
+    "evaporator_pressure_bar": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Evaporator absolute pressure, in bar."
+    },
+    "condenser_pressure_bar": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Condenser absolute pressure, in bar."
+    },
+    "pressure_ratio": {
+      "type": "number",
+      "exclusiveMinimum": 1,
+      "description": "Compressor pressure ratio (condenser_pressure_bar / evaporator_pressure_bar)."
+    },
+    "compressor_discharge_c": {
+      "type": "number",
+      "description": "Refrigerant temperature leaving the compressor discharge, in degrees Celsius."
+    },
+    "refrigerant_mass_flow_kg_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Refrigerant mass flow rate around the cycle, in kg/s."
+    },
+    "source_mass_flow_kg_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Heat source fluid mass flow rate through the evaporator, in kg/s."
+    },
+    "sink_mass_flow_kg_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Heat sink pressurized water mass flow rate through the condenser, in kg/s."
+    },
+    "evaporator_min_pinch_k": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Minimum terminal temperature approach in the evaporator: min(T_source_out - T_evap, T_source_in - T_evap_out), in K."
+    },
+    "condenser_min_pinch_k": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Minimum saturation-referenced terminal approach in the condenser: min(T_cond - T_sink_out, T_cond_out - T_sink_in), in K (conservative when desuperheating is significant)."
+    }
+  }
+}
