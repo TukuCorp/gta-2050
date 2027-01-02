@@ -1,0 +1,122 @@
+{
+ "@context": [
+  "https://w3id.org/ro/crate/1.3/context",
+  "https://w3id.org/ro/terms/workflow-run/context"
+ ],
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "about": {
+    "@id": "./"
+   },
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.3"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Heat pump sizing: thermodynamic COP and electrical demand for process or district heat",
+   "description": "How gta-2050 0.1.0a1 made report_fb13a80d85e0340ae65394926a08675d.html: each run in its lineage, its engine, and the files it used and made. A file's localPath is its path from the gta data root; the files are not copied into this crate.",
+   "datePublished": "2027-01-02T03:11:35.973Z",
+   "license": "gta grants no licence for these results; an input's licence, if known, is on its file.",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/wfrun/process/0.6"
+   },
+   "mainEntity": {
+    "@id": "#reports/report_fb13a80d85e0340ae65394926a08675d.html"
+   },
+   "mentions": [
+    {
+     "@id": "#run_3eec90a84ead1123e1424ba5ccb393fb"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "#reports/report_fb13a80d85e0340ae65394926a08675d.html"
+    },
+    {
+     "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/input.json"
+    },
+    {
+     "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/raw_result.json"
+    },
+    {
+     "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/evidence.json"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.6",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.6"
+  },
+  {
+   "@id": "#reports/report_fb13a80d85e0340ae65394926a08675d.html",
+   "@type": "File",
+   "name": "report_fb13a80d85e0340ae65394926a08675d.html",
+   "sha256": "6d8794edd004eb0c0e127f7002bcae05d76bd26e400e365d40cc1b0cad0ddf03",
+   "encodingFormat": "text/html",
+   "localPath": "reports/report_fb13a80d85e0340ae65394926a08675d.html"
+  },
+  {
+   "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/input.json",
+   "@type": "File",
+   "name": "input.json",
+   "sha256": "b41479d51624d78b74b2c98198c1afa977505959da46808b19088b6c70a48f80",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_3eec90a84ead1123e1424ba5ccb393fb/input.json"
+  },
+  {
+   "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/raw_result.json",
+   "@type": "File",
+   "name": "raw_result.json",
+   "sha256": "669feec70a393edf4ef54bf6d5e587af5e30dbe582c2114ff09dde2302ebee2f",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_3eec90a84ead1123e1424ba5ccb393fb/raw_result.json"
+  },
+  {
+   "@id": "#engine-tespy%200.12.2",
+   "@type": "SoftwareApplication",
+   "name": "tespy",
+   "softwareVersion": "0.12.2"
+  },
+  {
+   "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/evidence.json",
+   "@type": "File",
+   "name": "evidence.json",
+   "sha256": "b5351f0577cda355a1da174e6355e9ee40d093f4f80350976b9dba65e318c602",
+   "encodingFormat": "application/json",
+   "localPath": "runs/run_3eec90a84ead1123e1424ba5ccb393fb/evidence.json"
+  },
+  {
+   "@id": "#run_3eec90a84ead1123e1424ba5ccb393fb",
+   "@type": "CreateAction",
+   "name": "tespy heat_pump_design (run_3eec90a84ead1123e1424ba5ccb393fb)",
+   "description": "Run by the tespy 0.1.0 adapter (built in), content hash b72601ad2a595be16a21bc0c6aa7aefd564e3cd8b8ea041661587d941fd12d65. gta's Evidence record of the run is its subjectOf.",
+   "instrument": {
+    "@id": "#engine-tespy%200.12.2"
+   },
+   "object": [
+    {
+     "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/input.json"
+    }
+   ],
+   "result": [
+    {
+     "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/raw_result.json"
+    }
+   ],
+   "startTime": "2027-01-02T03:10:15.229Z",
+   "endTime": "2027-01-02T03:11:35.797Z",
+   "actionStatus": {
+    "@id": "http://schema.org/CompletedActionStatus"
+   },
+   "subjectOf": {
+    "@id": "#runs/run_3eec90a84ead1123e1424ba5ccb393fb/evidence.json"
+   }
+  }
+ ]
+}

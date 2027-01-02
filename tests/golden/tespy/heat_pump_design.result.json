@@ -1,0 +1,23 @@
+{
+  "refrigerant": "R290",
+  "source_fluid": "Water",
+  "heat_output_kw": 2000.0,
+  "evaporator_heat_kw": 1225.1452,
+  "compressor_shaft_power_kw": 774.8548,
+  "electrical_input_kw": 815.6366,
+  "cop": 2.45207,
+  "cycle_cop": 2.58113,
+  "lorenz_cop": 7.23524,
+  "second_law_efficiency": 0.33891,
+  "evaporating_temp_c": 7.0,
+  "condensing_temp_c": 80.0,
+  "evaporator_pressure_bar": 5.84218,
+  "condenser_pressure_bar": 31.31884,
+  "pressure_ratio": 5.36081,
+  "compressor_discharge_c": 99.0474,
+  "refrigerant_mass_flow_kg_s": 7.59498,
+  "source_mass_flow_kg_s": 36.59653,
+  "sink_mass_flow_kg_s": 19.11821,
+  "evaporator_min_pinch_k": 5.0,
+  "condenser_min_pinch_k": 5.0
+}

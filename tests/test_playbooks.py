@@ -101,6 +101,13 @@ def test_the_storage_dispatch_playbook_runs_the_golden_case() -> None:
     assert dispatch == golden
 
 
+def test_the_heat_pump_playbook_runs_the_golden_case() -> None:
+    found = {a: i for a, _, i in examples(PLAYBOOKS / "heat-pump-sizing.md")}
+    golden = GOLDEN / "tespy" / "heat_pump_design.input.json"
+
+    assert found == {"tespy": json.loads(golden.read_text("utf-8"))}
+
+
 @pytest.mark.parametrize("playbook", sorted(PLAYBOOKS.glob("*.md")), ids=lambda p: p.stem)
 def test_playbooks_never_double_prefix_run_ids(playbook: Path) -> None:
     # A run id already starts with `run_`, so `run_<...>` makes an agent pass `run_run_<hex>`.
