@@ -919,5 +919,5 @@ Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
 - [x] One script (`scripts/check_adapters.py`) runs `import-linter` and per-adapter `deptry` from `adapters/*/adapter.yaml`; CI, `CLAUDE.md`, and `CONTRIBUTING.md` call it instead of hand-typed lists
 - [x] Replace the retired `/codebase` rule in `CLAUDE.md` with `/masterplan`
 - [ ] Check whether the monthly catalog workflow pushed a January branch; review and merge if so
-- [ ] Evaluate the top of `catalog/catalog.csv` (ADRs 0036–0037 method) and wrap the next qualifying engine with ADR, lock, limitations, honest refusals, and independent tests
+- [x] Evaluate the top of `catalog/catalog.csv` (ADRs 0036–0037 method) and wrap the next qualifying engine with ADR, lock, limitations, honest refusals, and independent tests: `oemof-solph` (score 10, MIT, 29 authors; ADR 0038; 12 wheel packages / ~115 MB with `highspy`, no OS solver binary; `storage_dispatch` run type)
 - [ ] Add a playbook with fixed chain, golden case, and recorded example for the new engine if it answers a practitioner question

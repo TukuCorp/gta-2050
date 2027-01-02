@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "oemof-solph storage_dispatch result",
+  "description": "Annual bill comparison, battery utilization, and energy flows. The 8760-hour dispatch series are in raw_result.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "annual_load_kwh",
+    "annual_generation_kwh",
+    "baseline_bill",
+    "optimized_bill",
+    "annual_bill_savings",
+    "annual_degradation_cost",
+    "net_annual_savings",
+    "monthly_bill_savings",
+    "grid_import_kwh",
+    "grid_export_kwh",
+    "curtailed_kwh",
+    "battery_charge_kwh",
+    "battery_discharge_kwh",
+    "equivalent_full_cycles",
+    "self_consumption_ratio",
+    "solver"
+  ],
+  "properties": {
+    "annual_load_kwh": { "type": "number", "minimum": 0 },
+    "annual_generation_kwh": { "type": "number", "minimum": 0 },
+    "baseline_bill": {
+      "description": "Annual net electricity bill for the same load, generation and tariff without the battery.",
+      "type": "number"
+    },
+    "optimized_bill": {
+      "description": "Annual net electricity bill with optimal battery dispatch, excluding degradation cost.",
+      "type": "number"
+    },
+    "annual_bill_savings": {
+      "description": "baseline_bill minus optimized_bill.",
+      "type": "number"
+    },
+    "annual_degradation_cost": {
+      "description": "battery_discharge_kwh times degradation_cost_per_kwh.",
+      "type": "number",
+      "minimum": 0
+    },
+    "net_annual_savings": {
+      "description": "annual_bill_savings minus annual_degradation_cost.",
+      "type": "number"
+    },
+    "monthly_bill_savings": {
+      "description": "Bill savings by calendar month, January to December.",
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": { "type": "number" }
+    },
+    "grid_import_kwh": { "type": "number", "minimum": 0 },
+    "grid_export_kwh": {
+      "description": "On-site generation exported to the grid (0 when export_price_per_kwh is 0).",
+      "type": "number",
+      "minimum": 0
+    },
+    "curtailed_kwh": {
+      "description": "On-site generation neither consumed on-site nor exported.",
+      "type": "number",
+      "minimum": 0
+    },
+    "battery_charge_kwh": { "type": "number", "minimum": 0 },
+    "battery_discharge_kwh": { "type": "number", "minimum": 0 },
+    "equivalent_full_cycles": {
+      "description": "battery_discharge_kwh divided by battery_energy_kwh.",
+      "type": "number",
+      "minimum": 0
+    },
+    "self_consumption_ratio": {
+      "description": "Share of annual on-site generation used on-site rather than exported or curtailed; null when annual_generation_kwh is 0.",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "solver": {
+      "description": "LP solver name and version used by oemof-solph.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

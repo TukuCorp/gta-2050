@@ -1,0 +1,26 @@
+schema_version: "0.1"
+name: oemof-solph
+version: 0.1.0
+description: Optimizes hourly behind-the-meter battery dispatch against a site's load, time-of-use tariff, and optional on-site generation, using oemof-solph and HiGHS. Needs no API key.
+engine:
+  name: oemof-solph
+  version: ">=0.6.7,<0.7"
+  licence: MIT
+  source: https://github.com/oemof/oemof-solph
+runtime:
+  kind: python
+command: [python, -m, gta_oemof_solph]
+run_types:
+  - name: storage_dispatch
+    description: Cost-minimizing hourly battery dispatch over one year (8760 hours) for a fixed battery size, site load CSV, hourly import tariff CSV, and optional hourly generation CSV or earlier run's raw_result.json. Returns baseline and optimized bills, annual and monthly savings, cycles, energy flows, and hourly dispatch series in raw_result.json.
+    input_schema: schemas/storage_dispatch.input.json
+    result_schema: schemas/storage_dispatch.result.json
+    timeout_seconds: 300
+methodology:
+  - name: oemof-solph linear energy system optimization (HiGHS LP solver)
+    url: https://oemof-solph.readthedocs.io/
+limitations:
+  - Perfect foresight over the full year; real battery controllers cannot see future load, weather or tariffs, so modelled savings are an upper bound.
+  - Energy charges only; demand charges (peak kW ratchets), fixed customer fees and taxes are not modelled, and hourly grid_import_kw in raw_result.json is one of potentially many equal-cost dispatches (do not use its peak for demand charges or connection sizing).
+  - Constant charge and discharge efficiencies, linear power limits and fixed battery capacity; capacity fade, temperature effects and inverter clipping are not modelled.
+  - The battery serves on-site load only and does not export stored energy to the grid.
