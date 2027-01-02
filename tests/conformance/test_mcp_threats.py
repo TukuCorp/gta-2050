@@ -37,6 +37,7 @@ PROMPTS = {
     "grid-n1-security",
     "solar-yield-ppa",
     "wind-yield-ppa",
+    "solar-storage-dispatch",
 }
 
 

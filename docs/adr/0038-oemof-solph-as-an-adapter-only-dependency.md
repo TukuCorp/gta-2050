@@ -37,5 +37,5 @@ ADR 0036 passed over `oemof-solph` on the assumption that it required an externa
 
 - The first `gta doctor` grows by one environment of about 115 MB (12 wheel packages).
 - Perfect foresight over the full year, constant efficiencies, linear power limits, no demand charges, no capacity fade, and no battery-to-grid export are documented in the manifest's `limitations` and in Evidence `assumptions`.
-- No playbook uses the adapter yet, so the catalog lists it as `wrapped`; a follow-up playbook (`solar-storage-dispatch`) moves it to `certified`.
+- The `solar-storage-dispatch` playbook runs `pvlib` and then `oemof-solph`, moving the catalog status from `wrapped` to `certified`.
 - An engine or solver bump is its own PR: recompile the lock and rerun the closed-form and independent LP checks.

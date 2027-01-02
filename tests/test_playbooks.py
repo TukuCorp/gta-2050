@@ -91,6 +91,16 @@ def test_the_yield_playbooks_run_the_golden_case_and_price_its_capacity(
     assert found["pysam"]["system_capacity_kw"] == result[capacity]
 
 
+def test_the_storage_dispatch_playbook_runs_the_golden_case() -> None:
+    found = {a: i for a, _, i in examples(PLAYBOOKS / "solar-storage-dispatch.md")}
+    golden = json.loads((GOLDEN / "oemof-solph" / "storage_dispatch.input.json").read_text("utf-8"))
+    dispatch = dict(found["oemof-solph"])
+    gen_profile = str(dispatch.pop("generation_profile"))
+    assert re.fullmatch(r"run_[0-9a-f]{32}/raw_result\.json", gen_profile)
+    assert dispatch.pop("generation_pointer") == "/generation_kw"
+    assert dispatch == golden
+
+
 @pytest.mark.parametrize("playbook", sorted(PLAYBOOKS.glob("*.md")), ids=lambda p: p.stem)
 def test_playbooks_never_double_prefix_run_ids(playbook: Path) -> None:
     # A run id already starts with `run_`, so `run_<...>` makes an agent pass `run_run_<hex>`.

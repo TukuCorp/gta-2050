@@ -1,0 +1,16 @@
+[
+  {
+    "adapter": "pvlib",
+    "run_type": "pv_yield"
+  },
+  {
+    "adapter": "oemof-solph",
+    "run_type": "storage_dispatch",
+    "fixed": {
+      "generation_pointer": "/generation_kw"
+    },
+    "from_previous": {
+      "generation_profile": "raw_result"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "annual_load_kwh": 1966398.5,
+  "annual_generation_kwh": 763963.2,
+  "baseline_bill": 160138.88,
+  "optimized_bill": 129683.56,
+  "annual_bill_savings": 30455.33,
+  "annual_degradation_cost": 2383.67,
+  "net_annual_savings": 28071.65,
+  "monthly_bill_savings": [
+    2696.38,
+    2340.71,
+    2609.25,
+    2571.05,
+    2623.93,
+    2524.5,
+    2532.32,
+    2580.89,
+    2393.7,
+    2689.4,
+    2517.57,
+    2375.64
+  ],
+  "grid_import_kwh": 1235772.2,
+  "grid_export_kwh": 7585.3,
+  "curtailed_kwh": 0.0,
+  "battery_charge_kwh": 264119.0,
+  "battery_discharge_kwh": 238367.4,
+  "equivalent_full_cycles": 238.37,
+  "self_consumption_ratio": 0.9901,
+  "solver": "HiGHS 1.16.1"
+}
