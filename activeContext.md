@@ -923,3 +923,10 @@ Tung, 2026-12-31: three small pieces in this order, unattended. No new feature.
 - [x] Add a playbook with fixed chain, golden case, and recorded example for the new engine if it answers a practitioner question: `solar-storage-dispatch` (`pvlib` -> `oemof-solph`, moving `oemof-solph` from `wrapped` to `certified`)
 - [x] Score and wrap `tespy` (score 10, MIT, 24 authors; ADR 0039; ~271 MB wheel-only lock; `heat_pump_design` run type) from listed to wrapped
 - [x] Add `heat-pump-sizing` playbook, golden case, and recorded example moving `tespy` from `wrapped` to `certified`
+- [x] Score and wrap `pandapipes` (score 10, BSD-3-Clause, 13 authors; ADR 0040; ~298 MB wheel-only lock; `gas_conversion` run type) from listed to wrapped
+
+## 2027-01-02 · Finish pandapipes, hydrogen-pipe-conversion playbook, January catalog, and next engine (#9)
+- [x] Finish and merge `pandapipes` adapter (`gas_conversion`, ADR 0040) after tests, `gta check`, and fresh review
+- [ ] Add `hydrogen-pipe-conversion` playbook with fixed chain, golden case, and recorded example moving `pandapipes` from `wrapped` to `certified`
+- [ ] Check whether `.github/workflows/catalog.yml` pushed a January branch; review and merge if present
+- [ ] Evaluate the next qualifying engine from `catalog/catalog.csv` (ADRs 0036–0040 method) and wrap it with ADR, tests, and playbook if it fits

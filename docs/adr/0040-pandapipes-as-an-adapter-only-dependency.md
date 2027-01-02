@@ -1,0 +1,34 @@
+# 0040. pandapipes as an adapter-only dependency
+
+Date: 2027-01-02
+
+## Status
+
+Accepted
+
+## Context
+
+M9 wraps tools from `catalog/catalog.csv` (#9). After `oemof-solph` (ADR 0038) and `tespy` (ADR 0039), gta covers solar and wind generation, PPA pricing, behind-the-meter battery dispatch, radial hosting capacity, meshed N-1 power grid security, bank transition risk, and heat-pump electrification, but has no adapter for hydrogen or gas pipeline networks.
+
+Scanning the unscored active permissive Python engines already listed in `catalog/catalog.csv` identifies `pandapipes` (`https://github.com/e2nIEE/pandapipes`, BSD-3-Clause, 13 authors in 12 months, `Energy Storage / Hydrogen`), maintained by the same Fraunhofer IEE / University of Kassel group behind `pandapower` (ADR 0033). Scoring it on the DEC-016 rubric (`catalog/README.md`) gives 10 of 12 (`alive: 2`, `licence: 2`, `interface: 2`, `synthetic_data: 2`, `flagship_fit: 0`, `runtime_cost: 2`) — a wrap candidate.
+
+A central engineering question in industrial decarbonization and gas-grid repurposing is whether an existing natural-gas pipeline network can safely switch to 100% green hydrogen while delivering the same thermal power (`MW_th`). Because hydrogen's volumetric lower heating value is roughly one-third that of natural gas, delivering identical thermal energy requires roughly three times the volumetric flow rate, pushing pipe velocities toward steel erosion/noise limits (typically 20 m/s) and increasing friction pressure drop. `pandapipes==0.18.0` installs from binary wheels on Python 3.11 (Windows and Linux, ~298 MB, smaller than `pandapower-n1`'s ~350 MB) with no external solver and no network calls.
+
+## Decision
+
+- Score `pandapipes` in `catalog/scores.yaml` (10 of 12) and pin `pandapipes==0.18.0` in `adapters/pandapipes/requirements.in` and its hash-pinned `requirements.lock`, compiled with `uv pip compile requirements.in --universal --generate-hashes --python-version 3.11 --exclude-newer 2026-12-19 -o requirements.lock` as ADR 0011 describes. The hub, dev, and test environments do not install it.
+- Just like `pandapower-n1` (ADR 0033), the adapter never calls `pandapipes`'s JSON, Excel, or pickle file loaders. The network enters as two CSV files (`junctions.csv` with `junction,demand_mw_th` and `pipes.csv` with `pipe,from_junction,to_junction,length_km,diameter_mm,roughness_mm`, 1 to 1,000 rows each), parsed strictly with Python's `csv` module (`utf-8-sig`, `strict=True`) and validated before building the network.
+- The one run type, `gas_conversion`, converts each junction's thermal demand (`MW_th`) to mass flow (`kg/s`) using `pandapipes`'s built-in lower heating value (`lhv`, converted from kWh/kg to MJ/kg) and runs steady-state isothermal compressible pipe flow (`colebrook` by default, or `nikuradse`) for both `baseline_fluid` (default `"hgas"`) and `target_fluid` (default `"hydrogen"`), supporting `hgas`, `lgas`, `methane`, and `hydrogen`. Under `colebrook`, the adapter passes a regime-aware friction model that uses exact laminar Hagen-Poiseuille `64/Re` for `Re <= 2300`, a C¹ cubic smoothstep blend across `2300 < Re < 4000`, and `pandapipes`'s implicit `Colebrook` for `Re >= 4000`, preventing both Colebrook non-convergence on near-stagnant pipes and Newton-Raphson oscillation across the laminar-turbulent transition.
+- `pandapipes` uses gauge pressure (`p_bar` above 1.01325 bar atmospheric). All pressure inputs and outputs are explicitly named `*_barg` and documented as gauge pressure so practitioners never confuse gauge and absolute bar.
+- Velocity limits are checked against peak pipe-end velocity `max(|v_from|, |v_to|)` rather than mean velocity, because compressible gas expands and accelerates toward the lower-pressure end of each pipe.
+- Honest refusals catch bad inputs before solving: malformed or empty CSVs, duplicate names, self-loop pipes, non-positive lengths/diameters/roughness (`roughness_mm <= 0` causes `log10(0)` because `pandapipes` initializes Colebrook-White from Nikuradse), excessive relative roughness (`roughness_mm >= diameter_mm / 5`), missing `supply_junction`, `min_pressure_barg >= supply_pressure_barg`, identical baseline and target fluids, zero total downstream thermal demand, and disconnected junctions (because `pandapipes` silently reports `converged=True` with `NaN` pressures on unreachable junctions).
+- On heavily overloaded pipes, `pandapipes`'s linear compressibility factor `Z(p)` can turn negative and allow Newton-Raphson to converge to a spurious unphysical root with downstream pressure above supply and reversed end velocities. Every solve checks passive-network invariants (`0 < p_barg <= supply_pressure_barg`, consistent velocity/mass-flow signs, and flow from higher to lower pressure) and preserves the engine's actual `PipeflowNotConverged` message in `failure_reason`. If the baseline network fails to converge, collapses to `<= 0 bar_g`, or hits a spurious root, the adapter refuses the run. If the baseline succeeds and the target fluid fails, collapses, or hits a spurious root, the adapter returns a structured result with `target_converged: false`, `target_within_limits: false`, `conversion_feasible: false`, null target hydraulic scalars and violation counts, and an explicit warning (reporting hydraulic infeasibility on confirmed pressure collapse, or unconfirmed feasibility on general solver non-convergence).
+- Warnings also flag baseline limit violations, supply pressure at or above 80 bar_g (where `pandapipes`'s temperature-independent linear `Z(p)` correlation can diverge, especially for high-pressure methane at elevated temperature), high gas velocity above 100 m/s (where isothermal low-Mach assumptions lose accuracy), and local demand attached directly to `supply_junction` (which bypasses the pipes).
+- Tests verify the real `pandapipes` engine against an independent pure-Python closed-form isothermal compressible Darcy-Weisbach + Colebrook-White solver (using gauge-to-absolute pressure conversion `p_abs = p_barg + 1.01325`), Kirchhoff mass conservation on looped networks, pressure-drop and velocity-ratio scaling across fluids, target pressure-collapse handling, and every refusal and warning path.
+
+## Consequences
+
+- The first `gta doctor` grows by one environment of about 298 MB (35 lock entries on Python 3.11).
+- Steady-state isothermal flow, no compressors/regulators/valves/elevation heads, pure-fluid switching (no arbitrary H2/natural-gas blending ratios), no steel embrittlement or seal-leakage assessment, and LHV-basis thermal equivalence are documented in `adapter.yaml` `limitations` and Evidence `assumptions`.
+- No playbook uses the adapter yet, so the catalog lists it as `wrapped`; a follow-up playbook (`hydrogen-pipe-conversion`) will move it to `certified`.
+- An engine bump is its own PR: recompile the lock and rerun the closed-form Darcy-Weisbach and looped-network checks.

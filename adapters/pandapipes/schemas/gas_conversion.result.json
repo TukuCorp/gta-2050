@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TukuCorp/gta-2050/adapters/pandapipes/gas_conversion.result.json",
+  "title": "pandapipes gas_conversion normalized result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "junctions",
+    "pipes",
+    "total_demand_mw_th",
+    "supply_pressure_barg",
+    "min_pressure_barg",
+    "max_velocity_m_s",
+    "baseline_fluid",
+    "target_fluid",
+    "baseline_within_limits",
+    "target_converged",
+    "target_within_limits",
+    "conversion_feasible",
+    "baseline_lhv_mj_per_kg",
+    "target_lhv_mj_per_kg",
+    "baseline_total_mass_flow_kg_s",
+    "target_total_mass_flow_kg_s",
+    "baseline_min_pressure_barg",
+    "target_min_pressure_barg",
+    "baseline_max_pressure_drop_bar",
+    "target_max_pressure_drop_bar",
+    "baseline_max_velocity_m_s",
+    "target_max_velocity_m_s",
+    "velocity_ratio",
+    "pressure_drop_ratio",
+    "target_velocity_violations",
+    "target_pressure_violations",
+    "bottleneck_pipes",
+    "low_pressure_junctions"
+  ],
+  "properties": {
+    "junctions": { "type": "integer", "minimum": 2, "description": "Number of junctions in the network." },
+    "pipes": { "type": "integer", "minimum": 1, "description": "Number of pipes in the network." },
+    "total_demand_mw_th": { "type": "number", "exclusiveMinimum": 0, "description": "Total thermal power delivered across all junctions (MW_th, LHV basis)." },
+    "supply_pressure_barg": { "type": "number", "exclusiveMinimum": 0, "description": "Fixed supply gauge pressure at supply_junction (bar_g)." },
+    "min_pressure_barg": { "type": "number", "exclusiveMinimum": 0, "description": "Minimum allowed delivery gauge pressure (bar_g)." },
+    "max_velocity_m_s": { "type": "number", "exclusiveMinimum": 0, "description": "Maximum allowed peak pipe-end velocity (m/s)." },
+    "baseline_fluid": { "type": "string", "description": "Baseline gas fluid modelled." },
+    "target_fluid": { "type": "string", "description": "Target gas fluid modelled." },
+    "baseline_within_limits": { "type": "boolean", "description": "True if baseline meets both min_pressure_barg and max_velocity_m_s everywhere." },
+    "target_converged": { "type": "boolean", "description": "True if the target fluid converged with strictly positive gauge pressure (> 0 bar_g) at every junction." },
+    "target_within_limits": { "type": "boolean", "description": "True if target converged and meets both min_pressure_barg and max_velocity_m_s everywhere." },
+    "conversion_feasible": { "type": "boolean", "description": "True when target_within_limits is true (hydraulically feasible without network reinforcement)." },
+    "baseline_lhv_mj_per_kg": { "type": "number", "exclusiveMinimum": 0, "description": "Lower heating value of baseline_fluid from pandapipes, in MJ/kg." },
+    "target_lhv_mj_per_kg": { "type": "number", "exclusiveMinimum": 0, "description": "Lower heating value of target_fluid from pandapipes, in MJ/kg." },
+    "baseline_total_mass_flow_kg_s": { "type": "number", "exclusiveMinimum": 0, "description": "Total baseline mass flow rate supplied to meet total_demand_mw_th, in kg/s." },
+    "target_total_mass_flow_kg_s": { "type": "number", "exclusiveMinimum": 0, "description": "Total target mass flow rate required to meet total_demand_mw_th, in kg/s." },
+    "baseline_min_pressure_barg": { "type": "number", "exclusiveMinimum": 0, "description": "Lowest junction gauge pressure under baseline_fluid, in bar_g." },
+    "target_min_pressure_barg": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Lowest junction gauge pressure under target_fluid in bar_g, or null if target did not converge / collapsed." },
+    "baseline_max_pressure_drop_bar": { "type": "number", "minimum": 0, "description": "Maximum pressure drop from supply_junction under baseline_fluid, in bar." },
+    "target_max_pressure_drop_bar": { "type": ["number", "null"], "minimum": 0, "description": "Maximum pressure drop from supply_junction under target_fluid in bar, or null if target collapsed." },
+    "baseline_max_velocity_m_s": { "type": "number", "minimum": 0, "description": "Highest peak pipe-end velocity max(|v_from|, |v_to|) under baseline_fluid, in m/s." },
+    "target_max_velocity_m_s": { "type": ["number", "null"], "minimum": 0, "description": "Highest peak pipe-end velocity max(|v_from|, |v_to|) under target_fluid in m/s, or null if target collapsed." },
+    "velocity_ratio": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Ratio target_max_velocity_m_s / baseline_max_velocity_m_s, or null if unavailable." },
+    "pressure_drop_ratio": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Ratio target_max_pressure_drop_bar / baseline_max_pressure_drop_bar, or null if unavailable." },
+    "target_velocity_violations": { "type": ["integer", "null"], "minimum": 0, "description": "Count of pipes whose peak velocity exceeds max_velocity_m_s under target_fluid, or null if target did not converge." },
+    "target_pressure_violations": { "type": ["integer", "null"], "minimum": 0, "description": "Count of junctions below min_pressure_barg under target_fluid, or null if target did not converge." },
+    "bottleneck_pipes": {
+      "type": "array",
+      "description": "Up to 20 pipes breaching max_velocity_m_s under target_fluid, sorted by peak velocity descending.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pipe", "max_velocity_m_s", "baseline_velocity_m_s"],
+        "properties": {
+          "pipe": { "type": "string" },
+          "max_velocity_m_s": { "type": "number" },
+          "baseline_velocity_m_s": { "type": "number" }
+        }
+      }
+    },
+    "low_pressure_junctions": {
+      "type": "array",
+      "description": "Up to 20 junctions below min_pressure_barg under target_fluid, sorted by lowest pressure first.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["junction", "pressure_barg", "baseline_pressure_barg"],
+        "properties": {
+          "junction": { "type": "string" },
+          "pressure_barg": { "type": "number" },
+          "baseline_pressure_barg": { "type": "number" }
+        }
+      }
+    }
+  }
+}
