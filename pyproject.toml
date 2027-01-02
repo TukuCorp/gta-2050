@@ -58,11 +58,11 @@ package_module_name_map = { PyYAML = "yaml", NLR-PySAM = "PySAM", dss-python = "
 # The REopt adapter's package, imported by its golden tests and the re-recording script.
 known_first_party = ["gta_reopt_api"]
 # Tests are dev code; deptry cannot tell them from the package.
-# PySAM and highspy are called from test helper scripts that run in their adapters' environments.
-per_rule_ignores = { DEP001 = ["PySAM", "highspy"], DEP004 = ["pytest"] }
+# PySAM, highspy, and CoolProp are called from test helper scripts that run in their adapters' environments.
+per_rule_ignores = { DEP001 = ["PySAM", "highspy", "CoolProp"], DEP004 = ["pytest"] }
 
 [tool.importlinter]
-root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib", "gta_oemof_solph"]
+root_packages = ["hub", "gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib", "gta_oemof_solph", "gta_tespy"]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
@@ -70,13 +70,13 @@ include_external_packages = true
 name = "the hub never imports an adapter"
 type = "forbidden"
 source_modules = ["hub"]
-forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib", "gta_oemof_solph"]
+forbidden_modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib", "gta_oemof_solph", "gta_tespy"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "adapters never import each other"
 type = "independence"
-modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib", "gta_oemof_solph"]
+modules = ["gta_pysam", "gta_reopt_api", "gta_opendss_hca", "gta_pandapower_n1", "gta_pvlib", "gta_windpowerlib", "gta_oemof_solph", "gta_tespy"]
 
 [[tool.importlinter.contracts]]
 name = "the report never imports the runner"

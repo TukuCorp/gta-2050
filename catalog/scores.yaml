@@ -200,3 +200,11 @@
   synthetic_data: 1
   flagship_fit: 0
   runtime_cost: 1
+# Additional catalog wrap candidates judged in ADR 0039+.
+- name: tespy
+  url: https://github.com/oemof/tespy
+  category: Consumption / Buildings and Heating
+  interface: 2
+  synthetic_data: 2
+  flagship_fit: 0
+  runtime_cost: 2
