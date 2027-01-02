@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "oemof-solph storage_dispatch inputs",
+  "description": "One year (8760 hours) of site load, hourly import tariff, optional on-site generation, and fixed battery parameters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["load_profile", "tariff", "battery_energy_kwh", "battery_power_kw"],
+  "dependentRequired": { "generation_pointer": ["generation_profile"] },
+  "properties": {
+    "load_profile": {
+      "description": "CSV file with one column named load_kw and 8760 hourly rows in kW (>= 0).",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "tariff": {
+      "description": "CSV file with one column named rate_per_kwh and 8760 hourly import rates (>= 0), in the same currency unit as export_price_per_kwh and degradation_cost_per_kwh.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "generation_profile": {
+      "description": "Optional on-site hourly generation: CSV file with one generation_kw column and 8760 rows in kW, or with generation_pointer a JSON file such as an earlier pvlib or windpowerlib run's raw_result.json.",
+      "type": "string",
+      "format": "gta-file"
+    },
+    "generation_pointer": {
+      "description": "JSON Pointer (RFC 6901) to the 8760-value hourly kW array inside the generation_profile JSON file, such as /generation_kw.",
+      "type": "string",
+      "pattern": "^(/([^~/]|~[01])*)+$"
+    },
+    "battery_energy_kwh": {
+      "description": "Battery nameplate energy capacity in kWh.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "battery_power_kw": {
+      "description": "Maximum battery charge and discharge power in kW.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "charge_efficiency": {
+      "description": "One-way charging efficiency as a fraction (0 to 1).",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "default": 0.95
+    },
+    "discharge_efficiency": {
+      "description": "One-way discharging efficiency as a fraction (0 to 1).",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "default": 0.95
+    },
+    "min_soc_fraction": {
+      "description": "Minimum allowed state of charge as a fraction of battery_energy_kwh.",
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1,
+      "default": 0.1
+    },
+    "max_soc_fraction": {
+      "description": "Maximum allowed state of charge as a fraction of battery_energy_kwh.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "default": 1.0
+    },
+    "initial_soc_fraction": {
+      "description": "State of charge at hour 0 and enforced again at hour 8760 (cyclic).",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5
+    },
+    "self_discharge_per_hour": {
+      "description": "Fraction of stored energy lost each hour to self-discharge.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.1,
+      "default": 0.0
+    },
+    "export_price_per_kwh": {
+      "description": "Flat credit earned per kWh of on-site generation exported to the grid. Must be strictly below the lowest hourly import rate when > 0.",
+      "type": "number",
+      "minimum": 0,
+      "default": 0.0
+    },
+    "degradation_cost_per_kwh": {
+      "description": "Marginal cycle-wear cost per kWh discharged from the battery.",
+      "type": "number",
+      "minimum": 0,
+      "default": 0.0
+    },
+    "allow_grid_charging": {
+      "description": "Whether the battery may charge from grid imports as well as on-site generation.",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -100,7 +100,7 @@ A mod can also be a report view, which adds its own drawing of the runs to a rep
 | Path | Contents |
 |---|---|
 | `hub/` | MCP server, CLI, run store, evidence writer, doctor |
-| `adapters/` | Built-in adapters: `pysam`, `reopt-api`, `opendss-hca`; new since v0.1: `pandapower-n1`, `pvlib`, `windpowerlib`; beta (v0.2, needs Docker): `pacta`, `trisk` |
+| `adapters/` | Built-in adapters: `pysam`, `reopt-api`, `opendss-hca`; new since v0.1: `pandapower-n1`, `pvlib`, `windpowerlib`, `oemof-solph`; beta (v0.2, needs Docker): `pacta`, `trisk` |
 | `playbooks/` | Practitioner question guides and run order |
 | `spec/` | Adapter, evidence and run-output schemas |
 | `tests/` | Contract, adapter, repo-rule and golden tests |
